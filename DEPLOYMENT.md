@@ -44,9 +44,37 @@ Set HOST and PORT as required by the platform. Terminate HTTPS at the edge and e
 
 Confirm that GET /api/health reports 4.0.0-rc.1, GET /api/dataset reports 1,500 records with both uploads_enabled and accounts_enabled false, and POST /api/datasets/upload returns 403. Check [the overview](http://127.0.0.1:5000/#/overview) and [the modelling lab](http://127.0.0.1:5000/#/models).
 
+## Railway pilot
+
+Use a **Free or Trial** workspace with remaining credits, only for de-identified or synthetic research. Check the [Railway limits](https://docs.railway.com/pricing/free-plan) and the actual workspace before provisioning. Never upgrade a plan or enable overage for this pilot. Small services can sleep or stop when credits run out. Keep independent backups.
+
+1. Within one new project create one PostgreSQL service with persistent storage and one Docker web service from the reviewed source. Provide a Railway-generated HTTPS domain to the web service only. Use the internal Postgres host. Disable any public database proxy. Use one web replica.
+2. Set the web variable DATABASE_URL to the reference `${{Postgres.DATABASE_URL}}` if the database service is named Postgres. It must resolve to a private host ending in .railway.internal. Use **python manage.py keys** on a trusted machine and securely set the independent HA_SESSION_KEY and HA_DATA_KEY on the web service. Keep an offline backup of the data key. Do not put those values in source control, screenshots, deployment logs or frontend variables.
+3. [railway.toml](railway.toml) selects the Dockerfile, **python private.py** and **/api/health**. The entry point uses the service hostname, upgrades the database schema and starts the invitation-only workspace. The web instance uses a single local workflow queue. Unarchived jobs are lost on restart. No Redis service or second volume is needed.
+4. Verify the sign-in page at the HTTPS root. Confirm anonymous data requests require authentication. Register a test user using the procedure below. Save a small synthetic dataset and a result, restart the service, then confirm the project reopens and a second account cannot read it. Test a database restore in isolation before enrolling researchers.
+
+### Registration codes
+
+Run the following **inside the private web service** in a trusted operator terminal. For Railway use its SSH session. For Compose use **docker compose exec web** before each command. Verify the intended recipient independently and deliver the code privately. It must never appear in a public issue or build log.
+
+~~~sh
+python manage.py invite researcher@example.org
+python manage.py revoke-invite researcher@example.org
+~~~
+
+The first command generates a one-time registration code for the given email, valid for 24 hours. Generating a new one replaces the existing code. The second command cancels an outstanding registration. A registration grants a new account with an empty project list. Project owners invite collaborators separately. Local **python app.py** keeps its existing workstation behavior.
+
+### Pilot storage and operating limits
+
+On Railway, originals, versions and saved results use authenticated encryption in PostgreSQL. A single database snapshot covers these files and project metadata. The key must be backed up separately. Metadata including account emails, file names, project names and events is readable to database operators. Do not use identifying information in any of these fields. Never switch an existing deployment between file and database storage without migrating the objects first.
+
+The pilot caps each upload at 5 MiB, 20,000 rows, 60 fields, 600,000 cells and 16 MB of in-memory tabular data. Expanded XLSX and Parquet data has a 12 MB limit. The service accepts up to 96 MiB of encrypted file content in total, with additional space needed for database overhead, metadata and backups. Monitor volume use. These limits reduce memory pressure and do not guarantee that every analysis fits the free tier. Use smaller cohorts if a calculation exceeds its budget.
+
+See the [security checks and remaining limitations](SECURITY.md).
+
 ## Restricted research service
 
-The Compose file is a starting point for a private pilot. Run a current Docker Compose implementation on a dedicated host with encrypted disks and a restricted network. Before use with an institution, configure a trusted identity gate, independently verify collaborator identities and review each project role. The app allows local self-registration. An email address is a login name and does not prove control of an inbox.
+The Compose file is a starting point for a private pilot. Run a current Docker Compose implementation on a dedicated host with encrypted disks and a restricted network. Before use with an institution, configure a trusted identity gate, independently verify collaborator identities and review each project role. The hosted service requires an email-bound one-time code for registration. The local workstation still supports self-registration. An email address is a login name and does not prove control of an inbox.
 
 1. Copy .env.example to .env on the host. Run **python manage.py keys** in a private terminal. Store the generated secrets in your secret manager. Set the indicated variable names in the host environment or the protected .env file. Keep the backup key separate. Never reuse example credentials or regenerate the file key against an existing collection.
 2. Set HA_PUBLIC_HOST to the DNS hostname without scheme or path. The web service trusts this hostname and issues Secure cookies. Configure an HTTPS reverse proxy to preserve the original Host, reject other hosts and route to 127.0.0.1 port 5000. Keep direct service, database and broker ports inaccessible externally. Apply per-client rate limits at the proxy. The in-process fallback counts the direct peer.

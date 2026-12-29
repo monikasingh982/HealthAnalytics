@@ -42,7 +42,16 @@ def require(test, message):
         raise Invalid(message)
 
 
+def pilot():
+    from flask import current_app, has_app_context
+    return has_app_context() and current_app.config.get("DATABASE_FILES", False)
+
+
 def validate_frame(df):
+    if pilot():
+        require(len(df) <= 20000 and len(df.columns) <= 60 and df.size <= 600000,
+                "Pilot limit is 20,000 rows, 60 fields and 600,000 cells.")
+        require(df.memory_usage(deep=True).sum() <= 16000000, "Use a smaller dataset for the pilot.")
     require(
         0 < len(df) <= MAX_ROWS and 0 < len(df.columns) <= MAX_COLS,
         f"Provide 1 to {MAX_ROWS:,} rows and 1 to {MAX_COLS} columns.",
@@ -59,6 +68,12 @@ def validate_frame(df):
 
 
 def read_table(name, raw):
+    limited = pilot()
+    maximum = 20000 if limited else MAX_ROWS
+    columns = 60 if limited else MAX_COLS
+    expanded = 12000000 if limited else 100000000
+    if limited:
+        require(len(raw) <= 5 * 1024 * 1024, "Pilot uploads are limited to 5 MB.")
     suffix = Path(name).suffix.lower()
     source = io.BytesIO(raw)
     if suffix in (".csv", ".tsv"):
@@ -71,7 +86,7 @@ def read_table(name, raw):
         )
         names = [field.strip() for field in header]
         require(
-            names and all(names) and len(names) == len(set(names)),
+            names and len(names) <= columns and all(names) and len(names) == len(set(names)),
             "Supply unique, nonempty column headers.",
         )
         chunks, rows = [], 0
@@ -80,7 +95,7 @@ def read_table(name, raw):
         ):
             rows += len(chunk)
             require(
-                rows <= MAX_ROWS and len(chunk.columns) <= MAX_COLS,
+                rows <= maximum and len(chunk.columns) <= columns,
                 "Dataset exceeds the row or column limit.",
             )
             chunks.append(chunk)
@@ -95,6 +110,14 @@ def read_table(name, raw):
             isinstance(parsed, list) and all(isinstance(r, dict) for r in parsed),
             "Expected an array of records or FHIR resources.",
         )
+        require(len(parsed) <= maximum, "Reduce the number of records.")
+        if limited:
+            # Collect normalized keys before building a dense rectangular DataFrame.
+            keys = set()
+            for record in parsed:
+                keys.update(pd.json_normalize([record], sep=".").columns)
+                require(len(keys) <= columns and len(keys) * len(parsed) <= 600000,
+                        "Reduce the number of fields or records.")
         df = pd.json_normalize(parsed, sep=".")
         for col in df.select_dtypes(include=["object", "str"]):
             df[col] = df[col].map(
@@ -104,10 +127,25 @@ def read_table(name, raw):
     if suffix == ".xlsx":
         with zipfile.ZipFile(source) as book:
             require(
-                sum(file.file_size for file in book.infolist()) <= 100_000_000,
-                "The expanded workbook exceeds 100 MB.",
+                len(book.infolist()) <= 2048 and sum(file.file_size for file in book.infolist()) <= expanded,
+                "The expanded workbook exceeds this workspace's limits.",
             )
         source.seek(0)
+        if limited:
+            from openpyxl import load_workbook
+            workbook = load_workbook(source, read_only=True, data_only=True, keep_links=False)
+            try:
+                sheet = workbook.worksheets[0]
+                sheet.reset_dimensions()
+                rows = []
+                for row in sheet.values:
+                    require(len(row) <= columns and len(rows) <= maximum,
+                            "Reduce the number of workbook rows or columns.")
+                    rows.append(row)
+                require(len(rows) > 1, "Supply a header and data rows.")
+                return validate_frame(pd.DataFrame(rows[1:], columns=rows[0]))
+            finally:
+                workbook.close()
         return validate_frame(pd.read_excel(source, engine="openpyxl", nrows=MAX_ROWS + 1))
     if suffix == ".parquet":
         import pyarrow.parquet as pq
@@ -115,10 +153,10 @@ def read_table(name, raw):
         table = pq.ParquetFile(source)
         meta = table.metadata
         require(
-            meta.num_rows <= MAX_ROWS
-            and meta.num_columns <= MAX_COLS
+            meta.num_rows <= maximum
+            and meta.num_columns <= columns
             and sum(meta.row_group(i).total_byte_size for i in range(meta.num_row_groups))
-            <= 100_000_000,
+            <= expanded,
             "Reduce the size of this Parquet file.",
         )
         return validate_frame(table.read(use_threads=False).to_pandas())

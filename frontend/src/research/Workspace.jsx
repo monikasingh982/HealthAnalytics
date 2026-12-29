@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { request, reload, format, goto, download } from "./api";
 import { Input, Select, Panel, Result, Table, Cohort, Changes, Multi, Check, Export } from "./Controls";
 
-function Access({ ctx }) {
+export function Access({ ctx }) {
   const [mode, setMode] = useState("Sign in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [token, setToken] = useState("");
+  const [registration, setRegistration] = useState("");
+  const privateHost = ctx.workspace.invitation_only;
   const modes = { "Sign in": "login", Register: "register", "Reset password": "reset" };
   const reset = mode === "Reset password";
   return (
@@ -17,7 +19,11 @@ function Access({ ctx }) {
             e.preventDefault();
             ctx.run(
               async () => {
-                await request("account/" + modes[mode], { email, password, token });
+                await request("account/" + modes[mode], {
+                  email, password,
+                  ...(reset ? {token} : {}),
+                  ...(mode === "Register" && privateHost ? {registration_code: registration.trim()} : {}),
+                });
                 if (reset) {
                   setMode("Sign in");
                   setPassword("");
@@ -43,6 +49,10 @@ function Access({ ctx }) {
               required
             />
           )}
+          {privateHost && mode === "Register" && (
+            <Input title="One-time registration code" type="password" autoComplete="off"
+              value={registration} set={setRegistration} maxLength={128} required />
+          )}
           <Input
             title={reset ? "New password" : "Password"}
             type="password"
@@ -60,7 +70,7 @@ function Access({ ctx }) {
           {Object.keys(modes)
             .filter((m) => m !== mode)
             .map((m) => (
-              <button key={m} onClick={() => setMode(m)}>
+              <button key={m} onClick={() => { setMode(m); setToken(""); setRegistration(""); setPassword(""); }}>
                 {m}
               </button>
             ))}
@@ -72,10 +82,12 @@ function Access({ ctx }) {
           collaborators and share settings, figures and reports.
         </p>
         <p>
-          Use synthetic or approved de-identified data only. Registration starts a new workspace session. Local
-          guest uploads stay outside the project.
+          Use synthetic or approved de-identified data only. Never upload identifiable patient information.
         </p>
-        <a href="#/guide">Read the workspace guide ↗</a>
+        {privateHost ? (
+          <p>Register with the email and one-time code supplied by the operator. Codes expire after 24 hours.
+            Your collaborator invitation is separate and can be used in Projects after sign-in.</p>
+        ) : <a href="#/guide">Read the workspace guide ↗</a>}
       </Panel>
     </div>
   );
@@ -364,7 +376,7 @@ export function Importer({ ctx }) {
     <Panel tag={w.current.name} title="Import and map a dataset">
       <p>
         Use synthetic or approved de-identified data only. Selecting a file saves the original to project
-        history. Files up to 50 MB, 200,000 rows and 160 fields.
+        history. {w.small_pilot ? "Pilot limits are 5 MB, 20,000 rows and 60 fields per file." : "Files up to 50 MB, 200,000 rows and 160 fields."}
       </p>
       {w.current.role === "analyst" ? (
         <p>Researchers and administrators can add versions. Choose a saved dataset in Projects.</p>

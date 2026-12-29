@@ -25,6 +25,7 @@ jobs:
       - run: python -m pytest -q tests
       - run: python scripts/verify_runtime.py --browser
       - run: python scripts/verify_runtime.py --public --browser
+      - run: python scripts/verify_private.py
       - run: python scripts/package_release.py
       - run: docker build -t healthanalytics:check .
       - name: Check public server
@@ -41,6 +42,7 @@ jobs:
           echo HA_PUBLIC_HOST=ci.invalid >> .env
           docker compose up -d --build --wait --wait-timeout 150
           docker compose exec -T web python - < scripts/verify_hosted.py
+          docker compose exec -T -e HA_STORAGE_MODE=postgres -e HA_REDIS_URL= web python - < scripts/verify_hosted.py
       - name: Show startup errors
         if: failure()
         run: |

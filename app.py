@@ -1,5 +1,6 @@
 from functools import lru_cache
 import os
+import re
 from secrets import token_hex
 
 from pathlib import Path
@@ -65,6 +66,15 @@ def response_headers(response):
         "object-src 'none'; form-action 'self'; img-src 'self' data: blob:; "
         "style-src 'self' 'unsafe-inline'; worker-src 'self' blob:"
     )
+    if app.config.get("PRIVATE_HOST"):
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+        if not request.path.startswith("/assets/"):
+            response.headers["Cache-Control"] = "private, no-store"
+        if response.status_code == 200 and request.endpoint in {"accounts.logout", "accounts.close_account"}:
+            response.headers["Clear-Site-Data"] = '"cache", "storage"'
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     elif request.path.startswith("/assets/") and response.status_code == 200:
@@ -165,7 +175,7 @@ def api_response(data, status_code=200):
 
 
 def analytics_error(error):
-    app.logger.exception("Analytics API error")
+    app.logger.error("Analytics failed in %s (%s)", request.endpoint, type(error).__name__)
 
     message = "Analysis failed. Check the dataset and try again."
     return api_response(
@@ -193,6 +203,10 @@ def serve_frontend(path):
     if not FRONTEND_DIST.exists():
         return jsonify({"error": "Frontend build not found. Run npm run build."}), 503
 
+    if app.config.get("PRIVATE_HOST") and (not path or path == "index.html"):
+        index = (FRONTEND_DIST / "index.html").read_text(encoding="utf-8")
+        return index.replace("<head>", '<head><meta name="ha-private" content="true">', 1)
+
     requested_file = FRONTEND_DIST / path
 
     if path and requested_file.is_file():
@@ -210,7 +224,8 @@ def serve_frontend(path):
 
 @app.route("/api/health")
 def health():
-
+    if app.config.get("PRIVATE_HOST"):
+        return jsonify({"application": "HealthAnalytics", "status": "running", "version": VERSION})
     return jsonify(
         {
             "application": "HealthAnalytics",
@@ -1090,11 +1105,28 @@ def setup_workspace(hosted=False):
     if hosted:
         url = os.environ["HA_DATABASE_URL"]
         key = os.environ["HA_SESSION_KEY"]
-        host = os.environ["HA_PUBLIC_HOST"]
-        if not url.startswith("postgresql+psycopg://") or len(key) < 40 or not host:
-            raise RuntimeError("Configure PostgreSQL, HTTPS host and a strong session secret.")
-        app.config.update(SECRET_KEY=key, SESSION_COOKIE_SECURE=True, TRUSTED_HOSTS=[host])
-        store.configure(app, root, url, os.environ["HA_DATA_KEY"])
+        host = os.environ["HA_PUBLIC_HOST"].lower()
+        data_key = os.environ["HA_DATA_KEY"]
+        small = os.environ.get("HA_STORAGE_MODE", "files") == "postgres"
+        if os.environ.get("HA_STORAGE_MODE", "files") not in {"files", "postgres"}:
+            raise RuntimeError("Unknown storage mode.")
+        if (
+            not url.startswith("postgresql+psycopg://") or len(key) < 40
+            or len(set(key)) < 12 or not data_key or key == data_key
+            or not re.fullmatch(r"[a-z0-9][a-z0-9.-]*[a-z0-9]", host)
+        ):
+            raise RuntimeError("Configure PostgreSQL, a valid HTTPS hostname and distinct private keys.")
+        hosts = [host]
+        if os.getenv("RAILWAY_SERVICE_ID"):
+            hosts.append("healthcheck.railway.app")
+        app.config.update(
+            SECRET_KEY=key, SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True,
+            SESSION_COOKIE_NAME="__Host-ha_session", SESSION_COOKIE_SAMESITE="Lax",
+            PRIVATE_HOST=host, TRUSTED_HOSTS=hosts, DATABASE_FILES=small, ALLOW_UPLOADS=False,
+            FILE_BUDGET=96 * 1024 * 1024, MAX_FORM_PARTS=12,
+            MAX_CONTENT_LENGTH=(6 if small else 50) * 1024 * 1024,
+        )
+        store.configure(app, root, url, data_key)
     else:
         app.config["TRUSTED_HOSTS"] = ["localhost", "127.0.0.1", "[::1]"]
         store.configure(app, root)
@@ -1111,6 +1143,7 @@ def serve(local=False, hosted=False):
         app,
         host=host,
         port=int(os.getenv("PORT", "5000")),
+        threads=2 if app.config.get("DATABASE_FILES") else 4,
         max_request_body_size=app.config["MAX_CONTENT_LENGTH"] if local or hosted else 65536,
         expose_tracebacks=False,
     )

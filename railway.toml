@@ -1,0 +1,11 @@
+# The Railway service is reserved for the private pilot. GitHub Pages stays separate.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "python private.py"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 240
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

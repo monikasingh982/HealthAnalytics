@@ -58,11 +58,17 @@ def reject(error):
 
 
 def guard():
+    private = current_app.config.get("PRIVATE_HOST")
+    if private and request.host.split(":", 1)[0] != private and request.path != "/api/health":
+        abort(400, "Use the configured service hostname.")
     if not request.path.startswith("/api/"):
         return
     if request.is_json and (request.content_length or 0) > 1_000_000:
         abort(413, "Use a smaller JSON request.")
     if request.method not in ("GET", "HEAD", "OPTIONS"):
+        # Browsers cannot attach this header cross-origin without a successful CORS preflight.
+        if private and request.headers.get("X-HealthAnalytics") != "dashboard":
+            abort(403, "Use the research dashboard to submit changes.")
         origin = request.headers.get("Origin")
         if origin:
             try:
@@ -93,9 +99,16 @@ def guard():
             if len(hits) >= limit:
                 abort(429, "Too many requests. Wait one minute and try again.")
             hits.append(now)
+    if private and request.path not in {
+        "/api/health", "/api/workspace", "/api/account/login", "/api/account/register",
+        "/api/account/reset", "/api/account/logout",
+    }:
+        with store.connection() as db:
+            store.actor(db)
     # A collaborator may have removed a resource or revoked membership since sign-in.
     if (
         session.get("dataset")
+        and request.path != "/api/health"
         and request.blueprint != "accounts"
         and request.endpoint != "datasets.activate"
     ):

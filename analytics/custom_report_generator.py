@@ -4,7 +4,7 @@ import io
 import json
 import zipfile
 from datetime import datetime, timezone
-from xml.sax.saxutils import escape
+from html import escape
 
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet

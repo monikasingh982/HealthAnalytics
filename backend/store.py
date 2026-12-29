@@ -10,7 +10,7 @@ from uuid import uuid4
 
 import pandas as pd
 from flask import current_app, g, session, abort
-from sqlalchemy import JSON, Column, Integer, String, Text, create_engine, select
+from sqlalchemy import JSON, Column, Integer, LargeBinary, String, Text, create_engine, func, select, delete
 from sqlalchemy.orm import DeclarativeBase, Session
 
 
@@ -50,6 +50,22 @@ class Member(Base):
     project = Column(String(32), primary_key=True)
     user = Column(String(32), primary_key=True)
     role = Column(String(16), nullable=False)
+
+
+class Registration(Base):
+    """Independent of project invitations. Keep only a digest of each operator-issued code."""
+    __tablename__ = "registration_codes"
+    email = Column(String(254), primary_key=True)
+    code_hash = Column(String(64), nullable=False, unique=True)
+    expires = Column(Integer, nullable=False)
+
+
+class EncryptedFile(Base):
+    """Small hosted pilots can keep encrypted objects in the same transactional database."""
+    __tablename__ = "encrypted_files"
+    id = Column(String(32), primary_key=True)
+    payload = Column(LargeBinary, nullable=False)
+    size = Column(Integer, nullable=False)
 
 
 class Invite(Base):
@@ -170,21 +186,45 @@ def add_file(db, kind, name, data, details=None, parent=None):
         details=details or {},
         parent=parent,
     )
-    path = encrypted_path(item)
-    with path.open("xb") as f:
-        db.info.setdefault("created", []).append(path)
-        f.write(current_app.extensions["workspace"]["cipher"].encrypt(data))
+    blob = current_app.extensions["workspace"]["cipher"].encrypt(data)
+    if current_app.config.get("DATABASE_FILES"):
+        if db.get_bind().dialect.name == "postgresql":
+            # Serialize quota checks across requests in the same transaction.
+            db.execute(select(func.pg_advisory_xact_lock(8476201)))
+        limit = current_app.config["FILE_BUDGET"]
+        used = db.scalar(select(func.sum(EncryptedFile.size))) or 0
+        if len(blob) > limit - used:
+            abort(413, "The pilot has reached its file limit. Contact the operator.")
+        db.add(EncryptedFile(id=item.id, payload=blob, size=len(blob)))
+    else:
+        path = encrypted_path(item)
+        with path.open("xb") as f:
+            db.info.setdefault("created", []).append(path)
+            f.write(blob)
     db.add(item)
     audit(db, "Saved " + kind + " " + item.id)
     return item
 
 
 def file_bytes(item):
-    return current_app.extensions["workspace"]["cipher"].decrypt(encrypted_path(item).read_bytes())
+    space = current_app.extensions["workspace"]
+    if current_app.config.get("DATABASE_FILES"):
+        with connection() as db:
+            get_item(db, item.id)
+            stored = db.get(EncryptedFile, item.id)
+            if stored is None:
+                abort(404, "Stored file unavailable.")
+            blob = stored.payload
+    else:
+        blob = encrypted_path(item).read_bytes()
+    return space["cipher"].decrypt(blob)
 
 
 def discard(db, item):
-    db.info.setdefault("removed", []).append(encrypted_path(item))
+    if current_app.config.get("DATABASE_FILES"):
+        db.execute(delete(EncryptedFile).where(EncryptedFile.id == item.id))
+    else:
+        db.info.setdefault("removed", []).append(encrypted_path(item))
     db.delete(item)
 
 

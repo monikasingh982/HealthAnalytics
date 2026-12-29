@@ -14,6 +14,7 @@ from .store import (
     Invite,
     Member,
     Project,
+    Registration,
     User,
     actor,
     audit,
@@ -56,11 +57,43 @@ def login(user):
     session.update(user=user.id, revision=user.revision)
 
 
+def issue_registration(address):
+    email = email_address({"email": address})
+    code = secrets.token_urlsafe(32)
+    with connection() as db:
+        if db.scalar(select(User.id).where(User.email == email)):
+            raise ValueError("This email is already registered.")
+        db.execute(delete(Registration).where(Registration.email == email))
+        db.add(Registration(email=email, code_hash=secret_hash(code), expires=int(time.time()) + 86400))
+    return code
+
+
+def revoke_registration(address):
+    email = email_address({"email": address})
+    with connection() as db:
+        return db.execute(delete(Registration).where(Registration.email == email)).rowcount
+
+
+def consume_registration(db, email, token):
+    # One atomic conditional delete. Failed registration rolls it back with the account.
+    if not isinstance(token, str) or not 1 <= len(token) <= 128:
+        abort(403, "Enter your one-time registration code.")
+    result = db.execute(delete(Registration).where(
+        Registration.email == email,
+        Registration.code_hash == secret_hash(token.strip()),
+        Registration.expires > int(time.time()),
+    ))
+    if result.rowcount != 1:
+        abort(403, "Check your registration code and email, or request a new code.")
+
+
 @bp.post("/account/register")
 def register():
     data = payload()
     with connection() as db:
         email = email_address(data)
+        if current_app.config.get("PRIVATE_HOST"):
+            consume_registration(db, email, data.get("registration_code"))
         password = password_hash(data)
         user = User(email=email, password=password)
         db.add(user)
@@ -168,6 +201,8 @@ def workspace():
     result = dict(
         status="success",
         enabled=enabled,
+        invitation_only=bool(current_app.config.get("PRIVATE_HOST")),
+        small_pilot=bool(current_app.config.get("DATABASE_FILES")),
         user=None,
         projects=[],
         current=None,
@@ -353,4 +388,5 @@ def purge_expired():
                     discard(db, item)
                     count += 1
         db.execute(delete(Invite).where(Invite.expires < int(time.time())))
+        db.execute(delete(Registration).where(Registration.expires <= int(time.time())))
     return count

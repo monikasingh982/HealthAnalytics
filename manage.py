@@ -64,7 +64,8 @@ def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("keys")
-    commands.add_parser("recover").add_argument("email")
+    for name in ("recover", "invite", "revoke-invite"):
+        commands.add_parser(name).add_argument("email")
     commands.add_parser("purge")
     commands.add_parser("backup").add_argument("destination")
     cmd = commands.add_parser("restore")
@@ -81,6 +82,8 @@ def main():
         return
     if args.command == "restore":
         return restore(args.archive, args.destination)
+    from private import configure_railway
+    configure_railway()
     from app import app, setup_workspace, PROJECT_ROOT
 
     hosted = bool(os.getenv("HA_DATABASE_URL"))
@@ -90,11 +93,17 @@ def main():
         return local_backup(
             os.getenv("HA_STORAGE", PROJECT_ROOT / "database" / "private"), args.destination
         )
-    from backend.accounts import issue_reset, purge_expired
+    from backend.accounts import issue_reset, issue_registration, revoke_registration, purge_expired
 
     setup_workspace(hosted)
     with app.app_context():
-        if args.command == "recover":
+        if args.command in ("invite", "revoke-invite") and not hosted:
+            raise SystemExit("Registration codes require the hosted research database.")
+        if args.command == "invite":
+            print(issue_registration(args.email))
+        elif args.command == "revoke-invite":
+            print("Revoked" if revoke_registration(args.email) else "No outstanding code.")
+        elif args.command == "recover":
             print(issue_reset(args.email) or "Account not found.")
         else:
             print(purge_expired(), "expired files removed.")

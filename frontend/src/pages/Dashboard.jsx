@@ -3173,7 +3173,7 @@ export default function Dashboard({
             onClick={onReturnHome}
           >
             <ArrowLeft size={17} />
-            Back to 3D experience
+            {document.querySelector('meta[name="ha-private"]') ? "My projects" : "Back to 3D experience"}
           </button>
         </div>
       </aside>

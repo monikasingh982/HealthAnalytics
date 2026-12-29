@@ -28,6 +28,10 @@ The hosted demo needs no installation or sign-in. Common views use precomputed r
 
 ### Private projects
 
+The hosted [invitation-only pilot](DEPLOYMENT.md#railway-pilot) opens at a sign-in page. Choose **Register**, use your invited email and one-time registration code, then create a new project. Existing projects require a separate collaborator invitation. Use only approved de-identified or synthetic data. See [security notes](SECURITY.md) for the pilot limits and checks.
+
+#### Workstation edition
+
 Start the local server and open [Projects](http://127.0.0.1:5000/#/projects). Register using a test account, create a project and open Data Workspace. Try the 480-row follow-up sample or import CSV, TSV, XLSX, JSON, FHIR JSON or Parquet. Administrators can configure a read-only SQL source. Files are limited to 50 MB per request, 200,000 rows, 160 fields and approximately 120 MB in memory. Additional workbook and Parquet limits apply. The first worksheet is used for XLSX.
 
 Column roles can change types, rename fields or exclude them from the working copy. Preview normalization and review identifiers. Approve a version to store an encrypted Parquet copy. The original is kept. Choose a previous version in Projects to restore it without overwriting later work. Explorer offers search, sort, filters, summaries and CSV export. Quality offers imputation, scaling, category encoding, masking and derived variables. Masking is a transformation, without a guarantee of anonymization.

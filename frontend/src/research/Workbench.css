@@ -369,3 +369,25 @@
     break-inside: auto;
   }
 }
+
+.ra.private-entry {
+  width: min(960px, 92vw);
+  margin: 0 auto;
+  padding: clamp(36px, 10vh, 110px) 0;
+  --ha-mono: ui-monospace, monospace;
+}
+.private-entry > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #efb63b;
+  font-size: 18px;
+  font-weight: 700;
+}
+.private-entry > h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 18px 0 28px;
+}
+.private-entry .ra-notice { margin-bottom: 18px; }

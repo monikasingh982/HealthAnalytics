@@ -19,6 +19,8 @@ import "./App.css";
 
 const Scene = lazy(() => import("./Scene"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const PrivateEntry = lazy(() => import("./research/PrivateEntry"));
+const hosted = Boolean(document.querySelector('meta[name="ha-private"]'));
 
 class SceneBoundary extends Component {
   state = { failed: false };
@@ -416,6 +418,13 @@ export default function App() {
     return () => window.removeEventListener("hashchange", changePage);
   }, []);
 
+  if (hosted) return (
+    <Suspense fallback={<p role="status" className="launch-loader">Opening private workspace…</p>}>
+      <PrivateEntry>
+        <Dashboard initialModule={route || "projects"} onReturnHome={() => { location.hash = "/projects"; }} />
+      </PrivateEntry>
+    </Suspense>
+  );
   if (!route) return <LandingPage onOpenDashboard={id => { location.hash = "/" + id; }} />;
   return <Suspense fallback={<p role="status" className="launch-loader">Loading dashboard…</p>}>
     <Dashboard initialModule={route} onReturnHome={() => { location.hash = ""; }} />

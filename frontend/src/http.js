@@ -2,5 +2,15 @@
 export const isPages = import.meta.env.VITE_PAGES === "true";
 export function apiFetch(path, init) {
   if (isPages) return import("./pagesClient.js").then(({dispatch}) => dispatch(path,init));
-  return fetch(path,init);
+  const headers = new Headers(init?.headers);
+  if (init?.method && !["GET","HEAD"].includes(init.method.toUpperCase())) {
+    headers.set("X-HealthAnalytics", "dashboard");
+  }
+  return fetch(path,{...init,headers}).then(response => {
+    if (response.status === 401 && document.querySelector('meta[name="ha-private"]') &&
+        !path.startsWith("/api/account/") && path !== "/api/workspace") {
+      location.reload();
+    }
+    return response;
+  });
 }
