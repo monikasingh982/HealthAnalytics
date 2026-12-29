@@ -9,7 +9,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import pandas as pd
-from cryptography.fernet import Fernet
 from flask import current_app, g, session, abort
 from sqlalchemy import JSON, Column, Integer, String, Text, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Session
@@ -84,6 +83,10 @@ class Audit(Base):
 
 
 def configure(app, root, url=None, key=None):
+    from cryptography.fernet import Fernet
+    from werkzeug.security import generate_password_hash
+
+    app.config["DUMMY_PASSWORD"] = generate_password_hash("unused", method="scrypt:32768:8:3")
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     if not key:

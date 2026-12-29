@@ -7,12 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
           cache: pip
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
@@ -30,7 +30,7 @@ jobs:
       - name: Check public server
         run: |
           docker run -d --name demo -p 127.0.0.1:5000:5000 healthanalytics:check
-          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:5000/api/health
+          curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:5000/api/health
           curl --fail http://127.0.0.1:5000/ | grep HealthAnalytics
           test "$(curl --silent -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:5000/api/datasets/upload)" = 403
 
@@ -39,8 +39,13 @@ jobs:
           docker stop demo
           python manage.py keys | grep -v HA_BACKUP_KEY > .env
           echo HA_PUBLIC_HOST=ci.invalid >> .env
-          docker compose up -d --build
+          docker compose up -d --build --wait --wait-timeout 150
           docker compose exec -T web python - < scripts/verify_hosted.py
+      - name: Show startup errors
+        if: failure()
+        run: |
+          docker logs --tail 40 demo 2>&1 || true
+          if test -f .env; then docker compose logs --tail 30 web worker migrate; fi
       - name: Stop the isolated integration stack
         if: always()
         run: if test -f .env; then docker compose down --volumes; fi

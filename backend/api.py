@@ -12,7 +12,6 @@ import numpy as np
 import pandas as pd
 from flask import Blueprint, abort, current_app, request, send_file, session
 from werkzeug.exceptions import HTTPException
-from werkzeug.security import generate_password_hash
 
 from . import VERSION, accounts, datasets, experiments, jobs, figures, reports, store
 from .data import Invalid, cohort, generic_quality, profile, require
@@ -125,7 +124,6 @@ def guard():
 def register(app, services):
     app.extensions["research"] = services
     app.config.update(
-        DUMMY_PASSWORD=generate_password_hash("unused", method="scrypt:32768:8:3"),
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
         SESSION_REFRESH_EACH_REQUEST=False,
     )
