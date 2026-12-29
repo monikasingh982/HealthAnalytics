@@ -1,0 +1,153 @@
+
+.morph-experience {
+  position: relative;
+  height: 400vh;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(100, 15, 12, 0.19),
+      transparent 55%
+    ),
+    #050506;
+}
+
+.morph-canvas-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  width: 100%;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.morph-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.morph-panels {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.morph-panel {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  padding: 12vh 10vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.morph-panel-copy {
+  width: min(580px, 60vw);
+  padding: 38px 0;
+}
+
+.morph-index {
+  display: block;
+  color: #ff6847;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 28px;
+}
+
+.morph-panel h2 {
+  margin: 0;
+  color: #f5f1ed;
+  font-size: clamp(52px, 7.8vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  font-weight: 500;
+  text-shadow: 0 5px 35px rgba(0, 0, 0, 0.55);
+}
+
+.morph-panel p {
+  max-width: 390px;
+  margin-top: 28px;
+  color: #aaa3a0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.morph-coordinate {
+  position: absolute;
+  right: 9vw;
+  bottom: 9vh;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.morph-progress-label {
+  position: absolute;
+  z-index: 2;
+  left: 10vw;
+  bottom: 4vh;
+  color: rgba(255, 255, 255, 0.48);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+}
+
+.morph-progress-label span {
+  color: #ff6847;
+  margin-left: 8px;
+}
+
+@media (max-width: 700px) {
+  .morph-panel {
+    padding: 10vh 7vw;
+    min-height: 580px;
+  }
+
+  .morph-panel-copy {
+    width: 90%;
+  }
+
+  .morph-panel h2 {
+    font-size: clamp(48px, 13vw, 76px);
+  }
+
+  .morph-panel p {
+    max-width: 290px;
+    font-size: 13px;
+  }
+
+  .morph-coordinate {
+    right: 7vw;
+    bottom: 8vh;
+    font-size: 8px;
+  }
+
+  .morph-progress-label {
+    left: 7vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-experience {
+    height: auto;
+  }
+
+  .morph-canvas-wrap {
+    position: relative;
+    height: 55vh;
+    margin-bottom: 0;
+  }
+
+  .morph-panel {
+    height: auto;
+    min-height: 65vh;
+  }
+}

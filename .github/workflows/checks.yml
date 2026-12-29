@@ -1,0 +1,46 @@
+name: Release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run build
+      - run: python -m pytest -q tests
+      - run: python scripts/verify_runtime.py --browser
+      - run: python scripts/verify_runtime.py --public --browser
+      - run: python scripts/package_release.py
+      - run: docker build -t healthanalytics:check .
+      - name: Check public server
+        run: |
+          docker run -d --name demo -p 127.0.0.1:5000:5000 healthanalytics:check
+          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:5000/api/health
+          curl --fail http://127.0.0.1:5000/ | grep HealthAnalytics
+          test "$(curl --silent -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:5000/api/datasets/upload)" = 403
+
+      - name: Check the private stack with temporary credentials
+        run: |
+          docker stop demo
+          python manage.py keys | grep -v HA_BACKUP_KEY > .env
+          echo HA_PUBLIC_HOST=ci.invalid >> .env
+          docker compose up -d --build
+          docker compose exec -T web python - < scripts/verify_hosted.py
+      - name: Stop the isolated integration stack
+        if: always()
+        run: if test -f .env; then docker compose down --volumes; fi

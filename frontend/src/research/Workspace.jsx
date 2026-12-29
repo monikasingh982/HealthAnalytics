@@ -1,0 +1,634 @@
+import { useEffect, useState } from "react";
+import { request, reload, format, goto, download } from "./api";
+import { Input, Select, Panel, Result, Table, Cohort, Changes, Multi, Check, Export } from "./Controls";
+
+function Access({ ctx }) {
+  const [mode, setMode] = useState("Sign in");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [token, setToken] = useState("");
+  const modes = { "Sign in": "login", Register: "register", "Reset password": "reset" };
+  const reset = mode === "Reset password";
+  return (
+    <div className="ra-split">
+      <Panel tag="Private workspace" title={mode}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            ctx.run(
+              async () => {
+                await request("account/" + modes[mode], { email, password, token });
+                if (reset) {
+                  setMode("Sign in");
+                  setPassword("");
+                  setToken("");
+                } else reload();
+              },
+              reset ? "Password updated. Sign in to continue." : "",
+            );
+          }}
+        >
+          {reset ? (
+            <>
+              <p>Ask the workspace operator for a single-use recovery code. It expires in 15 minutes.</p>
+              <Input title="Recovery code" value={token} set={setToken} required />
+            </>
+          ) : (
+            <Input
+              title="Email address"
+              type="email"
+              autoComplete="username"
+              value={email}
+              set={setEmail}
+              required
+            />
+          )}
+          <Input
+            title={reset ? "New password" : "Password"}
+            type="password"
+            autoComplete={mode === "Sign in" ? "current-password" : "new-password"}
+            minLength={12}
+            maxLength={256}
+            placeholder="12 or more characters"
+            value={password}
+            set={setPassword}
+            required
+          />
+          <button className="ra-primary">{mode}</button>
+        </form>
+        <div className="ra-row">
+          {Object.keys(modes)
+            .filter((m) => m !== mode)
+            .map((m) => (
+              <button key={m} onClick={() => setMode(m)}>
+                {m}
+              </button>
+            ))}
+        </div>
+      </Panel>
+      <Panel tag="Getting started" title="A project for each study">
+        <p>
+          Keep the original file, preview each transformation and revisit a previous version. Invite
+          collaborators and share settings, figures and reports.
+        </p>
+        <p>
+          Use synthetic or approved de-identified data only. Registration starts a new workspace session. Local
+          guest uploads stay outside the project.
+        </p>
+        <a href="#/guide">Read the workspace guide ↗</a>
+      </Panel>
+    </div>
+  );
+}
+
+export function Projects({ ctx }) {
+  const { workspace: w, run } = ctx;
+  const p = w.current,
+    admin = p?.role === "administrator";
+  const [name, setName] = useState("");
+  const [code, setCode] = useState("");
+  const [role, setRole] = useState("researcher");
+  const [email, setEmail] = useState("");
+  const [invite, setInvite] = useState("");
+  const [days, setDays] = useState(p?.retention || 0);
+  const [pass, setPass] = useState("");
+  const [view, setView] = useState(null);
+  const action = (path, body = {}, method = "POST", ask) => {
+    if (!ask || window.confirm(ask))
+      run(async () => {
+        await request(path, body, method);
+        reload();
+      });
+  };
+  if (!w.enabled)
+    return (
+      <Panel tag="Showcase" title="Explore without an account">
+        <p>
+          This demonstration uses synthetic data. For private projects, run the local workspace or connect to
+          your institution’s research server.
+        </p>
+        <a href="#/guide">Explore the tutorials ↗</a>
+      </Panel>
+    );
+  if (!w.user) return <Access ctx={ctx} />;
+  return (
+    <>
+      <div className="ra-row ra-between">
+        <strong>{w.user}</strong>
+        <button onClick={() => action("account/logout")}>Sign out everywhere</button>
+      </div>
+      <Panel tag="Study library" title="My projects">
+        <div className="ra-row">
+          {w.projects.map((item) => (
+            <button
+              className={p?.id === item.id ? "ra-active" : ""}
+              key={item.id}
+              onClick={() => p?.id !== item.id && action("projects/select", { id: item.id })}
+            >
+              {item.name} · {item.role}
+            </button>
+          ))}
+          {p && <button onClick={() => action("projects/select", { id: null })}>Close project</button>}
+        </div>
+        <div className="ra-row">
+          <Input title="New project" value={name} set={setName} placeholder="Study name" maxLength={100} />
+          <button className="ra-primary" disabled={!name.trim()} onClick={() => action("projects", { name })}>
+            Create project
+          </button>
+          <Input title="Invitation code" value={code} set={setCode} />
+          <button disabled={!code} onClick={() => action("projects/join", { code })}>
+            Join project
+          </button>
+        </div>
+      </Panel>
+      {p && (
+        <>
+          <Panel tag={p.role} title={p.name} extra={<a href="#/data">Data Workspace ↗</a>}>
+            <p>
+              Every saved dataset is a separate version. Select one to use it across the dashboard. Restore
+              settings in the corresponding analysis, figure or workflow panel.
+            </p>
+            {!p.history.length && (
+              <button className="ra-primary" onClick={() => goto("data")}>
+                Add your first dataset
+              </button>
+            )}
+            {w.version && (
+              <button onClick={() => action("datasets/use", { id: null })}>Return to hospital demo</button>
+            )}
+            {p.history.map((item) => (
+              <details key={item.id}>
+                <summary>
+                  {w.version === item.id ? "● Active · " : ""}
+                  {item.kind} · {item.name} · {item.created.slice(0, 16).replace("T", " ")} UTC
+                </summary>
+                <div className="ra-row">
+                  {item.kind === "dataset" && (
+                    <button onClick={() => action("datasets/use", { id: item.id })}>Use version</button>
+                  )}
+                  {item.kind === "raw" && (
+                    <button
+                      onClick={() => {
+                        sessionStorage.setItem("inspect-id", item.id);
+                        goto("data");
+                      }}
+                    >
+                      Map again
+                    </button>
+                  )}
+                  {["analysis", "workflow", "figure", "result"].includes(item.kind) && (
+                    <button
+                      onClick={() =>
+                        run(async () =>
+                          setView({
+                            id: item.id,
+                            data: (await request("resources/" + item.id + "?view=1")).item,
+                          }),
+                        )
+                      }
+                    >
+                      Inspect
+                    </button>
+                  )}
+                  <a href={"/api/resources/" + item.id} download>
+                    Download
+                  </a>
+                  {admin && (
+                    <button
+                      className="ra-danger"
+                      onClick={() =>
+                        action(
+                          "resources/" + item.id,
+                          {},
+                          "DELETE",
+                          "Permanently delete this resource and all linked versions, results and reports?",
+                        )
+                      }
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
+                <Result data={{ id: item.id, parent: item.parent, ...item.details }} />
+                {view?.id === item.id && <Result data={view.data} />}
+              </details>
+            ))}
+          </Panel>
+          <Panel tag="Project access" title="Collaborators">
+            {p.members.map((m) => (
+              <div className="ra-row ra-between" key={m.id}>
+                <span>
+                  {m.email} · {m.owner ? "owner" : m.role}
+                </span>
+                {admin && !m.owner && (
+                  <button
+                    onClick={() =>
+                      action("projects/member/" + m.id, {}, "DELETE", "Revoke this member’s access?")
+                    }
+                  >
+                    Revoke
+                  </button>
+                )}
+              </div>
+            ))}
+            {admin && (
+              <>
+                <p>
+                  Analysts can read and download files and save results. Researchers can also import and
+                  transform data. Administrators manage membership, storage and retention.
+                </p>
+                <div className="ra-row">
+                  <Input title="Invite by email address" type="email" value={email} set={setEmail} />
+                  <Select
+                    title="Role"
+                    items={["analyst", "researcher", "administrator"]}
+                    value={role}
+                    set={setRole}
+                  />
+                  <button
+                    onClick={() =>
+                      run(async () => setInvite((await request("projects/invite", { email, role })).code))
+                    }
+                  >
+                    Generate code
+                  </button>
+                </div>
+                {invite && (
+                  <p>
+                    Share this single-use code securely with the intended collaborator. Valid for 24 hours.{" "}
+                    <code>{invite}</code>
+                  </p>
+                )}
+              </>
+            )}
+          </Panel>
+          <details>
+            <summary>Recent audit events</summary>
+            <Table rows={p.audit} />
+          </details>
+          {admin && (
+            <details>
+              <summary>Retention and project deletion</summary>
+              <p>
+                Zero keeps files until manual deletion. The operator’s purge command removes resources older
+                than the selected period.
+              </p>
+              <div className="ra-row">
+                <Input title="Days" type="number" min="0" max="3650" value={days} set={setDays} />
+                <button onClick={() => action("projects/retention", { days })}>Save retention</button>
+                {p.owner && (
+                  <button
+                    className="ra-danger"
+                    onClick={() =>
+                      action(
+                        "projects/" + p.id,
+                        {},
+                        "DELETE",
+                        "Delete the entire project for every collaborator? This cannot be undone.",
+                      )
+                    }
+                  >
+                    Delete project
+                  </button>
+                )}
+              </div>
+            </details>
+          )}
+        </>
+      )}
+      <details>
+        <summary>Delete account</summary>
+        <p>
+          This permanently deletes your account and all projects you own, including files shared with
+          collaborators.
+        </p>
+        <div className="ra-row">
+          <Input title="Current password" type="password" value={pass} set={setPass} />
+          <button
+            className="ra-danger"
+            disabled={!pass}
+            onClick={() =>
+              action("account", { password: pass }, "DELETE", "Confirm permanent account and project deletion?")
+            }
+          >
+            Delete account
+          </button>
+        </div>
+      </details>
+    </>
+  );
+}
+
+export function Importer({ ctx }) {
+  const { workspace: w, schema, run } = ctx;
+  const [raw, setRaw] = useState(null);
+  const [mapping, setMapping] = useState({});
+  const [hospital, setHospital] = useState(true);
+  const [preview, setPreview] = useState();
+  const [table, setTable] = useState(w.sources[0]);
+  useEffect(() => {
+    const id = sessionStorage.getItem("inspect-id");
+    if (!id) return;
+    const timer = setTimeout(() => {
+      sessionStorage.removeItem("inspect-id");
+      run(async () => setRaw(await request("datasets/inspect/" + id)));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [run]);
+  function inspect(key, val) {
+    if (!val) return;
+    const body = new FormData();
+    body.append(key, val);
+    run(async () => {
+      const data = await request("datasets/inspect", body);
+      setMapping({});
+      setPreview(null);
+      setRaw(data);
+    });
+  }
+  function submit(approve) {
+    run(async () => {
+      const result = await request("datasets/version", { id: raw.id, mapping, hospital, approve });
+      if (approve) reload();
+      else setPreview(result);
+    });
+  }
+  if (!w.current)
+    return (
+      <Panel tag="Project imports" title="Work with your own schema">
+        <p>Open a project for versioned imports, column mapping and reversible cleaning.</p>
+        <a href="#/projects">Open Projects ↗</a>
+      </Panel>
+    );
+  return (
+    <Panel tag={w.current.name} title="Import and map a dataset">
+      <p>
+        Use synthetic or approved de-identified data only. Selecting a file saves the original to project
+        history. Files up to 50 MB, 200,000 rows and 160 fields.
+      </p>
+      {w.current.role === "analyst" ? (
+        <p>Researchers and administrators can add versions. Choose a saved dataset in Projects.</p>
+      ) : (
+        <>
+          <div className="ra-row">
+            <label>
+              CSV, TSV, XLSX, JSON, FHIR Bundle or Parquet
+              <input
+                type="file"
+                accept=".csv,.tsv,.xlsx,.json,.parquet"
+                onChange={(e) => {
+                  inspect("file", e.target.files[0]);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <button onClick={() => inspect("sample", "hospital")}>Use hospital sample</button>
+            <button onClick={() => inspect("sample", "study")}>Use follow-up sample</button>
+          </div>
+          {w.sources.length > 0 && (
+            <div className="ra-row">
+              <Select title="Approved SQL source" items={w.sources} value={table} set={setTable} />
+              <button onClick={() => inspect("table", table)}>Read table</button>
+            </div>
+          )}
+          {raw && (
+            <>
+              <h3>
+                {raw.name} · {format(raw.records)} rows
+              </h3>
+              <p>
+                Keep fields as detected or assign roles. Review possible identifiers before analysis. Excluding
+                a field leaves the original file unchanged.
+              </p>
+              <div className="ra-grid">
+                {raw.fields.map((f) => (
+                  <Select
+                    key={f.name}
+                    title={f.name + " · " + f.kind + (f.sensitive ? " · Check privacy" : "")}
+                    items={schema.roles}
+                    value={mapping[f.name]}
+                    optional
+                    empty="Keep as detected"
+                    set={(role) => {
+                      setMapping({ ...mapping, [f.name]: role });
+                      setPreview(null);
+                    }}
+                  />
+                ))}
+              </div>
+              <Check
+                title="Normalize hospital fields if all 12 roles are present"
+                value={hospital}
+                set={(v) => {
+                  setHospital(v);
+                  setPreview(null);
+                }}
+              />
+              <button onClick={() => submit(false)}>Preview changes</button>
+              {preview && (
+                <>
+                  <h3>
+                    {preview.hospital ? "Hospital dashboard enabled" : "Flexible research dataset"} ·{" "}
+                    {preview.fields.length} fields
+                  </h3>
+                  {preview.quality && (
+                    <details>
+                      <summary>{preview.quality.total_issues} findings before approval</summary>
+                      <Result data={preview.quality} />
+                    </details>
+                  )}
+                  {preview.changes.length ? <Table rows={preview.changes} /> : <p>No conversions requested.</p>}
+                  <button className="ra-primary" onClick={() => submit(true)}>
+                    Approve and activate version
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </Panel>
+  );
+}
+export function Quality({ ctx }) {
+  const { schema: s, run, workspace: w } = ctx;
+  const [steps, setSteps] = useState([]);
+  const [preview, setPreview] = useState(null);
+  function submit(approve) {
+    run(async () => {
+      const data = await request("datasets/clean", { id: s.version, steps, approve });
+      if (approve) reload();
+      else setPreview(data);
+    });
+  }
+  return (
+    <>
+      <Panel tag={s.quality.validation_status} title="Quality profile">
+        <p>
+          Outliers use the 1.5 × IQR rule. Variants count case and spacing differences. Privacy flags and unit
+          hints are heuristic and require manual inspection.
+        </p>
+        <Table
+          rows={s.fields}
+          columns={["name", "kind", "missing", "distinct", "outliers", "variants", "units", "sensitive"]}
+        />
+        {s.quality.detail_rows < s.quality.total_issues && (
+          <p>Issue details show the first 100,000 findings. The totals include all findings.</p>
+        )}
+        <details>
+          <summary>Validation summary</summary>
+          <Result data={s.quality} />
+        </details>
+        <Export ctx={ctx} body={{ topic: "Quality", version: s.version }} />
+      </Panel>
+      <Panel tag="Version control" title="Prepare a new version">
+        {w.version && w.current?.role !== "analyst" ? (
+          <>
+            <Changes
+              fields={s.fields}
+              value={steps}
+              set={(v) => {
+                setSteps(v);
+                setPreview(null);
+              }}
+            />
+            <button disabled={!steps.length} onClick={() => submit(false)}>
+              Preview changes
+            </button>
+            {preview && (
+              <>
+                <Table rows={preview.changes} />
+                <p>
+                  The original remains available in Projects. Editing a required hospital field switches the
+                  copy to flexible analysis.
+                </p>
+                <button className="ra-primary" onClick={() => submit(true)}>
+                  Approve and save new version
+                </button>
+              </>
+            )}
+          </>
+        ) : (
+          <p>
+            Open a project version with researcher access to apply transformations.{" "}
+            <a href="#/data">Go to Data Workspace ↗</a>
+          </p>
+        )}
+      </Panel>
+    </>
+  );
+}
+
+export function Explorer({ ctx }) {
+  const all = ctx.schema.fields.map((f) => f.name);
+  const [fields, setFields] = useState(all);
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState([]);
+  const [sort, setSort] = useState("");
+  const [dir, setDir] = useState("asc");
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState("20");
+  const [data, setData] = useState();
+  const [error, setError] = useState("");
+  const params = new URLSearchParams({
+    version: ctx.schema.version,
+    search: query,
+    filters: JSON.stringify(filters),
+    sort,
+    direction: dir,
+    page,
+    per_page: size,
+  });
+  if (fields.length !== all.length) fields.forEach((f) => params.append("field", f));
+  const url = "explorer?" + params;
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const id = setTimeout(async () => {
+      setError("");
+      try {
+        setData(await request(url, undefined, "GET", false, ctrl.signal));
+      } catch (e) {
+        if (!ctrl.signal.aborted) setError(e.message);
+      }
+    }, 260);
+    return () => {
+      clearTimeout(id);
+      ctrl.abort();
+    };
+  }, [url]);
+  const edit = (setter) => (v) => {
+    setter(v);
+    setPage(1);
+  };
+  return (
+    <Panel
+      tag="Dataset explorer"
+      title={data ? format(data.total_records) + " matching records" : "Searching…"}
+    >
+      <div className="ra-row">
+        <Input
+          title="Search all fields"
+          type="search"
+          placeholder="Find records"
+          value={query}
+          set={edit(setQuery)}
+        />
+        <Select title="Rows per page" items={["10", "20", "50", "100"]} value={size} set={edit(setSize)} />
+        <button
+          disabled={!!error || !fields.length}
+          onClick={() =>
+            ctx.run(async () =>
+              download(await request(url + "&export=csv", undefined, "GET", true), "filtered_records.csv"),
+            )
+          }
+        >
+          Export filtered CSV
+        </button>
+      </div>
+      <Cohort fields={ctx.schema.fields} value={filters} set={edit(setFilters)} />
+      <details>
+        <summary>Choose columns · {fields.length}</summary>
+        <Multi title="Visible fields" items={all} value={fields} set={edit(setFields)} />
+        <button onClick={() => setFields(all)}>Show all</button>
+      </details>
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : !fields.length ? (
+        <p>Select at least one column.</p>
+      ) : (
+        data && (
+          <>
+            <Table
+              key={url}
+              rows={data.records}
+              columns={fields}
+              sort={(k) => {
+                setDir(k === sort && dir === "asc" ? "desc" : "asc");
+                setSort(k);
+                setPage(1);
+              }}
+              sortKey={sort}
+              direction={dir}
+            />
+            <div className="ra-row">
+              <button disabled={data.page <= 1} onClick={() => setPage(data.page - 1)}>
+                Previous
+              </button>
+              Page {data.page} of {data.total_pages}
+              <button disabled={data.page >= data.total_pages} onClick={() => setPage(data.page + 1)}>
+                Next
+              </button>
+            </div>
+            <details>
+              <summary>Filtered column summaries</summary>
+              <Table
+                rows={data.fields}
+                columns={["name", "dtype", "distinct", "missing", "mean", "median", "sd", "minimum", "maximum"]}
+              />
+            </details>
+          </>
+        )
+      )}
+    </Panel>
+  );
+}

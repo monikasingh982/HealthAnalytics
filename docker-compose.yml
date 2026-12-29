@@ -1,0 +1,70 @@
+name: healthanalytics
+x-runtime: &runtime
+  build: .
+  image: healthanalytics:4.0.0-rc.1
+  environment: &config
+    HA_DATABASE_URL: postgresql+psycopg://research:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/research
+    HA_PUBLIC_HOST: ${HA_PUBLIC_HOST:?Set HA_PUBLIC_HOST}
+    HA_SESSION_KEY: ${HA_SESSION_KEY:?Set HA_SESSION_KEY}
+    HA_DATA_KEY: ${HA_DATA_KEY:?Set HA_DATA_KEY}
+    HA_REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@queue:6379/0
+    HA_STORAGE: /srv/storage
+  mem_limit: 2g
+  security_opt:
+    - no-new-privileges:true
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: research
+      POSTGRES_USER: research
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "research"]
+      interval: 5s
+      retries: 15
+  queue:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --save '' --appendonly no --requirepass \"$$REDIS_PASSWORD\""]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep PONG"]
+      interval: 5s
+      retries: 15
+  migrate:
+    <<: *runtime
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    <<: *runtime
+    command: ["python", "private.py"]
+    volumes:
+      - files:/srv/storage
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      queue:
+        condition: service_healthy
+  worker:
+    <<: *runtime
+    environment:
+      HA_DATA_KEY: ${HA_DATA_KEY:?Set HA_DATA_KEY}
+      HA_REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@queue:6379/0
+    command: ["python", "-m", "celery", "-A", "backend.jobs:celery", "worker", "--concurrency=1", "--loglevel=WARNING"]
+    healthcheck:
+      disable: true
+    depends_on:
+      queue:
+        condition: service_healthy
+volumes:
+  database:
+  files:

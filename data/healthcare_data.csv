@@ -1,0 +1,1501 @@
+patient_id,age,gender,diagnosis,department,admission_type,admission_date,discharge_date,length_of_stay,treatment_cost,readmitted,outcome
+PAT00001,69,Female,Heart Disease,Oncology,Elective,2025-08-16,2025-08-21,5,45621,0,Recovered
+PAT00002,32,Male,Pneumonia,Cardiology,Urgent,2025-09-30,2025-10-03,3,33792,0,Stable
+PAT00003,89,Female,Arthritis,Cardiology,Emergency,2025-10-15,2025-11-02,18,76215,1,Stable
+PAT00004,78,Male,Hypertension,Pulmonology,Emergency,2025-10-24,2025-11-04,11,62252,1,Critical
+PAT00005,38,Male,Asthma,Neurology,Emergency,2025-05-14,2025-05-29,15,49062,0,Stable
+PAT00006,41,Female,Arthritis,General Medicine,Emergency,2025-10-10,2025-10-31,21,70554,0,Recovered
+PAT00007,20,Female,Hypertension,Oncology,Emergency,2025-06-02,2025-06-22,20,69875,0,Recovered
+PAT00008,39,Female,Cancer,Neurology,Urgent,2025-03-07,2025-03-12,5,44104,0,Recovered
+PAT00009,70,Female,Arthritis,Oncology,Elective,2025-05-17,2025-05-29,12,53581,1,Recovered
+PAT00010,19,Female,Arthritis,Cardiology,Elective,2025-04-02,2025-04-06,4,24453,0,Recovered
+PAT00011,47,Male,Heart Disease,Pulmonology,Elective,2025-11-13,2025-11-28,15,65024,0,Recovered
+PAT00012,55,Other,Kidney Disease,Pulmonology,Elective,2025-09-16,2025-09-25,9,43577,0,Stable
+PAT00013,19,Female,Pneumonia,Nephrology,Emergency,2025-04-13,2025-04-20,7,53248,0,Stable
+PAT00014,81,Female,Heart Disease,General Medicine,Emergency,2025-02-24,2025-03-06,10,41344,0,Deceased
+PAT00015,77,Male,Diabetes,Pulmonology,Emergency,2025-09-14,2025-09-27,13,68339,0,Stable
+PAT00016,38,Female,Pneumonia,Cardiology,Elective,2025-04-11,2025-04-19,8,58114,0,Stable
+PAT00017,50,Male,Heart Disease,General Medicine,Elective,2025-07-17,2025-07-29,12,43390,0,Stable
+PAT00018,75,Male,Asthma,Neurology,Emergency,2025-10-28,2025-11-16,19,80515,0,Deceased
+PAT00019,39,Male,Pneumonia,Pulmonology,Elective,2025-08-14,2025-08-15,1,14310,0,Stable
+PAT00020,66,Male,Pneumonia,General Medicine,Urgent,2025-08-25,2025-09-10,16,66812,0,Critical
+PAT00021,76,Female,Hypertension,Cardiology,Urgent,2025-01-26,2025-02-12,17,68847,0,Critical
+PAT00022,59,Female,Asthma,Nephrology,Urgent,2025-05-01,2025-05-19,18,63753,1,Critical
+PAT00023,77,Female,Diabetes,Oncology,Urgent,2025-07-01,2025-07-12,11,52045,0,Recovered
+PAT00024,32,Male,Kidney Disease,Oncology,Emergency,2025-07-18,2025-08-05,18,70801,0,Recovered
+PAT00025,79,Male,Arthritis,Cardiology,Urgent,2025-10-29,2025-11-05,7,37584,0,Recovered
+PAT00026,79,Male,Cancer,Cardiology,Emergency,2025-09-12,2025-09-30,18,70760,0,Recovered
+PAT00027,64,Other,Heart Disease,Oncology,Elective,2025-05-02,2025-05-10,8,56363,0,Recovered
+PAT00028,79,Male,Hypertension,Nephrology,Elective,2025-01-31,2025-02-06,6,51436,0,Recovered
+PAT00029,68,Female,Heart Disease,General Medicine,Emergency,2025-11-11,2025-11-18,7,53598,1,Recovered
+PAT00030,72,Female,Diabetes,Oncology,Urgent,2025-10-12,2025-10-22,10,62351,0,Recovered
+PAT00031,81,Male,Arthritis,Cardiology,Urgent,2025-04-16,2025-04-27,11,59523,1,Stable
+PAT00032,20,Female,Diabetes,Pulmonology,Emergency,2025-08-12,2025-08-25,13,48346,1,Recovered
+PAT00033,68,Male,Pneumonia,Neurology,Urgent,2025-09-30,2025-10-09,9,54043,1,Stable
+PAT00034,24,Female,Cancer,Nephrology,Emergency,2025-08-20,2025-08-27,7,48908,0,Stable
+PAT00035,38,Female,Diabetes,Nephrology,Elective,2025-09-13,2025-09-22,9,52133,0,Stable
+PAT00036,56,Male,Heart Disease,Pulmonology,Elective,2025-01-24,2025-02-06,13,50223,0,Critical
+PAT00037,35,Male,Asthma,Pulmonology,Elective,2025-04-19,2025-04-22,3,26603,0,Recovered
+PAT00038,21,Female,Asthma,Cardiology,Urgent,2025-07-10,2025-07-13,3,41834,0,Recovered
+PAT00039,77,Female,Pneumonia,Oncology,Urgent,2025-12-13,2025-12-14,1,29514,0,Recovered
+PAT00040,31,Male,Kidney Disease,General Medicine,Urgent,2025-01-25,2025-02-15,21,72624,0,Recovered
+PAT00041,26,Female,Heart Disease,Nephrology,Emergency,2025-07-06,2025-07-26,20,90175,1,Stable
+PAT00042,70,Female,Heart Disease,Nephrology,Urgent,2025-10-15,2025-10-17,2,23688,0,Recovered
+PAT00043,19,Female,Diabetes,Pulmonology,Emergency,2025-04-26,2025-04-29,3,19275,0,Recovered
+PAT00044,77,Male,Cancer,Oncology,Urgent,2025-12-04,2025-12-19,15,46000,1,Recovered
+PAT00045,88,Female,Heart Disease,Nephrology,Emergency,2025-02-06,2025-02-12,6,33776,0,Recovered
+PAT00046,61,Female,Hypertension,General Medicine,Emergency,2025-10-09,2025-10-22,13,48459,0,Stable
+PAT00047,25,Male,Kidney Disease,Pulmonology,Elective,2025-05-17,2025-06-07,21,75282,1,Stable
+PAT00048,64,Male,Diabetes,General Medicine,Emergency,2025-08-15,2025-08-16,1,26412,1,Recovered
+PAT00049,52,Female,Hypertension,Oncology,Emergency,2025-11-16,2025-12-06,20,72999,0,Recovered
+PAT00050,53,Male,Pneumonia,Nephrology,Emergency,2025-11-24,2025-12-13,19,83580,1,Recovered
+PAT00051,67,Female,Asthma,Neurology,Emergency,2025-07-01,2025-07-02,1,32920,0,Recovered
+PAT00052,21,Female,Pneumonia,Nephrology,Emergency,2025-12-28,2026-01-18,21,77868,1,Critical
+PAT00053,19,Male,Asthma,Oncology,Emergency,2025-03-27,2025-03-29,2,35384,1,Recovered
+PAT00054,23,Female,Pneumonia,Nephrology,Elective,2025-02-22,2025-03-09,15,55647,0,Stable
+PAT00055,71,Male,Heart Disease,Nephrology,Emergency,2025-12-14,2025-12-28,14,74488,0,Critical
+PAT00056,21,Female,Hypertension,Cardiology,Elective,2025-12-21,2026-01-09,19,81841,0,Recovered
+PAT00057,71,Male,Asthma,Nephrology,Emergency,2025-08-23,2025-09-03,11,63475,0,Recovered
+PAT00058,80,Female,Diabetes,Nephrology,Urgent,2025-09-24,2025-10-09,15,60316,1,Critical
+PAT00059,35,Male,Hypertension,General Medicine,Urgent,2025-10-14,2025-10-20,6,49400,0,Stable
+PAT00060,61,Male,Diabetes,Neurology,Emergency,2025-04-10,2025-04-30,20,83047,0,Recovered
+PAT00061,51,Female,Hypertension,General Medicine,Urgent,2025-03-28,2025-04-06,9,42531,1,Stable
+PAT00062,79,Male,Hypertension,General Medicine,Urgent,2025-01-15,2025-01-20,5,40562,1,Stable
+PAT00063,31,Female,Pneumonia,Pulmonology,Urgent,2025-04-11,2025-05-01,20,84123,1,Recovered
+PAT00064,65,Male,Asthma,Cardiology,Elective,2025-06-14,2025-06-16,2,43030,0,Critical
+PAT00065,32,Female,Asthma,General Medicine,Emergency,2025-01-29,2025-02-04,6,45105,0,Recovered
+PAT00066,89,Male,Cancer,Oncology,Elective,2025-04-24,2025-05-12,18,77461,0,Recovered
+PAT00067,79,Female,Hypertension,Oncology,Elective,2025-04-17,2025-05-06,19,75145,0,Deceased
+PAT00068,57,Male,Heart Disease,Nephrology,Elective,2025-12-30,2026-01-08,9,42705,0,Stable
+PAT00069,70,Male,Heart Disease,Pulmonology,Emergency,2025-05-10,2025-05-31,21,69144,0,Recovered
+PAT00070,41,Male,Diabetes,Cardiology,Urgent,2025-03-25,2025-03-31,6,28065,0,Recovered
+PAT00071,43,Male,Diabetes,Cardiology,Urgent,2025-09-28,2025-10-12,14,53253,1,Stable
+PAT00072,77,Female,Pneumonia,Nephrology,Emergency,2025-09-01,2025-09-14,13,65216,0,Stable
+PAT00073,58,Male,Hypertension,Oncology,Emergency,2025-08-02,2025-08-13,11,48446,0,Stable
+PAT00074,46,Female,Diabetes,Neurology,Emergency,2025-11-02,2025-11-14,12,45178,0,Critical
+PAT00075,32,Male,Diabetes,Pulmonology,Urgent,2025-06-15,2025-07-04,19,74636,0,Critical
+PAT00076,62,Male,Kidney Disease,Nephrology,Elective,2025-10-06,2025-10-25,19,85137,0,Recovered
+PAT00077,82,Female,Hypertension,Pulmonology,Elective,2025-02-28,2025-03-21,21,80101,0,Recovered
+PAT00078,88,Female,Arthritis,Oncology,Elective,2025-03-31,2025-04-19,19,75028,0,Recovered
+PAT00079,26,Male,Pneumonia,Oncology,Elective,2025-11-27,2025-12-10,13,55886,0,Stable
+PAT00080,18,Male,Diabetes,Neurology,Emergency,2025-07-13,2025-07-27,14,47756,0,Stable
+PAT00081,25,Male,Pneumonia,Neurology,Elective,2025-05-03,2025-05-21,18,63363,0,Recovered
+PAT00082,80,Female,Asthma,Cardiology,Urgent,2025-05-16,2025-05-28,12,54321,0,Recovered
+PAT00083,28,Female,Pneumonia,Pulmonology,Urgent,2025-05-19,2025-05-23,4,34356,0,Recovered
+PAT00084,25,Male,Arthritis,Pulmonology,Urgent,2025-08-17,2025-08-27,10,49426,0,Recovered
+PAT00085,52,Female,Heart Disease,Oncology,Urgent,2025-10-01,2025-10-18,17,66926,0,Recovered
+PAT00086,52,Female,Arthritis,Cardiology,Elective,2025-02-19,2025-02-23,4,31884,0,Recovered
+PAT00087,50,Female,Heart Disease,Nephrology,Elective,2025-04-28,2025-05-10,12,63737,0,Recovered
+PAT00088,22,Female,Pneumonia,Pulmonology,Elective,2025-07-21,2025-08-03,13,61714,1,Recovered
+PAT00089,58,Male,Heart Disease,Cardiology,Urgent,2025-07-10,2025-07-14,4,34272,0,Stable
+PAT00090,45,Male,Asthma,Cardiology,Emergency,2025-12-30,2026-01-09,10,53287,1,Recovered
+PAT00091,24,Male,Hypertension,Oncology,Emergency,2025-11-19,2025-11-22,3,34350,0,Stable
+PAT00092,89,Male,Heart Disease,Cardiology,Emergency,2025-06-30,2025-07-15,15,65351,0,Stable
+PAT00093,29,Female,Heart Disease,Neurology,Elective,2025-03-19,2025-03-21,2,31289,0,Stable
+PAT00094,51,Female,Pneumonia,Neurology,Emergency,2025-03-16,2025-04-02,17,66157,0,Stable
+PAT00095,50,Male,Asthma,General Medicine,Emergency,2025-10-22,2025-10-28,6,43630,0,Recovered
+PAT00096,65,Male,Cancer,Oncology,Emergency,2025-10-08,2025-10-16,8,43068,0,Recovered
+PAT00097,40,Male,Cancer,Nephrology,Emergency,2025-01-21,2025-01-24,3,24954,0,Critical
+PAT00098,79,Female,Cancer,General Medicine,Urgent,2025-06-20,2025-07-08,18,82427,0,Stable
+PAT00099,54,Male,Cancer,Neurology,Emergency,2025-01-15,2025-01-16,1,28494,1,Critical
+PAT00100,61,Female,Hypertension,General Medicine,Elective,2025-07-30,2025-08-15,16,69183,1,Stable
+PAT00101,52,Male,Arthritis,Oncology,Elective,2025-02-17,2025-02-24,7,43617,0,Recovered
+PAT00102,82,Male,Pneumonia,Oncology,Urgent,2025-03-27,2025-03-30,3,32758,1,Recovered
+PAT00103,64,Other,Pneumonia,Cardiology,Emergency,2025-05-29,2025-06-02,4,50658,1,Stable
+PAT00104,20,Female,Kidney Disease,Pulmonology,Urgent,2025-07-07,2025-07-16,9,41197,0,Recovered
+PAT00105,18,Male,Asthma,Cardiology,Elective,2025-11-02,2025-11-07,5,21368,0,Recovered
+PAT00106,22,Female,Cancer,Oncology,Urgent,2025-05-31,2025-06-19,19,63594,1,Stable
+PAT00107,31,Female,Hypertension,Neurology,Urgent,2025-05-21,2025-06-05,15,60081,0,Recovered
+PAT00108,44,Female,Asthma,Nephrology,Emergency,2025-03-10,2025-03-18,8,44846,0,Recovered
+PAT00109,26,Male,Cancer,Neurology,Emergency,2025-09-17,2025-09-23,6,28175,0,Stable
+PAT00110,32,Female,Hypertension,Cardiology,Emergency,2025-11-30,2025-12-18,18,59224,0,Stable
+PAT00111,59,Male,Asthma,Nephrology,Elective,2025-01-09,2025-01-28,19,86195,1,Recovered
+PAT00112,68,Female,Pneumonia,Oncology,Emergency,2025-05-01,2025-05-16,15,69120,0,Stable
+PAT00113,80,Male,Pneumonia,Neurology,Emergency,2025-04-11,2025-04-18,7,50011,1,Critical
+PAT00114,69,Male,Arthritis,Oncology,Elective,2025-05-29,2025-06-08,10,53483,1,Recovered
+PAT00115,21,Male,Diabetes,Nephrology,Emergency,2025-05-26,2025-06-01,6,30058,0,Recovered
+PAT00116,40,Female,Arthritis,Nephrology,Emergency,2025-12-19,2026-01-02,14,58301,0,Recovered
+PAT00117,32,Male,Heart Disease,Neurology,Elective,2025-08-31,2025-09-17,17,78670,0,Recovered
+PAT00118,60,Female,Arthritis,Oncology,Emergency,2025-08-29,2025-09-07,9,34369,0,Recovered
+PAT00119,46,Female,Cancer,General Medicine,Elective,2025-12-03,2025-12-22,19,63862,0,Deceased
+PAT00120,53,Male,Kidney Disease,Oncology,Elective,2025-02-12,2025-02-17,5,44771,0,Stable
+PAT00121,30,Female,Asthma,Nephrology,Elective,2025-04-05,2025-04-12,7,46897,0,Stable
+PAT00122,49,Male,Kidney Disease,Oncology,Urgent,2025-08-14,2025-09-02,19,74543,0,Critical
+PAT00123,88,Female,Diabetes,Cardiology,Elective,2025-01-06,2025-01-26,20,86914,0,Critical
+PAT00124,76,Male,Heart Disease,General Medicine,Elective,2025-08-02,2025-08-09,7,48910,1,Recovered
+PAT00125,45,Female,Asthma,Pulmonology,Elective,2025-07-25,2025-07-27,2,36701,0,Recovered
+PAT00126,83,Female,Hypertension,Cardiology,Urgent,2025-03-08,2025-03-24,16,63099,1,Stable
+PAT00127,59,Female,Cancer,Pulmonology,Urgent,2025-04-10,2025-04-23,13,58782,0,Recovered
+PAT00128,62,Female,Heart Disease,Neurology,Urgent,2025-01-12,2025-01-20,8,49998,0,Recovered
+PAT00129,79,Female,Pneumonia,Pulmonology,Elective,2025-08-25,2025-08-31,6,31868,0,Stable
+PAT00130,74,Female,Diabetes,Oncology,Emergency,2025-11-18,2025-11-24,6,37419,0,Critical
+PAT00131,23,Female,Heart Disease,Pulmonology,Emergency,2025-09-15,2025-09-24,9,47908,0,Recovered
+PAT00132,45,Female,Cancer,Nephrology,Emergency,2025-12-03,2025-12-07,4,27232,0,Stable
+PAT00133,45,Male,Arthritis,Cardiology,Urgent,2025-05-15,2025-05-26,11,42598,0,Recovered
+PAT00134,61,Female,Heart Disease,Cardiology,Elective,2025-08-10,2025-08-15,5,47718,0,Stable
+PAT00135,47,Female,Arthritis,Pulmonology,Elective,2025-06-05,2025-06-22,17,62595,0,Recovered
+PAT00136,79,Female,Cancer,Cardiology,Emergency,2025-05-22,2025-06-11,20,69584,0,Critical
+PAT00137,79,Male,Pneumonia,Nephrology,Urgent,2025-06-07,2025-06-14,7,37306,0,Recovered
+PAT00138,18,Female,Asthma,Cardiology,Emergency,2025-11-22,2025-12-07,15,51483,0,Stable
+PAT00139,44,Male,Hypertension,Pulmonology,Emergency,2025-12-10,2025-12-25,15,70584,1,Recovered
+PAT00140,79,Female,Pneumonia,General Medicine,Elective,2025-09-19,2025-10-03,14,46167,1,Recovered
+PAT00141,20,Male,Arthritis,General Medicine,Elective,2025-10-10,2025-10-23,13,51938,1,Recovered
+PAT00142,87,Female,Arthritis,Neurology,Elective,2025-12-04,2025-12-15,11,57978,0,Recovered
+PAT00143,89,Other,Hypertension,Cardiology,Urgent,2025-12-10,2025-12-23,13,64311,1,Recovered
+PAT00144,44,Male,Asthma,Pulmonology,Emergency,2025-08-17,2025-08-26,9,49477,0,Recovered
+PAT00145,26,Female,Heart Disease,Cardiology,Elective,2025-10-07,2025-10-17,10,42230,0,Stable
+PAT00146,79,Male,Hypertension,Oncology,Elective,2025-12-24,2025-12-28,4,27893,1,Stable
+PAT00147,54,Female,Diabetes,Nephrology,Emergency,2025-10-17,2025-11-03,17,54770,0,Recovered
+PAT00148,68,Female,Diabetes,Cardiology,Urgent,2025-06-17,2025-07-01,14,60686,0,Stable
+PAT00149,61,Female,Cancer,Cardiology,Urgent,2025-02-16,2025-03-06,18,62646,0,Recovered
+PAT00150,41,Female,Pneumonia,General Medicine,Elective,2025-07-22,2025-08-02,11,64334,1,Recovered
+PAT00151,76,Female,Arthritis,Nephrology,Urgent,2025-08-02,2025-08-18,16,49237,0,Recovered
+PAT00152,49,Male,Asthma,Pulmonology,Elective,2025-09-03,2025-09-04,1,41473,0,Stable
+PAT00153,69,Male,Cancer,Cardiology,Emergency,2025-01-24,2025-01-31,7,33702,0,Recovered
+PAT00154,79,Female,Pneumonia,General Medicine,Elective,2025-11-17,2025-11-27,10,47782,0,Deceased
+PAT00155,75,Female,Pneumonia,Neurology,Emergency,2025-10-01,2025-10-10,9,47012,1,Recovered
+PAT00156,69,Female,Cancer,Nephrology,Emergency,2025-02-13,2025-02-16,3,35452,0,Recovered
+PAT00157,29,Female,Kidney Disease,General Medicine,Emergency,2025-11-28,2025-12-12,14,52781,0,Recovered
+PAT00158,56,Male,Pneumonia,General Medicine,Elective,2025-11-09,2025-11-24,15,74161,1,Critical
+PAT00159,19,Female,Kidney Disease,General Medicine,Elective,2025-12-29,2025-12-31,2,20963,0,Stable
+PAT00160,20,Male,Diabetes,Cardiology,Emergency,2025-06-05,2025-06-19,14,68828,0,Stable
+PAT00161,73,Female,Diabetes,Cardiology,Elective,2025-07-18,2025-08-03,16,74519,1,Critical
+PAT00162,76,Male,Pneumonia,Neurology,Urgent,2025-06-11,2025-06-18,7,39179,0,Critical
+PAT00163,19,Male,Diabetes,Oncology,Emergency,2025-08-22,2025-08-26,4,47983,0,Stable
+PAT00164,19,Male,Asthma,Oncology,Emergency,2025-06-12,2025-06-30,18,58694,0,Recovered
+PAT00165,71,Male,Kidney Disease,Oncology,Urgent,2025-04-26,2025-05-01,5,31024,1,Stable
+PAT00166,18,Female,Kidney Disease,Nephrology,Emergency,2025-04-03,2025-04-09,6,41440,1,Recovered
+PAT00167,36,Male,Pneumonia,Nephrology,Elective,2025-02-11,2025-02-18,7,32774,1,Stable
+PAT00168,19,Male,Diabetes,Neurology,Emergency,2025-10-11,2025-10-26,15,62898,1,Stable
+PAT00169,70,Male,Hypertension,Nephrology,Elective,2025-07-29,2025-07-30,1,38121,0,Stable
+PAT00170,61,Male,Arthritis,Oncology,Elective,2025-07-25,2025-07-29,4,39095,1,Recovered
+PAT00171,49,Male,Cancer,Oncology,Elective,2025-08-08,2025-08-09,1,18885,0,Stable
+PAT00172,87,Male,Cancer,General Medicine,Urgent,2025-10-07,2025-10-18,11,52761,0,Critical
+PAT00173,49,Female,Kidney Disease,Nephrology,Urgent,2025-05-16,2025-06-03,18,71776,0,Recovered
+PAT00174,85,Female,Pneumonia,Cardiology,Urgent,2025-04-16,2025-04-30,14,70928,0,Recovered
+PAT00175,72,Female,Pneumonia,Cardiology,Elective,2025-04-28,2025-05-09,11,45633,0,Stable
+PAT00176,73,Male,Asthma,General Medicine,Emergency,2025-08-25,2025-09-04,10,62316,0,Critical
+PAT00177,34,Male,Heart Disease,General Medicine,Elective,2025-11-05,2025-11-22,17,56968,0,Recovered
+PAT00178,55,Female,Arthritis,General Medicine,Emergency,2025-04-10,2025-04-14,4,51204,0,Recovered
+PAT00179,41,Female,Heart Disease,Cardiology,Urgent,2025-09-18,2025-10-03,15,78354,1,Recovered
+PAT00180,86,Male,Kidney Disease,Oncology,Emergency,2025-11-01,2025-11-17,16,71368,1,Recovered
+PAT00181,87,Male,Cancer,General Medicine,Elective,2025-12-20,2026-01-10,21,75567,0,Critical
+PAT00182,28,Male,Asthma,Neurology,Emergency,2025-10-13,2025-10-26,13,51325,1,Stable
+PAT00183,33,Male,Asthma,General Medicine,Urgent,2025-11-24,2025-12-03,9,35779,0,Stable
+PAT00184,76,Male,Asthma,Pulmonology,Urgent,2025-04-13,2025-04-24,11,68335,0,Recovered
+PAT00185,87,Female,Kidney Disease,General Medicine,Elective,2025-03-04,2025-03-15,11,42942,0,Stable
+PAT00186,20,Female,Heart Disease,Cardiology,Urgent,2025-06-24,2025-06-30,6,38391,0,Recovered
+PAT00187,37,Female,Cancer,Nephrology,Emergency,2025-10-09,2025-10-10,1,29635,0,Recovered
+PAT00188,76,Female,Asthma,General Medicine,Elective,2025-10-20,2025-10-26,6,37711,0,Recovered
+PAT00189,53,Female,Cancer,Nephrology,Urgent,2025-08-14,2025-08-27,13,58953,0,Recovered
+PAT00190,36,Female,Diabetes,Pulmonology,Emergency,2025-01-07,2025-01-12,5,40269,0,Recovered
+PAT00191,84,Female,Pneumonia,Neurology,Urgent,2025-05-07,2025-05-22,15,46658,1,Recovered
+PAT00192,36,Male,Pneumonia,Nephrology,Emergency,2025-04-02,2025-04-20,18,78737,0,Recovered
+PAT00193,37,Male,Cancer,Oncology,Emergency,2025-07-09,2025-07-29,20,84198,0,Recovered
+PAT00194,88,Male,Hypertension,General Medicine,Urgent,2025-12-25,2026-01-08,14,48958,0,Stable
+PAT00195,69,Female,Hypertension,Pulmonology,Emergency,2025-02-22,2025-03-09,15,65191,0,Recovered
+PAT00196,50,Female,Kidney Disease,Pulmonology,Urgent,2025-08-30,2025-09-04,5,31498,0,Critical
+PAT00197,57,Male,Kidney Disease,Nephrology,Urgent,2025-05-12,2025-05-16,4,18913,0,Recovered
+PAT00198,56,Female,Pneumonia,Neurology,Emergency,2025-12-30,2026-01-01,2,24889,0,Stable
+PAT00199,18,Male,Diabetes,Cardiology,Elective,2025-04-22,2025-04-29,7,35624,1,Critical
+PAT00200,28,Female,Arthritis,General Medicine,Emergency,2025-01-07,2025-01-17,10,49294,0,Critical
+PAT00201,74,Male,Heart Disease,Pulmonology,Elective,2025-08-18,2025-09-03,16,81331,1,Critical
+PAT00202,67,Male,Heart Disease,Neurology,Emergency,2025-06-05,2025-06-15,10,49215,1,Recovered
+PAT00203,40,Male,Kidney Disease,Oncology,Emergency,2025-07-16,2025-08-03,18,73977,0,Recovered
+PAT00204,48,Male,Diabetes,Pulmonology,Elective,2025-11-19,2025-12-06,17,70090,0,Recovered
+PAT00205,59,Male,Kidney Disease,Neurology,Elective,2025-12-30,2026-01-20,21,76267,0,Recovered
+PAT00206,24,Male,Arthritis,Cardiology,Urgent,2025-08-11,2025-08-24,13,67836,0,Recovered
+PAT00207,33,Female,Heart Disease,Cardiology,Urgent,2025-09-07,2025-09-08,1,46099,0,Critical
+PAT00208,77,Female,Cancer,Pulmonology,Elective,2025-03-24,2025-03-25,1,40133,0,Stable
+PAT00209,19,Male,Kidney Disease,Pulmonology,Elective,2025-08-28,2025-09-12,15,58849,0,Stable
+PAT00210,18,Female,Asthma,Nephrology,Urgent,2025-12-26,2025-12-27,1,17929,1,Critical
+PAT00211,65,Female,Cancer,General Medicine,Emergency,2025-11-19,2025-11-25,6,30870,0,Stable
+PAT00212,29,Male,Arthritis,Neurology,Elective,2025-09-20,2025-10-03,13,71025,1,Stable
+PAT00213,86,Male,Arthritis,Pulmonology,Urgent,2025-07-08,2025-07-09,1,42549,0,Stable
+PAT00214,54,Male,Kidney Disease,General Medicine,Emergency,2025-10-17,2025-10-22,5,51281,1,Recovered
+PAT00215,49,Male,Pneumonia,Nephrology,Elective,2025-12-28,2026-01-06,9,53777,0,Recovered
+PAT00216,26,Female,Kidney Disease,General Medicine,Urgent,2025-02-27,2025-03-16,17,58050,0,Critical
+PAT00217,36,Male,Pneumonia,Pulmonology,Urgent,2025-01-09,2025-01-25,16,69834,0,Critical
+PAT00218,65,Female,Arthritis,Cardiology,Elective,2025-10-31,2025-11-08,8,49967,0,Critical
+PAT00219,20,Female,Diabetes,Neurology,Emergency,2025-04-25,2025-05-12,17,61776,0,Recovered
+PAT00220,37,Male,Arthritis,Neurology,Emergency,2025-07-29,2025-08-13,15,64942,0,Critical
+PAT00221,41,Female,Heart Disease,Cardiology,Emergency,2025-02-10,2025-02-11,1,23994,0,Recovered
+PAT00222,71,Male,Cancer,Pulmonology,Urgent,2025-10-31,2025-11-12,12,56835,0,Recovered
+PAT00223,50,Female,Cancer,Neurology,Emergency,2025-06-22,2025-06-27,5,29110,0,Recovered
+PAT00224,41,Male,Hypertension,Pulmonology,Urgent,2025-08-22,2025-08-28,6,41989,0,Recovered
+PAT00225,89,Female,Hypertension,Nephrology,Emergency,2025-10-08,2025-10-09,1,46029,0,Recovered
+PAT00226,53,Female,Arthritis,Pulmonology,Emergency,2025-03-19,2025-03-20,1,11971,1,Recovered
+PAT00227,55,Male,Heart Disease,General Medicine,Elective,2025-04-18,2025-04-28,10,55529,0,Recovered
+PAT00228,42,Female,Hypertension,Cardiology,Elective,2025-10-08,2025-10-18,10,52729,0,Recovered
+PAT00229,35,Female,Cancer,Pulmonology,Emergency,2025-02-08,2025-02-11,3,43582,1,Stable
+PAT00230,83,Female,Kidney Disease,Nephrology,Elective,2025-04-29,2025-05-16,17,72386,0,Stable
+PAT00231,71,Female,Diabetes,Oncology,Elective,2025-12-01,2025-12-20,19,79708,0,Recovered
+PAT00232,52,Female,Diabetes,Cardiology,Emergency,2025-12-02,2025-12-13,11,49952,0,Recovered
+PAT00233,78,Male,Heart Disease,Neurology,Emergency,2025-01-27,2025-02-14,18,70026,0,Stable
+PAT00234,58,Male,Arthritis,General Medicine,Urgent,2025-04-14,2025-04-16,2,44873,0,Recovered
+PAT00235,50,Female,Hypertension,Neurology,Elective,2025-03-15,2025-03-24,9,57867,0,Recovered
+PAT00236,85,Male,Kidney Disease,Nephrology,Emergency,2025-07-10,2025-07-27,17,59954,0,Stable
+PAT00237,50,Female,Diabetes,Nephrology,Urgent,2025-11-20,2025-12-04,14,60340,0,Critical
+PAT00238,31,Female,Diabetes,Neurology,Urgent,2025-05-27,2025-05-31,4,34319,0,Recovered
+PAT00239,38,Male,Asthma,Cardiology,Elective,2025-09-12,2025-09-29,17,82551,1,Recovered
+PAT00240,65,Male,Arthritis,Neurology,Elective,2025-10-11,2025-10-28,17,65274,0,Recovered
+PAT00241,37,Female,Asthma,Pulmonology,Urgent,2025-08-01,2025-08-13,12,46564,1,Stable
+PAT00242,25,Male,Cancer,Neurology,Urgent,2025-05-03,2025-05-23,20,69533,1,Recovered
+PAT00243,24,Female,Diabetes,General Medicine,Urgent,2025-07-25,2025-08-12,18,60012,0,Recovered
+PAT00244,84,Male,Heart Disease,General Medicine,Elective,2025-08-28,2025-08-31,3,22386,0,Recovered
+PAT00245,34,Female,Pneumonia,Oncology,Elective,2025-12-05,2025-12-16,11,60248,0,Critical
+PAT00246,50,Male,Pneumonia,General Medicine,Elective,2025-10-13,2025-10-31,18,79759,1,Stable
+PAT00247,65,Female,Kidney Disease,Neurology,Emergency,2025-01-22,2025-01-26,4,35584,0,Stable
+PAT00248,76,Male,Diabetes,General Medicine,Elective,2025-09-16,2025-10-03,17,58629,1,Stable
+PAT00249,39,Female,Diabetes,Cardiology,Urgent,2025-12-23,2026-01-10,18,60714,0,Recovered
+PAT00250,47,Male,Cancer,General Medicine,Elective,2025-04-15,2025-04-20,5,42076,0,Critical
+PAT00251,55,Female,Diabetes,Pulmonology,Elective,2025-09-15,2025-09-29,14,73467,0,Stable
+PAT00252,68,Female,Heart Disease,Cardiology,Elective,2025-07-23,2025-08-02,10,36998,0,Recovered
+PAT00253,71,Male,Asthma,Oncology,Emergency,2025-11-06,2025-11-21,15,75254,0,Stable
+PAT00254,25,Male,Diabetes,Pulmonology,Elective,2025-09-19,2025-09-20,1,22478,0,Stable
+PAT00255,44,Male,Diabetes,Neurology,Urgent,2025-04-17,2025-05-03,16,58080,0,Stable
+PAT00256,44,Female,Cancer,Neurology,Emergency,2025-09-08,2025-09-19,11,51331,0,Recovered
+PAT00257,38,Female,Arthritis,Neurology,Emergency,2025-08-09,2025-08-29,20,91502,1,Critical
+PAT00258,47,Female,Hypertension,Pulmonology,Urgent,2025-08-10,2025-08-16,6,52745,1,Critical
+PAT00259,45,Male,Arthritis,Pulmonology,Emergency,2025-09-15,2025-10-01,16,74291,0,Recovered
+PAT00260,81,Male,Cancer,Pulmonology,Emergency,2025-07-20,2025-07-22,2,36743,0,Recovered
+PAT00261,86,Female,Arthritis,Cardiology,Urgent,2025-09-15,2025-09-16,1,43363,0,Recovered
+PAT00262,78,Female,Cancer,Nephrology,Elective,2025-12-15,2025-12-24,9,43297,0,Deceased
+PAT00263,65,Other,Heart Disease,Cardiology,Elective,2025-08-13,2025-08-25,12,67521,0,Stable
+PAT00264,36,Male,Kidney Disease,Neurology,Urgent,2025-07-21,2025-08-07,17,62888,0,Recovered
+PAT00265,21,Female,Diabetes,Nephrology,Emergency,2025-08-14,2025-08-29,15,64178,1,Recovered
+PAT00266,52,Male,Cancer,General Medicine,Elective,2025-08-24,2025-09-12,19,83618,1,Recovered
+PAT00267,81,Male,Cancer,Neurology,Elective,2025-07-02,2025-07-12,10,52311,0,Stable
+PAT00268,66,Female,Hypertension,Oncology,Urgent,2025-07-19,2025-07-31,12,59312,0,Recovered
+PAT00269,34,Female,Cancer,Cardiology,Elective,2025-12-23,2026-01-06,14,71021,0,Critical
+PAT00270,61,Other,Pneumonia,Pulmonology,Elective,2025-09-03,2025-09-12,9,54226,0,Stable
+PAT00271,47,Male,Kidney Disease,Cardiology,Elective,2025-12-19,2026-01-01,13,51544,0,Stable
+PAT00272,63,Male,Diabetes,Pulmonology,Elective,2025-04-21,2025-04-24,3,28017,0,Recovered
+PAT00273,23,Female,Diabetes,Nephrology,Urgent,2025-01-06,2025-01-27,21,72091,0,Recovered
+PAT00274,54,Female,Hypertension,Oncology,Elective,2025-08-24,2025-09-07,14,60010,1,Recovered
+PAT00275,41,Male,Heart Disease,Nephrology,Elective,2025-05-07,2025-05-28,21,78685,0,Recovered
+PAT00276,63,Male,Diabetes,Oncology,Elective,2025-04-14,2025-04-24,10,45996,1,Recovered
+PAT00277,70,Male,Pneumonia,Cardiology,Elective,2025-08-25,2025-09-10,16,73351,1,Critical
+PAT00278,77,Female,Diabetes,Pulmonology,Elective,2025-06-04,2025-06-11,7,52335,1,Recovered
+PAT00279,80,Male,Pneumonia,Nephrology,Urgent,2025-09-14,2025-09-18,4,43860,0,Recovered
+PAT00280,49,Male,Kidney Disease,Oncology,Elective,2025-08-23,2025-09-12,20,70817,0,Recovered
+PAT00281,50,Male,Kidney Disease,Neurology,Urgent,2025-10-16,2025-10-27,11,57769,0,Recovered
+PAT00282,84,Male,Asthma,Neurology,Urgent,2025-02-09,2025-02-25,16,71023,0,Deceased
+PAT00283,35,Male,Asthma,Nephrology,Elective,2025-10-15,2025-11-04,20,67955,0,Recovered
+PAT00284,42,Female,Pneumonia,Pulmonology,Elective,2025-07-16,2025-07-20,4,48601,0,Recovered
+PAT00285,71,Male,Heart Disease,Nephrology,Urgent,2025-09-30,2025-10-17,17,57045,0,Stable
+PAT00286,75,Female,Diabetes,Cardiology,Elective,2025-09-21,2025-10-04,13,56672,0,Recovered
+PAT00287,84,Male,Cancer,Oncology,Urgent,2025-02-26,2025-03-09,11,50635,1,Recovered
+PAT00288,63,Female,Diabetes,Cardiology,Elective,2025-10-25,2025-10-28,3,49971,0,Recovered
+PAT00289,41,Female,Asthma,Neurology,Elective,2025-04-08,2025-04-17,9,33388,0,Recovered
+PAT00290,49,Female,Arthritis,Oncology,Emergency,2025-05-17,2025-05-23,6,46047,0,Recovered
+PAT00291,64,Female,Cancer,Nephrology,Elective,2025-03-28,2025-04-18,21,66832,0,Recovered
+PAT00292,40,Male,Pneumonia,Cardiology,Urgent,2025-08-30,2025-09-10,11,46547,0,Stable
+PAT00293,83,Male,Cancer,General Medicine,Elective,2025-07-18,2025-08-03,16,59050,0,Recovered
+PAT00294,44,Female,Arthritis,Pulmonology,Elective,2025-11-06,2025-11-25,19,61595,0,Stable
+PAT00295,19,Other,Diabetes,Pulmonology,Urgent,2025-03-25,2025-03-30,5,42083,0,Stable
+PAT00296,34,Female,Diabetes,General Medicine,Elective,2025-08-30,2025-09-13,14,48326,0,Recovered
+PAT00297,50,Female,Heart Disease,Neurology,Elective,2025-10-08,2025-10-25,17,57855,0,Recovered
+PAT00298,26,Female,Hypertension,Oncology,Urgent,2025-11-19,2025-11-22,3,27199,0,Recovered
+PAT00299,60,Male,Cancer,Pulmonology,Elective,2025-09-09,2025-09-13,4,26601,0,Stable
+PAT00300,65,Male,Asthma,General Medicine,Emergency,2025-07-09,2025-07-25,16,68603,0,Stable
+PAT00301,56,Female,Arthritis,Nephrology,Elective,2025-06-01,2025-06-17,16,65422,1,Stable
+PAT00302,59,Female,Arthritis,General Medicine,Elective,2025-10-29,2025-11-19,21,77285,1,Recovered
+PAT00303,43,Male,Arthritis,Neurology,Elective,2025-10-05,2025-10-09,4,23628,0,Critical
+PAT00304,67,Female,Asthma,Neurology,Elective,2025-05-19,2025-06-07,19,64694,0,Recovered
+PAT00305,42,Male,Hypertension,Cardiology,Elective,2025-06-25,2025-07-12,17,69713,0,Recovered
+PAT00306,41,Female,Diabetes,Pulmonology,Emergency,2025-01-08,2025-01-21,13,49609,0,Recovered
+PAT00307,30,Male,Heart Disease,Cardiology,Elective,2025-10-22,2025-10-23,1,18145,0,Recovered
+PAT00308,77,Male,Heart Disease,General Medicine,Emergency,2025-08-23,2025-09-04,12,45105,0,Recovered
+PAT00309,24,Female,Asthma,Oncology,Elective,2025-06-12,2025-06-16,4,24999,0,Stable
+PAT00310,74,Male,Heart Disease,Oncology,Urgent,2025-02-18,2025-03-01,11,49373,0,Stable
+PAT00311,53,Female,Arthritis,Neurology,Elective,2025-10-29,2025-11-03,5,39737,0,Critical
+PAT00312,62,Female,Kidney Disease,Oncology,Elective,2025-02-07,2025-02-09,2,21641,0,Recovered
+PAT00313,37,Female,Hypertension,Oncology,Emergency,2025-05-16,2025-06-02,17,54894,0,Stable
+PAT00314,82,Male,Diabetes,Oncology,Emergency,2025-11-06,2025-11-14,8,52977,0,Recovered
+PAT00315,25,Male,Kidney Disease,General Medicine,Elective,2025-08-07,2025-08-13,6,46007,0,Recovered
+PAT00316,33,Male,Hypertension,Oncology,Emergency,2025-12-14,2026-01-04,21,85681,0,Recovered
+PAT00317,31,Other,Pneumonia,Nephrology,Elective,2025-10-23,2025-11-01,9,40965,0,Recovered
+PAT00318,32,Female,Cancer,Oncology,Emergency,2025-02-03,2025-02-16,13,51621,0,Recovered
+PAT00319,83,Female,Asthma,Oncology,Urgent,2025-12-18,2025-12-29,11,53969,0,Recovered
+PAT00320,49,Female,Arthritis,Cardiology,Elective,2025-03-20,2025-04-05,16,64780,0,Stable
+PAT00321,80,Female,Heart Disease,General Medicine,Emergency,2025-08-24,2025-09-09,16,65774,0,Critical
+PAT00322,68,Female,Pneumonia,Neurology,Urgent,2025-09-30,2025-10-02,2,18139,0,Recovered
+PAT00323,42,Male,Heart Disease,Cardiology,Emergency,2025-06-10,2025-06-20,10,57329,0,Deceased
+PAT00324,75,Female,Kidney Disease,Pulmonology,Emergency,2025-06-24,2025-07-06,12,64750,0,Stable
+PAT00325,80,Male,Diabetes,General Medicine,Elective,2025-11-04,2025-11-12,8,35137,1,Recovered
+PAT00326,79,Female,Diabetes,Nephrology,Elective,2025-08-09,2025-08-20,11,65173,1,Stable
+PAT00327,39,Female,Diabetes,General Medicine,Elective,2025-01-09,2025-01-19,10,62554,0,Recovered
+PAT00328,75,Female,Arthritis,Pulmonology,Emergency,2025-10-16,2025-10-29,13,56828,1,Stable
+PAT00329,75,Male,Heart Disease,Pulmonology,Elective,2025-04-23,2025-05-10,17,69448,0,Stable
+PAT00330,66,Male,Pneumonia,Pulmonology,Emergency,2025-07-24,2025-07-31,7,50118,0,Deceased
+PAT00331,69,Male,Diabetes,Neurology,Emergency,2025-07-05,2025-07-08,3,39265,0,Stable
+PAT00332,59,Male,Pneumonia,Oncology,Urgent,2025-12-07,2025-12-27,20,83689,1,Stable
+PAT00333,87,Male,Heart Disease,General Medicine,Elective,2025-07-16,2025-07-29,13,59245,0,Stable
+PAT00334,32,Female,Arthritis,Oncology,Emergency,2025-09-23,2025-10-12,19,78424,1,Recovered
+PAT00335,71,Female,Kidney Disease,Oncology,Elective,2025-09-19,2025-09-26,7,48341,0,Recovered
+PAT00336,77,Male,Arthritis,Nephrology,Emergency,2025-09-05,2025-09-14,9,45719,0,Recovered
+PAT00337,25,Male,Pneumonia,Pulmonology,Urgent,2025-04-25,2025-05-14,19,66626,0,Recovered
+PAT00338,70,Male,Arthritis,Neurology,Emergency,2025-05-01,2025-05-14,13,61320,0,Recovered
+PAT00339,77,Female,Arthritis,Nephrology,Emergency,2025-05-21,2025-05-29,8,49712,0,Critical
+PAT00340,22,Female,Kidney Disease,Cardiology,Elective,2025-03-06,2025-03-24,18,65812,0,Recovered
+PAT00341,85,Female,Heart Disease,Neurology,Elective,2025-10-03,2025-10-05,2,28331,0,Deceased
+PAT00342,23,Female,Heart Disease,Oncology,Elective,2025-11-09,2025-11-27,18,71343,0,Stable
+PAT00343,64,Other,Asthma,Neurology,Emergency,2025-08-27,2025-09-14,18,65056,0,Stable
+PAT00344,72,Female,Arthritis,Pulmonology,Emergency,2025-10-29,2025-11-09,11,62767,1,Critical
+PAT00345,57,Male,Heart Disease,Cardiology,Elective,2025-01-10,2025-01-11,1,28011,0,Recovered
+PAT00346,69,Female,Heart Disease,Pulmonology,Emergency,2025-08-21,2025-09-04,14,52010,0,Critical
+PAT00347,33,Male,Hypertension,Cardiology,Urgent,2025-07-14,2025-07-30,16,60808,0,Recovered
+PAT00348,30,Female,Diabetes,Nephrology,Emergency,2025-01-12,2025-01-23,11,60135,0,Recovered
+PAT00349,47,Male,Asthma,Oncology,Elective,2025-06-26,2025-06-27,1,33416,1,Recovered
+PAT00350,36,Female,Cancer,Cardiology,Elective,2025-06-26,2025-07-03,7,31242,1,Recovered
+PAT00351,34,Female,Asthma,Cardiology,Emergency,2025-08-05,2025-08-21,16,56410,0,Stable
+PAT00352,80,Female,Asthma,Cardiology,Elective,2025-01-11,2025-01-25,14,65775,0,Recovered
+PAT00353,36,Female,Cancer,Neurology,Urgent,2025-04-28,2025-05-13,15,71674,1,Recovered
+PAT00354,75,Male,Hypertension,Nephrology,Emergency,2025-06-13,2025-06-27,14,57969,1,Critical
+PAT00355,72,Male,Arthritis,Neurology,Urgent,2025-02-08,2025-03-01,21,96997,1,Stable
+PAT00356,79,Male,Kidney Disease,Oncology,Elective,2025-02-22,2025-03-05,11,65133,1,Recovered
+PAT00357,40,Male,Heart Disease,Cardiology,Emergency,2025-08-06,2025-08-22,16,49802,0,Stable
+PAT00358,26,Female,Diabetes,Nephrology,Elective,2025-07-25,2025-08-13,19,77012,0,Stable
+PAT00359,29,Male,Pneumonia,Nephrology,Emergency,2025-11-08,2025-11-25,17,80257,0,Critical
+PAT00360,18,Female,Arthritis,General Medicine,Elective,2025-12-26,2026-01-01,6,34375,0,Recovered
+PAT00361,75,Female,Cancer,Oncology,Urgent,2025-02-25,2025-03-08,11,57987,0,Recovered
+PAT00362,18,Female,Kidney Disease,Nephrology,Urgent,2025-04-28,2025-05-15,17,51382,0,Recovered
+PAT00363,51,Male,Arthritis,Cardiology,Urgent,2025-09-10,2025-09-19,9,38685,0,Recovered
+PAT00364,65,Female,Cancer,Cardiology,Urgent,2025-10-13,2025-10-31,18,77868,0,Critical
+PAT00365,18,Female,Heart Disease,Nephrology,Elective,2025-09-25,2025-10-12,17,59514,0,Recovered
+PAT00366,33,Male,Hypertension,Neurology,Emergency,2025-10-18,2025-10-30,12,66584,0,Critical
+PAT00367,78,Female,Arthritis,Oncology,Elective,2025-11-29,2025-12-04,5,26073,0,Recovered
+PAT00368,81,Female,Cancer,Cardiology,Emergency,2025-06-29,2025-07-10,11,54077,1,Deceased
+PAT00369,80,Male,Heart Disease,Nephrology,Elective,2025-12-24,2025-12-28,4,25697,1,Recovered
+PAT00370,86,Female,Heart Disease,Cardiology,Elective,2025-08-23,2025-08-27,4,46155,0,Critical
+PAT00371,39,Male,Hypertension,Nephrology,Emergency,2025-12-09,2025-12-12,3,45522,0,Critical
+PAT00372,84,Male,Asthma,Oncology,Emergency,2025-07-15,2025-08-01,17,59663,0,Critical
+PAT00373,43,Male,Arthritis,Nephrology,Elective,2025-11-04,2025-11-11,7,51942,0,Recovered
+PAT00374,33,Male,Arthritis,General Medicine,Elective,2025-03-21,2025-03-25,4,26071,0,Recovered
+PAT00375,68,Male,Asthma,Nephrology,Elective,2025-05-15,2025-05-28,13,49255,0,Stable
+PAT00376,74,Male,Diabetes,Nephrology,Elective,2025-01-22,2025-02-03,12,55208,1,Recovered
+PAT00377,46,Female,Diabetes,Oncology,Elective,2025-11-27,2025-11-28,1,19605,0,Recovered
+PAT00378,86,Female,Asthma,Nephrology,Elective,2025-08-13,2025-09-03,21,83636,0,Recovered
+PAT00379,64,Female,Kidney Disease,Oncology,Emergency,2025-02-27,2025-03-18,19,61707,0,Recovered
+PAT00380,79,Male,Pneumonia,General Medicine,Emergency,2025-04-03,2025-04-24,21,83761,0,Recovered
+PAT00381,86,Male,Heart Disease,Oncology,Elective,2025-07-11,2025-07-31,20,69997,0,Recovered
+PAT00382,33,Female,Pneumonia,Cardiology,Elective,2025-04-13,2025-05-01,18,76675,1,Recovered
+PAT00383,65,Male,Heart Disease,Oncology,Emergency,2025-01-07,2025-01-18,11,60460,0,Recovered
+PAT00384,56,Male,Asthma,General Medicine,Elective,2025-05-08,2025-05-28,20,83081,0,Stable
+PAT00385,50,Female,Diabetes,Pulmonology,Emergency,2025-02-24,2025-02-27,3,30524,0,Recovered
+PAT00386,40,Male,Kidney Disease,Nephrology,Elective,2025-08-19,2025-09-05,17,62145,0,Recovered
+PAT00387,27,Female,Diabetes,Oncology,Elective,2025-12-28,2026-01-09,12,47659,0,Critical
+PAT00388,86,Female,Pneumonia,Nephrology,Elective,2025-03-03,2025-03-13,10,48333,0,Deceased
+PAT00389,51,Male,Diabetes,Neurology,Urgent,2025-08-28,2025-09-05,8,60503,0,Deceased
+PAT00390,69,Male,Asthma,Cardiology,Emergency,2025-03-31,2025-04-15,15,52266,0,Critical
+PAT00391,27,Female,Kidney Disease,Cardiology,Urgent,2025-08-20,2025-08-25,5,38791,1,Recovered
+PAT00392,36,Male,Pneumonia,Neurology,Elective,2025-08-21,2025-08-25,4,45887,0,Stable
+PAT00393,75,Male,Kidney Disease,Neurology,Elective,2025-12-20,2026-01-10,21,75202,0,Recovered
+PAT00394,18,Other,Arthritis,Oncology,Elective,2025-11-29,2025-12-19,20,75863,0,Stable
+PAT00395,86,Male,Heart Disease,Neurology,Elective,2025-10-19,2025-11-07,19,79957,0,Recovered
+PAT00396,21,Female,Diabetes,Pulmonology,Elective,2025-12-11,2026-01-01,21,81237,0,Stable
+PAT00397,33,Other,Kidney Disease,Nephrology,Elective,2025-06-01,2025-06-05,4,49000,0,Recovered
+PAT00398,41,Male,Hypertension,Nephrology,Emergency,2025-05-25,2025-06-09,15,55843,0,Recovered
+PAT00399,19,Male,Arthritis,General Medicine,Emergency,2025-05-10,2025-05-27,17,60360,0,Stable
+PAT00400,49,Male,Diabetes,Neurology,Elective,2025-05-21,2025-06-02,12,49642,0,Recovered
+PAT00401,41,Male,Heart Disease,Neurology,Emergency,2025-04-03,2025-04-06,3,43992,0,Recovered
+PAT00402,29,Male,Kidney Disease,Pulmonology,Elective,2025-04-24,2025-05-04,10,57774,0,Recovered
+PAT00403,67,Female,Pneumonia,Cardiology,Emergency,2025-10-11,2025-10-26,15,70292,0,Recovered
+PAT00404,52,Male,Heart Disease,Cardiology,Elective,2025-05-23,2025-06-02,10,56515,1,Recovered
+PAT00405,50,Female,Hypertension,Nephrology,Urgent,2025-08-11,2025-08-29,18,73180,0,Critical
+PAT00406,50,Other,Kidney Disease,Nephrology,Urgent,2025-08-20,2025-08-21,1,37897,0,Recovered
+PAT00407,78,Female,Cancer,Oncology,Elective,2025-02-02,2025-02-05,3,24092,0,Recovered
+PAT00408,68,Female,Cancer,Pulmonology,Elective,2025-10-03,2025-10-24,21,71586,0,Recovered
+PAT00409,60,Male,Asthma,General Medicine,Urgent,2025-06-19,2025-07-01,12,52130,0,Stable
+PAT00410,29,Female,Diabetes,General Medicine,Elective,2025-05-20,2025-05-21,1,22250,1,Stable
+PAT00411,84,Female,Pneumonia,Pulmonology,Emergency,2025-12-23,2025-12-26,3,46305,0,Stable
+PAT00412,82,Male,Asthma,General Medicine,Urgent,2025-07-20,2025-07-23,3,17174,1,Stable
+PAT00413,50,Male,Kidney Disease,Cardiology,Elective,2025-01-23,2025-01-28,5,34921,0,Critical
+PAT00414,57,Female,Cancer,General Medicine,Elective,2025-08-12,2025-08-31,19,81935,0,Critical
+PAT00415,60,Male,Cancer,General Medicine,Emergency,2025-09-27,2025-09-28,1,29412,0,Stable
+PAT00416,61,Male,Cancer,Pulmonology,Emergency,2025-12-13,2025-12-17,4,32303,0,Recovered
+PAT00417,46,Male,Kidney Disease,Pulmonology,Urgent,2025-06-02,2025-06-06,4,33595,0,Stable
+PAT00418,30,Male,Cancer,General Medicine,Elective,2025-11-29,2025-12-16,17,63101,1,Recovered
+PAT00419,29,Female,Heart Disease,Neurology,Emergency,2025-03-26,2025-04-09,14,60635,0,Stable
+PAT00420,63,Female,Arthritis,Pulmonology,Emergency,2025-04-19,2025-05-07,18,64127,1,Stable
+PAT00421,19,Female,Kidney Disease,Oncology,Elective,2025-01-31,2025-02-01,1,32147,1,Stable
+PAT00422,52,Male,Pneumonia,Oncology,Elective,2025-08-17,2025-09-02,16,59418,1,Stable
+PAT00423,25,Male,Arthritis,Cardiology,Emergency,2025-08-28,2025-08-31,3,20109,0,Recovered
+PAT00424,43,Male,Asthma,General Medicine,Urgent,2025-12-29,2026-01-19,21,73334,0,Recovered
+PAT00425,51,Male,Pneumonia,Neurology,Emergency,2025-11-06,2025-11-15,9,50640,0,Recovered
+PAT00426,24,Male,Arthritis,Cardiology,Elective,2025-05-21,2025-05-25,4,28633,0,Critical
+PAT00427,85,Female,Hypertension,General Medicine,Elective,2025-06-05,2025-06-26,21,88582,0,Stable
+PAT00428,75,Male,Cancer,Pulmonology,Emergency,2025-10-26,2025-10-31,5,42225,0,Stable
+PAT00429,46,Female,Hypertension,Oncology,Urgent,2025-12-11,2025-12-22,11,52287,0,Stable
+PAT00430,53,Male,Diabetes,Nephrology,Elective,2025-04-09,2025-04-30,21,90272,1,Stable
+PAT00431,38,Male,Diabetes,Neurology,Urgent,2025-02-16,2025-02-25,9,62254,1,Critical
+PAT00432,53,Male,Arthritis,Nephrology,Emergency,2025-11-23,2025-11-26,3,39394,0,Stable
+PAT00433,27,Female,Hypertension,Oncology,Emergency,2025-03-08,2025-03-14,6,21722,0,Stable
+PAT00434,41,Female,Kidney Disease,Nephrology,Emergency,2025-03-03,2025-03-14,11,63691,0,Stable
+PAT00435,81,Female,Pneumonia,Pulmonology,Elective,2025-04-19,2025-04-28,9,47421,0,Recovered
+PAT00436,66,Male,Hypertension,General Medicine,Elective,2025-06-16,2025-07-01,15,74119,0,Stable
+PAT00437,53,Male,Diabetes,Pulmonology,Urgent,2025-02-06,2025-02-09,3,22113,0,Recovered
+PAT00438,41,Female,Hypertension,Nephrology,Elective,2025-04-29,2025-04-30,1,30266,0,Recovered
+PAT00439,40,Male,Kidney Disease,Pulmonology,Urgent,2025-03-27,2025-04-16,20,60719,0,Stable
+PAT00440,79,Female,Hypertension,Oncology,Elective,2025-02-21,2025-03-12,19,76674,0,Recovered
+PAT00441,54,Male,Pneumonia,Neurology,Emergency,2025-04-01,2025-04-15,14,72777,0,Deceased
+PAT00442,29,Male,Asthma,Pulmonology,Emergency,2025-10-16,2025-11-02,17,63543,1,Recovered
+PAT00443,72,Male,Kidney Disease,Oncology,Elective,2025-12-03,2025-12-17,14,66436,0,Recovered
+PAT00444,30,Male,Diabetes,Neurology,Emergency,2025-10-25,2025-11-11,17,53907,0,Recovered
+PAT00445,40,Female,Pneumonia,General Medicine,Emergency,2025-07-23,2025-08-06,14,64470,0,Recovered
+PAT00446,47,Male,Hypertension,Nephrology,Elective,2025-08-26,2025-09-07,12,52462,0,Recovered
+PAT00447,34,Male,Hypertension,General Medicine,Urgent,2025-06-04,2025-06-20,16,62509,0,Recovered
+PAT00448,79,Male,Asthma,Cardiology,Emergency,2025-08-28,2025-08-29,1,36989,0,Recovered
+PAT00449,30,Male,Diabetes,Oncology,Urgent,2025-05-16,2025-05-29,13,62563,0,Recovered
+PAT00450,76,Female,Diabetes,Neurology,Urgent,2025-12-28,2026-01-03,6,39183,0,Recovered
+PAT00451,36,Female,Heart Disease,Pulmonology,Elective,2025-03-05,2025-03-22,17,78870,0,Stable
+PAT00452,66,Female,Diabetes,General Medicine,Emergency,2025-05-03,2025-05-15,12,40415,0,Recovered
+PAT00453,29,Female,Asthma,Neurology,Emergency,2025-09-11,2025-09-30,19,80613,0,Stable
+PAT00454,78,Male,Cancer,Oncology,Elective,2025-04-24,2025-04-30,6,34910,0,Stable
+PAT00455,36,Female,Heart Disease,Cardiology,Elective,2025-01-20,2025-01-27,7,41375,0,Recovered
+PAT00456,26,Male,Heart Disease,General Medicine,Urgent,2025-01-16,2025-01-17,1,26933,1,Critical
+PAT00457,88,Male,Hypertension,Nephrology,Elective,2025-05-25,2025-05-26,1,20446,1,Stable
+PAT00458,45,Female,Hypertension,Neurology,Emergency,2025-07-27,2025-08-01,5,34098,0,Stable
+PAT00459,69,Male,Diabetes,Nephrology,Emergency,2025-01-19,2025-01-25,6,36959,1,Recovered
+PAT00460,33,Female,Heart Disease,Neurology,Elective,2025-06-15,2025-07-01,16,62892,1,Stable
+PAT00461,86,Male,Arthritis,Neurology,Emergency,2025-02-07,2025-02-23,16,66224,1,Stable
+PAT00462,29,Female,Hypertension,Oncology,Emergency,2025-06-30,2025-07-14,14,73007,0,Recovered
+PAT00463,42,Female,Asthma,Oncology,Elective,2025-12-15,2025-12-16,1,14329,0,Recovered
+PAT00464,69,Female,Arthritis,Oncology,Emergency,2025-04-15,2025-04-28,13,52782,1,Recovered
+PAT00465,70,Female,Hypertension,Pulmonology,Emergency,2025-04-10,2025-04-30,20,71166,0,Stable
+PAT00466,40,Female,Kidney Disease,Neurology,Elective,2025-03-31,2025-04-10,10,38308,0,Recovered
+PAT00467,33,Male,Kidney Disease,General Medicine,Emergency,2025-10-27,2025-11-06,10,40460,0,Stable
+PAT00468,74,Female,Hypertension,Nephrology,Emergency,2025-11-28,2025-12-07,9,54670,0,Recovered
+PAT00469,56,Male,Heart Disease,Oncology,Elective,2025-03-20,2025-04-02,13,60638,0,Stable
+PAT00470,70,Female,Cancer,Oncology,Urgent,2025-03-14,2025-03-17,3,48253,0,Recovered
+PAT00471,59,Female,Cancer,Nephrology,Emergency,2025-06-25,2025-07-13,18,70757,1,Recovered
+PAT00472,75,Female,Heart Disease,Nephrology,Urgent,2025-04-06,2025-04-26,20,63218,0,Stable
+PAT00473,56,Male,Pneumonia,Neurology,Elective,2025-12-11,2025-12-13,2,15633,1,Recovered
+PAT00474,31,Male,Cancer,Oncology,Elective,2025-04-13,2025-04-30,17,82940,1,Recovered
+PAT00475,22,Female,Kidney Disease,Nephrology,Urgent,2025-08-12,2025-08-31,19,71616,0,Recovered
+PAT00476,52,Male,Asthma,Pulmonology,Elective,2025-01-06,2025-01-19,13,58750,0,Recovered
+PAT00477,35,Male,Heart Disease,Pulmonology,Urgent,2025-05-02,2025-05-15,13,66031,1,Critical
+PAT00478,26,Male,Diabetes,Oncology,Emergency,2025-08-24,2025-08-25,1,19667,0,Stable
+PAT00479,75,Female,Kidney Disease,Nephrology,Emergency,2025-04-26,2025-04-28,2,26965,0,Recovered
+PAT00480,34,Female,Asthma,Neurology,Urgent,2025-06-12,2025-06-13,1,35492,0,Recovered
+PAT00481,24,Male,Asthma,Neurology,Elective,2025-08-14,2025-08-19,5,47364,0,Recovered
+PAT00482,63,Male,Heart Disease,Neurology,Emergency,2025-08-18,2025-08-21,3,41439,0,Stable
+PAT00483,30,Male,Asthma,Cardiology,Elective,2025-07-01,2025-07-08,7,59368,0,Recovered
+PAT00484,57,Female,Heart Disease,Oncology,Urgent,2025-09-06,2025-09-19,13,63086,0,Recovered
+PAT00485,59,Female,Cancer,Neurology,Urgent,2025-11-14,2025-12-02,18,63127,0,Recovered
+PAT00486,26,Male,Hypertension,Pulmonology,Emergency,2025-07-29,2025-08-19,21,65283,1,Stable
+PAT00487,67,Male,Kidney Disease,Nephrology,Urgent,2025-05-24,2025-05-31,7,36180,0,Recovered
+PAT00488,44,Male,Pneumonia,General Medicine,Emergency,2025-12-11,2025-12-12,1,17775,1,Stable
+PAT00489,83,Female,Hypertension,General Medicine,Emergency,2025-04-06,2025-04-11,5,36378,0,Recovered
+PAT00490,22,Female,Kidney Disease,Neurology,Elective,2025-12-12,2025-12-29,17,82109,0,Recovered
+PAT00491,46,Male,Heart Disease,General Medicine,Emergency,2025-09-01,2025-09-09,8,47286,0,Recovered
+PAT00492,54,Male,Kidney Disease,General Medicine,Emergency,2025-03-27,2025-04-11,15,58593,1,Recovered
+PAT00493,55,Male,Cancer,Cardiology,Elective,2025-07-03,2025-07-23,20,75840,0,Recovered
+PAT00494,25,Female,Heart Disease,Pulmonology,Emergency,2025-05-01,2025-05-05,4,36588,0,Recovered
+PAT00495,82,Male,Hypertension,Pulmonology,Emergency,2025-11-28,2025-11-30,2,12891,1,Recovered
+PAT00496,34,Female,Diabetes,Cardiology,Emergency,2025-04-02,2025-04-07,5,31512,0,Recovered
+PAT00497,88,Female,Diabetes,Cardiology,Elective,2025-03-11,2025-03-12,1,33811,0,Recovered
+PAT00498,62,Male,Arthritis,General Medicine,Elective,2025-05-13,2025-05-18,5,36773,0,Critical
+PAT00499,21,Male,Arthritis,Oncology,Urgent,2025-10-06,2025-10-12,6,39076,1,Recovered
+PAT00500,53,Male,Kidney Disease,Nephrology,Urgent,2025-05-17,2025-05-19,2,21345,0,Stable
+PAT00501,87,Female,Diabetes,Nephrology,Elective,2025-11-10,2025-11-11,1,23545,0,Recovered
+PAT00502,48,Female,Heart Disease,General Medicine,Urgent,2025-07-06,2025-07-10,4,48157,1,Recovered
+PAT00503,36,Female,Asthma,Nephrology,Emergency,2025-08-09,2025-08-16,7,37993,1,Recovered
+PAT00504,78,Female,Heart Disease,Cardiology,Emergency,2025-02-15,2025-02-16,1,33307,0,Recovered
+PAT00505,71,Male,Asthma,Pulmonology,Urgent,2025-10-05,2025-10-06,1,17438,0,Recovered
+PAT00506,56,Female,Hypertension,Nephrology,Elective,2025-07-11,2025-07-19,8,43021,0,Recovered
+PAT00507,36,Female,Pneumonia,General Medicine,Urgent,2025-01-08,2025-01-28,20,76601,0,Stable
+PAT00508,56,Male,Asthma,Oncology,Elective,2025-10-03,2025-10-19,16,55109,1,Recovered
+PAT00509,84,Female,Diabetes,General Medicine,Urgent,2025-06-28,2025-07-19,21,64054,0,Recovered
+PAT00510,62,Female,Heart Disease,Neurology,Elective,2025-11-30,2025-12-13,13,67248,0,Recovered
+PAT00511,30,Female,Hypertension,General Medicine,Elective,2025-02-08,2025-02-26,18,71752,0,Stable
+PAT00512,75,Female,Diabetes,Cardiology,Elective,2025-10-20,2025-11-09,20,74250,0,Stable
+PAT00513,37,Female,Hypertension,Pulmonology,Elective,2025-06-27,2025-07-07,10,54836,0,Recovered
+PAT00514,89,Female,Pneumonia,Pulmonology,Elective,2025-06-11,2025-06-23,12,47978,0,Recovered
+PAT00515,78,Male,Cancer,Nephrology,Urgent,2025-11-27,2025-11-28,1,30616,0,Recovered
+PAT00516,56,Male,Heart Disease,Cardiology,Emergency,2025-04-14,2025-04-24,10,41238,0,Recovered
+PAT00517,18,Female,Kidney Disease,Neurology,Emergency,2025-06-10,2025-06-19,9,50023,0,Stable
+PAT00518,20,Male,Heart Disease,Cardiology,Elective,2025-10-14,2025-10-17,3,38932,0,Stable
+PAT00519,79,Male,Arthritis,General Medicine,Elective,2025-05-03,2025-05-22,19,69529,1,Recovered
+PAT00520,80,Male,Pneumonia,Cardiology,Urgent,2025-02-23,2025-03-04,9,49621,0,Recovered
+PAT00521,42,Male,Heart Disease,Cardiology,Emergency,2025-02-03,2025-02-13,10,48638,0,Stable
+PAT00522,73,Female,Arthritis,Neurology,Elective,2025-08-30,2025-09-18,19,63913,1,Recovered
+PAT00523,50,Female,Kidney Disease,General Medicine,Elective,2025-04-23,2025-05-09,16,69894,0,Recovered
+PAT00524,55,Male,Asthma,Oncology,Elective,2025-11-14,2025-12-02,18,64571,0,Stable
+PAT00525,23,Male,Hypertension,Oncology,Urgent,2025-01-23,2025-02-06,14,59286,0,Recovered
+PAT00526,75,Male,Kidney Disease,Pulmonology,Emergency,2025-02-15,2025-02-18,3,25992,1,Recovered
+PAT00527,61,Female,Diabetes,Nephrology,Elective,2025-11-08,2025-11-10,2,42836,0,Recovered
+PAT00528,62,Female,Pneumonia,Cardiology,Urgent,2025-05-15,2025-05-16,1,13565,1,Stable
+PAT00529,49,Male,Asthma,Pulmonology,Urgent,2025-04-28,2025-05-16,18,85342,0,Recovered
+PAT00530,62,Female,Diabetes,Neurology,Elective,2025-07-08,2025-07-17,9,61676,0,Critical
+PAT00531,78,Female,Diabetes,Oncology,Elective,2025-05-11,2025-05-24,13,57974,1,Stable
+PAT00532,64,Female,Pneumonia,Cardiology,Emergency,2025-07-31,2025-08-02,2,17314,1,Recovered
+PAT00533,38,Female,Asthma,Neurology,Elective,2025-04-23,2025-04-30,7,46672,0,Recovered
+PAT00534,53,Male,Cancer,Nephrology,Urgent,2025-02-13,2025-03-01,16,70266,1,Recovered
+PAT00535,36,Female,Diabetes,Neurology,Elective,2025-05-08,2025-05-29,21,75321,0,Recovered
+PAT00536,37,Male,Diabetes,Cardiology,Emergency,2025-12-30,2026-01-18,19,60938,0,Stable
+PAT00537,74,Female,Asthma,Nephrology,Emergency,2025-06-07,2025-06-22,15,77988,0,Stable
+PAT00538,35,Female,Heart Disease,Neurology,Emergency,2025-09-30,2025-10-11,11,44636,0,Recovered
+PAT00539,64,Female,Diabetes,Nephrology,Emergency,2025-11-11,2025-11-12,1,30202,0,Stable
+PAT00540,66,Female,Hypertension,Cardiology,Emergency,2025-12-21,2026-01-11,21,79843,0,Recovered
+PAT00541,31,Male,Asthma,Cardiology,Elective,2025-12-06,2025-12-13,7,50825,0,Stable
+PAT00542,32,Female,Diabetes,Nephrology,Emergency,2025-02-14,2025-03-06,20,80877,0,Stable
+PAT00543,48,Other,Pneumonia,General Medicine,Emergency,2025-04-18,2025-04-26,8,60511,1,Recovered
+PAT00544,18,Female,Kidney Disease,Pulmonology,Elective,2025-08-07,2025-08-17,10,61492,1,Recovered
+PAT00545,71,Male,Hypertension,Neurology,Emergency,2025-11-14,2025-11-19,5,32476,1,Stable
+PAT00546,20,Male,Arthritis,Neurology,Emergency,2025-11-11,2025-11-20,9,54073,0,Stable
+PAT00547,33,Male,Arthritis,General Medicine,Emergency,2025-06-26,2025-06-27,1,22200,0,Recovered
+PAT00548,74,Female,Kidney Disease,General Medicine,Emergency,2025-08-16,2025-08-18,2,31931,0,Recovered
+PAT00549,29,Female,Arthritis,General Medicine,Elective,2025-07-10,2025-07-29,19,60619,1,Stable
+PAT00550,33,Male,Kidney Disease,Oncology,Emergency,2025-06-09,2025-06-23,14,63893,0,Recovered
+PAT00551,89,Female,Diabetes,Oncology,Urgent,2025-09-24,2025-10-14,20,62128,1,Recovered
+PAT00552,41,Female,Hypertension,Nephrology,Urgent,2025-12-24,2026-01-03,10,49812,1,Recovered
+PAT00553,45,Female,Hypertension,Oncology,Elective,2025-11-22,2025-12-01,9,42656,1,Recovered
+PAT00554,25,Female,Heart Disease,Cardiology,Elective,2025-07-09,2025-07-19,10,41619,0,Recovered
+PAT00555,53,Female,Kidney Disease,Nephrology,Urgent,2025-06-24,2025-06-30,6,41725,0,Deceased
+PAT00556,25,Female,Hypertension,Neurology,Elective,2025-10-17,2025-11-03,17,58706,0,Stable
+PAT00557,75,Male,Heart Disease,Pulmonology,Emergency,2025-12-23,2025-12-29,6,50406,0,Recovered
+PAT00558,77,Female,Asthma,Cardiology,Elective,2025-05-25,2025-05-29,4,49119,0,Recovered
+PAT00559,67,Female,Heart Disease,Neurology,Urgent,2025-08-20,2025-09-09,20,65697,0,Recovered
+PAT00560,45,Female,Pneumonia,Neurology,Emergency,2025-12-26,2025-12-29,3,26155,0,Recovered
+PAT00561,58,Female,Cancer,Nephrology,Emergency,2025-07-23,2025-08-11,19,79087,0,Critical
+PAT00562,81,Female,Diabetes,General Medicine,Elective,2025-08-01,2025-08-19,18,75579,0,Recovered
+PAT00563,44,Male,Asthma,General Medicine,Urgent,2025-02-09,2025-02-13,4,24499,0,Deceased
+PAT00564,80,Male,Cancer,Cardiology,Emergency,2025-10-02,2025-10-10,8,54150,0,Recovered
+PAT00565,34,Male,Cancer,General Medicine,Elective,2025-11-19,2025-12-06,17,79321,0,Stable
+PAT00566,50,Male,Asthma,Neurology,Emergency,2025-03-23,2025-03-28,5,37340,0,Recovered
+PAT00567,46,Female,Pneumonia,General Medicine,Elective,2025-06-30,2025-07-13,13,54614,0,Recovered
+PAT00568,30,Other,Heart Disease,Oncology,Emergency,2025-11-16,2025-11-17,1,37319,0,Recovered
+PAT00569,63,Male,Diabetes,General Medicine,Emergency,2025-03-24,2025-04-06,13,61273,0,Stable
+PAT00570,52,Male,Heart Disease,Neurology,Urgent,2025-10-30,2025-11-03,4,25154,0,Stable
+PAT00571,23,Female,Hypertension,Nephrology,Elective,2025-09-19,2025-10-03,14,65344,0,Stable
+PAT00572,86,Male,Heart Disease,Cardiology,Elective,2025-09-29,2025-10-02,3,16901,0,Stable
+PAT00573,64,Female,Arthritis,Pulmonology,Elective,2025-07-19,2025-07-24,5,25958,0,Stable
+PAT00574,42,Female,Asthma,General Medicine,Emergency,2025-08-28,2025-09-04,7,29658,0,Recovered
+PAT00575,83,Female,Diabetes,Neurology,Elective,2025-06-29,2025-06-30,1,26775,0,Recovered
+PAT00576,27,Male,Heart Disease,Pulmonology,Emergency,2025-06-20,2025-07-02,12,61638,1,Stable
+PAT00577,73,Male,Diabetes,Pulmonology,Elective,2025-10-22,2025-11-02,11,43456,0,Stable
+PAT00578,47,Female,Diabetes,Oncology,Emergency,2025-06-26,2025-07-04,8,50344,1,Stable
+PAT00579,22,Female,Hypertension,Pulmonology,Elective,2025-08-25,2025-08-31,6,54817,0,Recovered
+PAT00580,50,Male,Hypertension,Nephrology,Urgent,2025-05-18,2025-05-20,2,29645,0,Recovered
+PAT00581,82,Female,Asthma,Neurology,Urgent,2025-11-23,2025-12-12,19,81511,0,Critical
+PAT00582,35,Male,Pneumonia,Neurology,Elective,2025-11-07,2025-11-27,20,85651,0,Stable
+PAT00583,66,Female,Arthritis,General Medicine,Emergency,2025-05-09,2025-05-29,20,63413,0,Recovered
+PAT00584,28,Male,Cancer,General Medicine,Elective,2025-02-18,2025-03-04,14,49273,0,Stable
+PAT00585,43,Female,Diabetes,General Medicine,Urgent,2025-06-13,2025-06-14,1,27340,0,Critical
+PAT00586,80,Male,Pneumonia,Nephrology,Emergency,2025-10-04,2025-10-14,10,49050,1,Recovered
+PAT00587,76,Male,Cancer,Pulmonology,Urgent,2025-10-20,2025-11-05,16,74520,0,Stable
+PAT00588,44,Male,Cancer,Pulmonology,Emergency,2025-04-26,2025-04-30,4,46915,1,Critical
+PAT00589,66,Male,Arthritis,Oncology,Urgent,2025-01-24,2025-02-04,11,69132,0,Critical
+PAT00590,50,Female,Asthma,Nephrology,Urgent,2025-11-07,2025-11-23,16,57754,0,Critical
+PAT00591,18,Other,Cancer,General Medicine,Urgent,2025-01-25,2025-02-14,20,68472,0,Recovered
+PAT00592,38,Male,Arthritis,Cardiology,Emergency,2025-05-07,2025-05-08,1,19148,0,Recovered
+PAT00593,72,Male,Cancer,Oncology,Emergency,2025-08-22,2025-09-07,16,73031,1,Recovered
+PAT00594,23,Female,Diabetes,Cardiology,Elective,2025-07-28,2025-08-16,19,83303,0,Recovered
+PAT00595,86,Female,Diabetes,Pulmonology,Emergency,2025-04-03,2025-04-24,21,64164,0,Recovered
+PAT00596,22,Female,Kidney Disease,Oncology,Emergency,2025-04-04,2025-04-13,9,49396,0,Recovered
+PAT00597,20,Male,Pneumonia,Oncology,Elective,2025-11-23,2025-12-02,9,51194,0,Recovered
+PAT00598,70,Male,Heart Disease,Neurology,Elective,2025-08-13,2025-08-22,9,34759,0,Recovered
+PAT00599,40,Female,Arthritis,Pulmonology,Elective,2025-10-07,2025-10-24,17,81300,1,Recovered
+PAT00600,70,Male,Hypertension,Pulmonology,Elective,2025-01-11,2025-01-23,12,67729,0,Stable
+PAT00601,54,Female,Arthritis,Nephrology,Emergency,2025-11-25,2025-12-08,13,60960,1,Recovered
+PAT00602,34,Male,Heart Disease,Oncology,Urgent,2025-01-12,2025-01-20,8,42288,1,Stable
+PAT00603,18,Female,Pneumonia,Pulmonology,Emergency,2025-02-04,2025-02-20,16,59359,0,Recovered
+PAT00604,68,Male,Hypertension,Oncology,Elective,2025-08-16,2025-09-03,18,57877,0,Recovered
+PAT00605,62,Female,Heart Disease,Nephrology,Elective,2025-08-08,2025-08-09,1,44406,0,Critical
+PAT00606,21,Male,Kidney Disease,Nephrology,Urgent,2025-05-21,2025-05-22,1,29060,0,Recovered
+PAT00607,79,Female,Hypertension,Neurology,Emergency,2025-01-23,2025-02-04,12,56125,0,Recovered
+PAT00608,82,Male,Diabetes,Oncology,Elective,2025-03-24,2025-03-30,6,44285,1,Recovered
+PAT00609,49,Female,Heart Disease,Pulmonology,Elective,2025-08-17,2025-08-26,9,55461,0,Recovered
+PAT00610,51,Female,Arthritis,Pulmonology,Emergency,2025-12-10,2025-12-15,5,36232,0,Recovered
+PAT00611,89,Female,Hypertension,Oncology,Elective,2025-03-21,2025-04-06,16,57733,0,Recovered
+PAT00612,56,Female,Kidney Disease,Oncology,Urgent,2025-12-19,2026-01-06,18,57087,0,Recovered
+PAT00613,43,Female,Arthritis,Oncology,Urgent,2025-10-17,2025-11-03,17,73700,1,Critical
+PAT00614,51,Female,Cancer,General Medicine,Emergency,2025-11-27,2025-12-15,18,60994,0,Stable
+PAT00615,71,Male,Hypertension,Pulmonology,Emergency,2025-06-08,2025-06-09,1,28119,0,Recovered
+PAT00616,20,Female,Hypertension,Nephrology,Emergency,2025-05-08,2025-05-27,19,81096,0,Recovered
+PAT00617,67,Female,Kidney Disease,Pulmonology,Elective,2025-07-09,2025-07-17,8,53283,1,Recovered
+PAT00618,29,Male,Cancer,General Medicine,Emergency,2025-01-31,2025-02-03,3,38140,0,Recovered
+PAT00619,82,Male,Heart Disease,Oncology,Emergency,2025-12-25,2025-12-30,5,44160,1,Recovered
+PAT00620,71,Male,Asthma,Neurology,Urgent,2025-01-15,2025-01-23,8,49945,0,Stable
+PAT00621,22,Female,Heart Disease,Oncology,Urgent,2025-11-09,2025-11-28,19,79141,0,Recovered
+PAT00622,74,Female,Cancer,Oncology,Emergency,2025-03-16,2025-04-03,18,65757,0,Stable
+PAT00623,34,Female,Pneumonia,General Medicine,Emergency,2025-02-03,2025-02-21,18,69033,0,Recovered
+PAT00624,64,Female,Arthritis,Pulmonology,Elective,2025-12-25,2026-01-15,21,90195,0,Deceased
+PAT00625,40,Male,Kidney Disease,Oncology,Emergency,2025-07-15,2025-07-16,1,39191,0,Stable
+PAT00626,31,Male,Heart Disease,Pulmonology,Elective,2025-11-27,2025-12-12,15,73286,0,Stable
+PAT00627,83,Male,Hypertension,Cardiology,Elective,2025-01-29,2025-02-16,18,67742,0,Recovered
+PAT00628,68,Male,Kidney Disease,Nephrology,Urgent,2025-07-13,2025-07-20,7,42045,0,Critical
+PAT00629,55,Male,Diabetes,Pulmonology,Elective,2025-01-16,2025-02-01,16,69275,0,Stable
+PAT00630,81,Male,Cancer,Neurology,Elective,2025-03-18,2025-04-03,16,64684,0,Stable
+PAT00631,55,Female,Arthritis,Nephrology,Elective,2025-10-20,2025-11-04,15,59450,0,Recovered
+PAT00632,67,Female,Heart Disease,Neurology,Emergency,2025-03-22,2025-03-28,6,38967,0,Stable
+PAT00633,47,Other,Kidney Disease,Oncology,Elective,2025-05-04,2025-05-13,9,42163,0,Recovered
+PAT00634,68,Female,Arthritis,Nephrology,Elective,2025-01-19,2025-01-26,7,40372,0,Stable
+PAT00635,80,Female,Heart Disease,Pulmonology,Emergency,2025-04-12,2025-04-26,14,53353,1,Stable
+PAT00636,69,Male,Kidney Disease,Nephrology,Emergency,2025-03-18,2025-03-29,11,41378,0,Recovered
+PAT00637,55,Female,Hypertension,Oncology,Emergency,2025-08-17,2025-09-07,21,75099,0,Recovered
+PAT00638,47,Female,Diabetes,General Medicine,Urgent,2025-10-24,2025-11-09,16,66355,1,Recovered
+PAT00639,68,Male,Diabetes,Neurology,Emergency,2025-07-22,2025-07-28,6,30883,1,Stable
+PAT00640,22,Male,Pneumonia,Oncology,Emergency,2025-03-02,2025-03-18,16,63889,0,Recovered
+PAT00641,46,Female,Kidney Disease,General Medicine,Elective,2025-01-26,2025-02-15,20,87271,1,Recovered
+PAT00642,21,Male,Heart Disease,Nephrology,Elective,2025-03-12,2025-03-28,16,54450,0,Recovered
+PAT00643,27,Female,Diabetes,Nephrology,Emergency,2025-04-13,2025-04-25,12,60845,0,Stable
+PAT00644,73,Female,Cancer,Oncology,Urgent,2025-11-22,2025-12-09,17,82869,0,Recovered
+PAT00645,34,Male,Diabetes,Pulmonology,Urgent,2025-12-29,2026-01-03,5,25135,0,Stable
+PAT00646,34,Male,Asthma,Nephrology,Elective,2025-06-06,2025-06-19,13,65586,0,Recovered
+PAT00647,86,Male,Asthma,Pulmonology,Elective,2025-12-29,2026-01-06,8,47631,1,Stable
+PAT00648,51,Male,Diabetes,Pulmonology,Emergency,2025-12-25,2025-12-30,5,32978,1,Critical
+PAT00649,23,Male,Kidney Disease,Pulmonology,Emergency,2025-07-13,2025-07-25,12,70800,0,Recovered
+PAT00650,70,Female,Pneumonia,Cardiology,Urgent,2025-10-02,2025-10-11,9,52135,0,Recovered
+PAT00651,83,Male,Diabetes,General Medicine,Emergency,2025-11-20,2025-11-23,3,44952,0,Stable
+PAT00652,60,Female,Hypertension,General Medicine,Emergency,2025-07-05,2025-07-08,3,35281,0,Recovered
+PAT00653,40,Male,Arthritis,Nephrology,Elective,2025-11-22,2025-11-23,1,23185,0,Recovered
+PAT00654,72,Female,Heart Disease,Nephrology,Emergency,2025-04-23,2025-05-11,18,69550,0,Stable
+PAT00655,33,Male,Pneumonia,Pulmonology,Urgent,2025-11-09,2025-11-21,12,57551,1,Deceased
+PAT00656,25,Male,Hypertension,Cardiology,Emergency,2025-06-14,2025-06-23,9,48860,0,Stable
+PAT00657,21,Female,Pneumonia,Pulmonology,Urgent,2025-03-02,2025-03-11,9,48425,0,Recovered
+PAT00658,21,Female,Hypertension,Cardiology,Elective,2025-04-02,2025-04-20,18,67931,0,Recovered
+PAT00659,73,Male,Heart Disease,Pulmonology,Urgent,2025-10-13,2025-10-31,18,71588,0,Recovered
+PAT00660,42,Female,Heart Disease,Neurology,Emergency,2025-06-02,2025-06-09,7,55594,1,Stable
+PAT00661,84,Male,Asthma,Neurology,Elective,2025-08-13,2025-08-17,4,41020,0,Stable
+PAT00662,84,Male,Kidney Disease,Oncology,Urgent,2025-05-07,2025-05-20,13,58532,0,Critical
+PAT00663,44,Male,Hypertension,Pulmonology,Elective,2025-07-12,2025-07-29,17,56901,0,Recovered
+PAT00664,49,Male,Arthritis,Nephrology,Elective,2025-04-25,2025-04-27,2,34986,0,Stable
+PAT00665,67,Female,Asthma,General Medicine,Elective,2025-09-19,2025-10-03,14,73690,0,Recovered
+PAT00666,78,Female,Hypertension,Oncology,Elective,2025-01-18,2025-01-21,3,30111,0,Recovered
+PAT00667,68,Male,Asthma,Nephrology,Elective,2025-01-10,2025-01-15,5,30896,0,Stable
+PAT00668,36,Female,Heart Disease,Neurology,Urgent,2025-04-02,2025-04-16,14,63903,0,Recovered
+PAT00669,38,Female,Pneumonia,Pulmonology,Emergency,2025-05-19,2025-05-22,3,33491,0,Stable
+PAT00670,22,Male,Cancer,Oncology,Elective,2025-11-29,2025-12-06,7,26475,0,Stable
+PAT00671,59,Female,Asthma,Pulmonology,Urgent,2025-12-23,2026-01-10,18,80812,0,Critical
+PAT00672,78,Male,Hypertension,Neurology,Elective,2025-12-06,2025-12-19,13,64144,0,Stable
+PAT00673,39,Female,Hypertension,Oncology,Urgent,2025-02-21,2025-03-03,10,45182,1,Stable
+PAT00674,38,Female,Cancer,Neurology,Urgent,2025-07-14,2025-07-27,13,63297,0,Recovered
+PAT00675,87,Female,Kidney Disease,Cardiology,Elective,2025-07-25,2025-08-10,16,78832,0,Recovered
+PAT00676,18,Male,Arthritis,Neurology,Emergency,2025-10-14,2025-10-23,9,48463,0,Recovered
+PAT00677,22,Male,Heart Disease,Pulmonology,Emergency,2025-04-03,2025-04-05,2,35680,0,Recovered
+PAT00678,29,Male,Hypertension,General Medicine,Elective,2025-11-05,2025-11-10,5,28428,0,Stable
+PAT00679,63,Male,Diabetes,Neurology,Urgent,2025-05-25,2025-06-11,17,56190,1,Stable
+PAT00680,51,Male,Pneumonia,Nephrology,Emergency,2025-03-27,2025-03-31,4,40449,0,Recovered
+PAT00681,66,Female,Asthma,General Medicine,Emergency,2025-06-02,2025-06-19,17,70082,0,Recovered
+PAT00682,62,Male,Kidney Disease,Cardiology,Emergency,2025-01-02,2025-01-11,9,45908,0,Recovered
+PAT00683,44,Male,Arthritis,Oncology,Urgent,2025-12-08,2025-12-28,20,82113,1,Stable
+PAT00684,43,Female,Cancer,Oncology,Emergency,2025-09-17,2025-09-19,2,23258,0,Stable
+PAT00685,64,Male,Pneumonia,General Medicine,Elective,2025-06-13,2025-07-01,18,70366,0,Stable
+PAT00686,73,Female,Heart Disease,Oncology,Elective,2025-01-06,2025-01-27,21,83495,1,Recovered
+PAT00687,80,Male,Kidney Disease,Neurology,Urgent,2025-05-29,2025-06-09,11,67757,0,Recovered
+PAT00688,65,Male,Arthritis,General Medicine,Elective,2025-07-24,2025-08-06,13,49743,0,Stable
+PAT00689,78,Male,Asthma,Pulmonology,Elective,2025-04-28,2025-05-06,8,48926,0,Stable
+PAT00690,43,Male,Asthma,Neurology,Emergency,2025-03-30,2025-03-31,1,44850,0,Recovered
+PAT00691,53,Female,Cancer,Neurology,Elective,2025-06-03,2025-06-20,17,60251,0,Stable
+PAT00692,18,Male,Diabetes,Neurology,Elective,2025-06-16,2025-06-28,12,69631,0,Recovered
+PAT00693,25,Female,Cancer,Pulmonology,Urgent,2025-06-10,2025-06-14,4,32415,0,Stable
+PAT00694,69,Male,Heart Disease,Cardiology,Emergency,2025-09-27,2025-10-18,21,70220,1,Stable
+PAT00695,64,Male,Kidney Disease,Nephrology,Emergency,2025-02-25,2025-03-10,13,63998,1,Stable
+PAT00696,73,Female,Kidney Disease,Oncology,Emergency,2025-08-16,2025-08-25,9,40040,0,Recovered
+PAT00697,31,Male,Hypertension,General Medicine,Elective,2025-12-03,2025-12-10,7,57386,0,Recovered
+PAT00698,45,Female,Diabetes,Cardiology,Urgent,2025-05-29,2025-06-03,5,42963,0,Stable
+PAT00699,19,Female,Diabetes,General Medicine,Emergency,2025-02-15,2025-02-20,5,34756,1,Stable
+PAT00700,43,Female,Kidney Disease,Oncology,Elective,2025-05-24,2025-06-10,17,70644,0,Stable
+PAT00701,31,Female,Kidney Disease,Pulmonology,Emergency,2025-08-26,2025-09-04,9,63322,0,Stable
+PAT00702,76,Male,Pneumonia,Neurology,Emergency,2025-09-29,2025-10-05,6,31945,0,Recovered
+PAT00703,73,Male,Arthritis,Neurology,Elective,2025-04-30,2025-05-19,19,72395,0,Critical
+PAT00704,24,Male,Pneumonia,Pulmonology,Emergency,2025-12-06,2025-12-22,16,64564,0,Stable
+PAT00705,20,Female,Pneumonia,Cardiology,Elective,2025-08-08,2025-08-29,21,88239,0,Recovered
+PAT00706,40,Other,Diabetes,Cardiology,Elective,2025-01-08,2025-01-10,2,33971,0,Stable
+PAT00707,35,Male,Hypertension,General Medicine,Elective,2025-12-10,2025-12-20,10,49803,1,Recovered
+PAT00708,55,Female,Asthma,Pulmonology,Emergency,2025-10-02,2025-10-18,16,63229,0,Recovered
+PAT00709,32,Male,Pneumonia,Cardiology,Urgent,2025-12-19,2025-12-24,5,33450,0,Recovered
+PAT00710,81,Female,Hypertension,Pulmonology,Elective,2025-03-07,2025-03-22,15,59176,0,Stable
+PAT00711,45,Male,Cancer,Oncology,Urgent,2025-03-20,2025-04-02,13,55777,0,Critical
+PAT00712,56,Female,Heart Disease,Neurology,Emergency,2025-03-27,2025-04-09,13,45296,0,Stable
+PAT00713,74,Female,Pneumonia,Neurology,Emergency,2025-05-04,2025-05-17,13,56319,0,Recovered
+PAT00714,34,Male,Cancer,Neurology,Emergency,2025-07-21,2025-08-05,15,67301,1,Recovered
+PAT00715,61,Male,Asthma,Pulmonology,Emergency,2025-05-30,2025-06-13,14,59284,0,Recovered
+PAT00716,42,Male,Heart Disease,Pulmonology,Elective,2025-02-15,2025-02-23,8,46976,0,Recovered
+PAT00717,34,Male,Heart Disease,General Medicine,Urgent,2025-04-23,2025-05-04,11,44700,0,Stable
+PAT00718,30,Male,Asthma,Neurology,Elective,2025-04-01,2025-04-19,18,78517,1,Critical
+PAT00719,42,Female,Pneumonia,General Medicine,Emergency,2025-05-21,2025-05-25,4,44240,0,Recovered
+PAT00720,85,Female,Diabetes,Neurology,Elective,2025-10-16,2025-10-26,10,47736,0,Stable
+PAT00721,27,Female,Asthma,General Medicine,Emergency,2025-08-06,2025-08-07,1,28935,1,Critical
+PAT00722,84,Male,Asthma,General Medicine,Elective,2025-03-18,2025-03-23,5,49079,0,Recovered
+PAT00723,35,Female,Asthma,Oncology,Elective,2025-11-30,2025-12-13,13,59958,0,Stable
+PAT00724,51,Female,Heart Disease,General Medicine,Urgent,2025-06-01,2025-06-02,1,42872,0,Stable
+PAT00725,25,Male,Arthritis,Pulmonology,Urgent,2025-11-19,2025-11-27,8,37872,1,Stable
+PAT00726,57,Female,Hypertension,General Medicine,Emergency,2025-08-27,2025-08-30,3,31835,0,Recovered
+PAT00727,59,Female,Cancer,Neurology,Elective,2025-04-25,2025-04-28,3,42358,1,Stable
+PAT00728,58,Male,Diabetes,General Medicine,Urgent,2025-11-15,2025-11-22,7,38158,0,Stable
+PAT00729,23,Male,Pneumonia,Cardiology,Urgent,2025-04-04,2025-04-08,4,23836,1,Recovered
+PAT00730,69,Male,Pneumonia,Nephrology,Elective,2025-02-17,2025-02-20,3,36657,0,Recovered
+PAT00731,43,Male,Cancer,Neurology,Urgent,2025-07-10,2025-07-25,15,77505,0,Recovered
+PAT00732,81,Female,Hypertension,Cardiology,Emergency,2025-01-12,2025-01-20,8,53018,1,Critical
+PAT00733,76,Female,Asthma,Neurology,Urgent,2025-06-05,2025-06-08,3,25939,1,Recovered
+PAT00734,73,Female,Arthritis,Pulmonology,Emergency,2025-06-21,2025-06-28,7,41807,0,Stable
+PAT00735,76,Male,Diabetes,Nephrology,Elective,2025-10-23,2025-11-10,18,67788,0,Recovered
+PAT00736,87,Male,Pneumonia,Nephrology,Urgent,2025-06-26,2025-07-07,11,49655,1,Recovered
+PAT00737,50,Female,Cancer,Pulmonology,Emergency,2025-12-07,2025-12-18,11,53131,0,Recovered
+PAT00738,70,Female,Kidney Disease,Nephrology,Elective,2025-02-26,2025-03-15,17,67626,0,Recovered
+PAT00739,39,Male,Arthritis,Pulmonology,Emergency,2025-12-09,2025-12-15,6,35192,1,Recovered
+PAT00740,38,Female,Cancer,Cardiology,Urgent,2025-12-06,2025-12-14,8,49651,0,Stable
+PAT00741,87,Female,Arthritis,Oncology,Urgent,2025-07-22,2025-07-23,1,19336,0,Recovered
+PAT00742,87,Male,Pneumonia,Neurology,Elective,2025-07-04,2025-07-14,10,39814,1,Recovered
+PAT00743,21,Male,Asthma,Pulmonology,Elective,2025-05-01,2025-05-20,19,72903,0,Recovered
+PAT00744,79,Female,Kidney Disease,Neurology,Urgent,2025-08-14,2025-08-17,3,40109,0,Stable
+PAT00745,79,Male,Hypertension,Cardiology,Elective,2025-07-21,2025-07-25,4,42331,1,Stable
+PAT00746,41,Male,Diabetes,Oncology,Elective,2025-11-26,2025-12-07,11,58589,0,Stable
+PAT00747,72,Male,Hypertension,Cardiology,Elective,2025-12-29,2026-01-13,15,55991,1,Deceased
+PAT00748,26,Male,Hypertension,Nephrology,Elective,2025-12-22,2025-12-23,1,20633,1,Recovered
+PAT00749,20,Female,Cancer,Neurology,Emergency,2025-08-04,2025-08-13,9,41895,0,Recovered
+PAT00750,48,Female,Arthritis,Oncology,Emergency,2025-02-12,2025-02-23,11,64996,0,Recovered
+PAT00751,57,Male,Diabetes,Nephrology,Emergency,2025-01-23,2025-02-11,19,78903,0,Recovered
+PAT00752,53,Female,Diabetes,Oncology,Urgent,2025-06-04,2025-06-17,13,50435,0,Stable
+PAT00753,41,Female,Pneumonia,Nephrology,Elective,2025-07-05,2025-07-21,16,67614,0,Recovered
+PAT00754,23,Female,Pneumonia,Cardiology,Elective,2025-09-06,2025-09-10,4,36899,0,Recovered
+PAT00755,83,Male,Diabetes,Pulmonology,Elective,2025-08-25,2025-08-26,1,34567,0,Recovered
+PAT00756,21,Male,Kidney Disease,Neurology,Emergency,2025-10-20,2025-11-09,20,88211,0,Deceased
+PAT00757,23,Other,Heart Disease,General Medicine,Emergency,2025-05-14,2025-05-27,13,63292,0,Critical
+PAT00758,68,Female,Pneumonia,General Medicine,Urgent,2025-11-17,2025-11-18,1,32997,0,Recovered
+PAT00759,79,Male,Heart Disease,Cardiology,Elective,2025-01-22,2025-01-27,5,40563,0,Recovered
+PAT00760,74,Male,Cancer,Neurology,Urgent,2025-12-27,2026-01-01,5,30645,0,Stable
+PAT00761,83,Male,Kidney Disease,Neurology,Elective,2025-03-29,2025-04-12,14,55232,0,Deceased
+PAT00762,25,Female,Diabetes,Cardiology,Elective,2025-06-02,2025-06-16,14,67574,0,Recovered
+PAT00763,43,Female,Kidney Disease,Neurology,Elective,2025-05-05,2025-05-13,8,37224,0,Recovered
+PAT00764,68,Female,Pneumonia,Pulmonology,Urgent,2025-03-20,2025-03-24,4,46503,0,Critical
+PAT00765,62,Male,Hypertension,Cardiology,Urgent,2025-12-12,2025-12-19,7,32133,0,Stable
+PAT00766,61,Female,Cancer,Pulmonology,Emergency,2025-02-20,2025-03-12,20,87396,0,Recovered
+PAT00767,22,Female,Diabetes,Neurology,Elective,2025-08-04,2025-08-23,19,63072,0,Stable
+PAT00768,87,Male,Asthma,Cardiology,Elective,2025-06-25,2025-07-10,15,71112,0,Critical
+PAT00769,43,Female,Cancer,Neurology,Elective,2025-12-24,2025-12-28,4,32989,0,Stable
+PAT00770,85,Female,Arthritis,Cardiology,Emergency,2025-09-10,2025-09-29,19,73112,1,Stable
+PAT00771,36,Male,Heart Disease,Neurology,Urgent,2025-09-03,2025-09-12,9,55788,0,Stable
+PAT00772,37,Female,Kidney Disease,Pulmonology,Urgent,2025-08-15,2025-09-05,21,70531,1,Recovered
+PAT00773,29,Male,Diabetes,Pulmonology,Emergency,2025-04-16,2025-04-29,13,61797,0,Stable
+PAT00774,64,Female,Cancer,Neurology,Urgent,2025-07-12,2025-07-26,14,57608,0,Recovered
+PAT00775,18,Female,Kidney Disease,Cardiology,Emergency,2025-11-12,2025-11-26,14,62929,0,Critical
+PAT00776,31,Female,Diabetes,General Medicine,Emergency,2025-10-29,2025-11-08,10,42644,0,Recovered
+PAT00777,81,Female,Pneumonia,Pulmonology,Emergency,2025-02-05,2025-02-21,16,73690,0,Critical
+PAT00778,55,Male,Cancer,Pulmonology,Emergency,2025-07-23,2025-07-28,5,36179,0,Recovered
+PAT00779,54,Female,Pneumonia,Nephrology,Urgent,2025-09-24,2025-09-30,6,46971,0,Recovered
+PAT00780,28,Female,Cancer,General Medicine,Emergency,2025-09-25,2025-09-27,2,32783,0,Recovered
+PAT00781,20,Male,Pneumonia,Neurology,Emergency,2025-06-19,2025-07-02,13,49814,0,Stable
+PAT00782,50,Female,Arthritis,Cardiology,Emergency,2025-02-08,2025-02-21,13,65784,0,Stable
+PAT00783,23,Female,Kidney Disease,Nephrology,Emergency,2025-05-19,2025-06-07,19,80065,0,Stable
+PAT00784,67,Male,Asthma,Neurology,Emergency,2025-10-19,2025-11-06,18,66607,0,Recovered
+PAT00785,27,Female,Cancer,Oncology,Elective,2025-02-21,2025-03-12,19,77306,1,Recovered
+PAT00786,22,Female,Arthritis,Pulmonology,Emergency,2025-10-14,2025-10-15,1,45072,0,Critical
+PAT00787,40,Male,Cancer,Oncology,Urgent,2025-10-16,2025-10-24,8,58922,0,Stable
+PAT00788,27,Other,Pneumonia,Pulmonology,Urgent,2025-05-21,2025-06-06,16,69512,0,Stable
+PAT00789,61,Male,Diabetes,Pulmonology,Emergency,2025-05-26,2025-05-28,2,18715,1,Stable
+PAT00790,19,Male,Cancer,Oncology,Urgent,2025-11-10,2025-11-18,8,36718,0,Stable
+PAT00791,30,Male,Arthritis,Oncology,Emergency,2025-07-03,2025-07-09,6,37878,0,Recovered
+PAT00792,57,Female,Pneumonia,Neurology,Emergency,2025-06-01,2025-06-17,16,70969,0,Stable
+PAT00793,19,Female,Hypertension,Nephrology,Emergency,2025-07-20,2025-07-31,11,43031,0,Stable
+PAT00794,82,Male,Pneumonia,Nephrology,Emergency,2025-05-08,2025-05-25,17,66541,0,Critical
+PAT00795,80,Male,Kidney Disease,Oncology,Elective,2025-10-14,2025-11-02,19,67002,0,Stable
+PAT00796,34,Female,Asthma,Neurology,Urgent,2025-11-07,2025-11-18,11,54374,1,Recovered
+PAT00797,26,Male,Hypertension,Nephrology,Emergency,2025-09-10,2025-09-18,8,55544,0,Recovered
+PAT00798,32,Female,Kidney Disease,Neurology,Elective,2025-09-23,2025-09-27,4,35768,0,Recovered
+PAT00799,41,Female,Kidney Disease,Neurology,Emergency,2025-07-07,2025-07-18,11,55012,0,Recovered
+PAT00800,55,Female,Kidney Disease,Pulmonology,Urgent,2025-08-18,2025-08-26,8,35466,0,Stable
+PAT00801,52,Female,Diabetes,Nephrology,Emergency,2025-09-28,2025-10-07,9,58784,0,Critical
+PAT00802,66,Male,Kidney Disease,Nephrology,Emergency,2025-09-16,2025-09-18,2,46341,0,Recovered
+PAT00803,86,Other,Diabetes,Pulmonology,Emergency,2025-10-26,2025-11-11,16,63291,0,Recovered
+PAT00804,79,Female,Kidney Disease,Oncology,Emergency,2025-07-17,2025-07-23,6,43389,0,Critical
+PAT00805,77,Female,Heart Disease,Pulmonology,Elective,2025-11-19,2025-12-10,21,79002,0,Stable
+PAT00806,67,Male,Arthritis,Nephrology,Urgent,2025-02-25,2025-03-18,21,74243,0,Recovered
+PAT00807,26,Female,Hypertension,Nephrology,Emergency,2025-11-15,2025-12-04,19,70981,0,Stable
+PAT00808,51,Male,Heart Disease,Oncology,Elective,2025-07-22,2025-07-30,8,46846,0,Recovered
+PAT00809,52,Male,Kidney Disease,Pulmonology,Elective,2025-09-28,2025-10-12,14,66112,1,Recovered
+PAT00810,18,Male,Hypertension,Cardiology,Urgent,2025-04-19,2025-05-05,16,60882,0,Recovered
+PAT00811,57,Female,Hypertension,Cardiology,Emergency,2025-04-26,2025-05-08,12,41334,0,Recovered
+PAT00812,81,Female,Cancer,Oncology,Elective,2025-04-02,2025-04-07,5,29827,1,Recovered
+PAT00813,39,Female,Asthma,Pulmonology,Urgent,2025-05-18,2025-06-06,19,84626,0,Critical
+PAT00814,77,Female,Heart Disease,Pulmonology,Elective,2025-10-30,2025-11-17,18,65793,1,Stable
+PAT00815,81,Male,Asthma,Neurology,Elective,2025-02-26,2025-03-07,9,56650,0,Recovered
+PAT00816,89,Female,Hypertension,Nephrology,Emergency,2025-02-19,2025-02-21,2,25356,0,Recovered
+PAT00817,28,Male,Diabetes,General Medicine,Emergency,2025-03-12,2025-04-01,20,65025,0,Recovered
+PAT00818,31,Female,Hypertension,Oncology,Elective,2025-03-23,2025-04-04,12,54723,1,Stable
+PAT00819,77,Female,Asthma,General Medicine,Elective,2025-04-15,2025-04-17,2,32387,0,Stable
+PAT00820,47,Female,Heart Disease,General Medicine,Emergency,2025-03-29,2025-04-08,10,47377,1,Recovered
+PAT00821,52,Female,Kidney Disease,Oncology,Elective,2025-01-02,2025-01-03,1,29326,0,Recovered
+PAT00822,54,Male,Cancer,Pulmonology,Elective,2025-12-26,2025-12-30,4,43952,1,Stable
+PAT00823,22,Male,Cancer,Oncology,Elective,2025-03-25,2025-04-06,12,44936,0,Stable
+PAT00824,43,Female,Cancer,General Medicine,Elective,2025-02-12,2025-02-21,9,44470,0,Recovered
+PAT00825,79,Male,Kidney Disease,Nephrology,Urgent,2025-06-03,2025-06-07,4,27576,1,Stable
+PAT00826,21,Male,Cancer,Nephrology,Emergency,2025-11-23,2025-12-02,9,47030,1,Stable
+PAT00827,59,Female,Heart Disease,Nephrology,Urgent,2025-04-04,2025-04-10,6,50469,0,Recovered
+PAT00828,35,Female,Kidney Disease,Pulmonology,Emergency,2025-10-25,2025-10-26,1,29043,0,Recovered
+PAT00829,57,Male,Cancer,Cardiology,Emergency,2025-05-13,2025-05-23,10,63945,0,Recovered
+PAT00830,89,Male,Kidney Disease,Oncology,Emergency,2025-03-06,2025-03-20,14,65329,0,Critical
+PAT00831,56,Female,Asthma,Nephrology,Emergency,2025-10-17,2025-11-04,18,72149,0,Critical
+PAT00832,31,Female,Arthritis,Oncology,Emergency,2025-09-14,2025-09-20,6,32287,0,Critical
+PAT00833,49,Male,Arthritis,Nephrology,Emergency,2025-08-01,2025-08-19,18,56863,0,Stable
+PAT00834,68,Male,Heart Disease,Pulmonology,Urgent,2025-05-28,2025-06-17,20,90510,0,Stable
+PAT00835,55,Male,Pneumonia,Cardiology,Emergency,2025-03-02,2025-03-18,16,66211,0,Stable
+PAT00836,40,Male,Diabetes,Cardiology,Elective,2025-05-29,2025-06-13,15,75992,0,Critical
+PAT00837,80,Male,Cancer,Nephrology,Emergency,2025-03-29,2025-04-14,16,59335,0,Recovered
+PAT00838,32,Female,Diabetes,Pulmonology,Urgent,2025-11-20,2025-11-28,8,57387,0,Recovered
+PAT00839,42,Female,Kidney Disease,Neurology,Elective,2025-10-05,2025-10-18,13,64902,0,Stable
+PAT00840,34,Female,Diabetes,Oncology,Emergency,2025-03-23,2025-04-03,11,58293,0,Stable
+PAT00841,83,Male,Heart Disease,Oncology,Urgent,2025-05-09,2025-05-16,7,42142,0,Recovered
+PAT00842,70,Female,Heart Disease,General Medicine,Elective,2025-10-13,2025-10-30,17,76986,1,Stable
+PAT00843,68,Male,Hypertension,Pulmonology,Urgent,2025-12-19,2026-01-06,18,78496,0,Stable
+PAT00844,56,Female,Arthritis,General Medicine,Elective,2025-10-07,2025-10-26,19,80261,1,Recovered
+PAT00845,68,Female,Cancer,Nephrology,Elective,2025-09-27,2025-10-10,13,56316,0,Stable
+PAT00846,87,Male,Hypertension,General Medicine,Urgent,2025-10-19,2025-11-03,15,68906,0,Recovered
+PAT00847,23,Female,Diabetes,Cardiology,Elective,2025-07-22,2025-07-23,1,29207,0,Critical
+PAT00848,84,Male,Pneumonia,Oncology,Emergency,2025-01-24,2025-02-09,16,80093,0,Recovered
+PAT00849,24,Female,Hypertension,General Medicine,Urgent,2025-12-17,2025-12-22,5,24895,0,Stable
+PAT00850,68,Male,Hypertension,Cardiology,Elective,2025-11-07,2025-11-10,3,36352,0,Recovered
+PAT00851,89,Male,Heart Disease,Pulmonology,Elective,2025-07-27,2025-08-06,10,45882,0,Recovered
+PAT00852,59,Female,Pneumonia,General Medicine,Emergency,2025-10-07,2025-10-26,19,58545,0,Stable
+PAT00853,81,Male,Kidney Disease,Nephrology,Elective,2025-07-24,2025-07-29,5,31116,0,Recovered
+PAT00854,32,Female,Diabetes,Nephrology,Urgent,2025-06-01,2025-06-08,7,49416,0,Recovered
+PAT00855,46,Male,Hypertension,Nephrology,Emergency,2025-01-26,2025-02-09,14,69918,0,Recovered
+PAT00856,50,Female,Pneumonia,Oncology,Elective,2025-07-13,2025-07-16,3,36948,1,Stable
+PAT00857,44,Female,Arthritis,General Medicine,Elective,2025-12-02,2025-12-15,13,48855,0,Stable
+PAT00858,53,Female,Cancer,Pulmonology,Urgent,2025-08-26,2025-09-08,13,66463,0,Recovered
+PAT00859,46,Male,Pneumonia,General Medicine,Elective,2025-11-17,2025-11-27,10,38378,0,Stable
+PAT00860,55,Male,Arthritis,Oncology,Emergency,2025-03-16,2025-03-18,2,35199,1,Stable
+PAT00861,74,Male,Diabetes,Cardiology,Urgent,2025-06-12,2025-06-18,6,52596,0,Stable
+PAT00862,44,Male,Pneumonia,Oncology,Elective,2025-10-26,2025-11-03,8,53791,0,Recovered
+PAT00863,72,Female,Arthritis,Nephrology,Emergency,2025-01-29,2025-02-02,4,16416,0,Stable
+PAT00864,50,Female,Pneumonia,Cardiology,Emergency,2025-06-14,2025-06-26,12,58237,0,Recovered
+PAT00865,85,Female,Pneumonia,Nephrology,Elective,2025-12-03,2025-12-18,15,73842,0,Recovered
+PAT00866,83,Female,Cancer,Neurology,Emergency,2025-07-05,2025-07-13,8,36501,0,Recovered
+PAT00867,27,Female,Arthritis,Oncology,Emergency,2025-02-23,2025-03-02,7,43211,1,Stable
+PAT00868,22,Female,Arthritis,Oncology,Urgent,2025-10-22,2025-11-05,14,45743,0,Recovered
+PAT00869,55,Male,Hypertension,Pulmonology,Emergency,2025-02-11,2025-03-02,19,76996,0,Critical
+PAT00870,30,Female,Diabetes,General Medicine,Elective,2025-10-12,2025-10-26,14,54945,0,Recovered
+PAT00871,48,Female,Cancer,Cardiology,Emergency,2025-05-18,2025-05-31,13,68190,0,Recovered
+PAT00872,64,Female,Pneumonia,Cardiology,Urgent,2025-07-06,2025-07-27,21,79677,0,Recovered
+PAT00873,69,Male,Pneumonia,Pulmonology,Elective,2025-07-23,2025-07-24,1,21222,0,Recovered
+PAT00874,73,Male,Hypertension,Pulmonology,Emergency,2025-02-11,2025-03-02,19,71735,0,Recovered
+PAT00875,32,Male,Diabetes,General Medicine,Elective,2025-12-16,2025-12-17,1,13626,0,Recovered
+PAT00876,46,Female,Heart Disease,Nephrology,Emergency,2025-10-15,2025-10-19,4,40865,0,Recovered
+PAT00877,25,Female,Cancer,General Medicine,Urgent,2025-01-26,2025-02-05,10,49923,0,Recovered
+PAT00878,22,Male,Hypertension,Oncology,Urgent,2025-02-25,2025-02-28,3,22778,0,Recovered
+PAT00879,46,Female,Diabetes,Nephrology,Elective,2025-09-10,2025-09-30,20,70228,0,Recovered
+PAT00880,64,Male,Cancer,Neurology,Elective,2025-05-02,2025-05-11,9,60683,0,Stable
+PAT00881,85,Male,Pneumonia,General Medicine,Emergency,2025-04-16,2025-04-19,3,50594,0,Stable
+PAT00882,62,Male,Diabetes,Pulmonology,Elective,2025-05-10,2025-05-16,6,45493,0,Stable
+PAT00883,19,Female,Diabetes,Nephrology,Elective,2025-12-03,2025-12-09,6,46674,0,Recovered
+PAT00884,44,Female,Kidney Disease,General Medicine,Emergency,2025-06-07,2025-06-19,12,51512,0,Stable
+PAT00885,53,Male,Diabetes,Cardiology,Elective,2025-08-19,2025-08-20,1,38281,0,Critical
+PAT00886,53,Female,Heart Disease,Neurology,Emergency,2025-11-04,2025-11-20,16,74285,1,Recovered
+PAT00887,43,Male,Diabetes,Oncology,Elective,2025-04-01,2025-04-06,5,51390,0,Recovered
+PAT00888,60,Female,Heart Disease,Cardiology,Emergency,2025-01-22,2025-01-31,9,54259,0,Recovered
+PAT00889,44,Female,Pneumonia,Cardiology,Elective,2025-10-17,2025-10-27,10,46086,0,Recovered
+PAT00890,86,Female,Heart Disease,Neurology,Emergency,2025-04-20,2025-05-03,13,46561,0,Recovered
+PAT00891,37,Male,Cancer,Oncology,Emergency,2025-02-18,2025-03-05,15,74676,1,Stable
+PAT00892,28,Female,Pneumonia,Pulmonology,Elective,2025-05-09,2025-05-21,12,61330,0,Recovered
+PAT00893,55,Female,Pneumonia,Nephrology,Urgent,2025-03-14,2025-03-19,5,47072,0,Deceased
+PAT00894,23,Male,Heart Disease,Oncology,Urgent,2025-12-06,2025-12-11,5,54505,0,Recovered
+PAT00895,89,Female,Arthritis,General Medicine,Emergency,2025-02-22,2025-03-12,18,63271,1,Recovered
+PAT00896,40,Male,Hypertension,Cardiology,Emergency,2025-12-22,2026-01-03,12,40639,0,Deceased
+PAT00897,64,Female,Asthma,General Medicine,Urgent,2025-06-17,2025-06-20,3,28854,1,Stable
+PAT00898,63,Male,Arthritis,Pulmonology,Elective,2025-02-14,2025-02-21,7,37729,0,Recovered
+PAT00899,29,Female,Diabetes,General Medicine,Emergency,2025-04-15,2025-05-02,17,58396,0,Stable
+PAT00900,30,Female,Kidney Disease,Oncology,Urgent,2025-05-30,2025-06-18,19,79025,0,Stable
+PAT00901,79,Male,Asthma,General Medicine,Urgent,2025-05-26,2025-06-13,18,63327,1,Recovered
+PAT00902,77,Male,Diabetes,Pulmonology,Urgent,2025-07-23,2025-07-24,1,15444,1,Recovered
+PAT00903,60,Male,Arthritis,Pulmonology,Urgent,2025-12-28,2026-01-02,5,33560,0,Stable
+PAT00904,85,Male,Arthritis,Pulmonology,Urgent,2025-10-26,2025-10-28,2,41492,0,Recovered
+PAT00905,22,Male,Diabetes,Oncology,Emergency,2025-06-16,2025-06-17,1,21589,0,Recovered
+PAT00906,54,Female,Pneumonia,Pulmonology,Emergency,2025-07-20,2025-07-27,7,54818,0,Recovered
+PAT00907,89,Male,Diabetes,Cardiology,Elective,2025-05-14,2025-05-25,11,68549,0,Recovered
+PAT00908,48,Male,Kidney Disease,Pulmonology,Elective,2025-07-30,2025-08-10,11,45576,0,Critical
+PAT00909,26,Female,Arthritis,General Medicine,Elective,2025-02-17,2025-03-07,18,77361,0,Recovered
+PAT00910,68,Male,Diabetes,Nephrology,Elective,2025-05-06,2025-05-23,17,61208,0,Critical
+PAT00911,46,Female,Heart Disease,General Medicine,Elective,2025-08-27,2025-08-29,2,34757,0,Recovered
+PAT00912,57,Female,Asthma,Nephrology,Elective,2025-01-07,2025-01-14,7,38941,0,Recovered
+PAT00913,58,Female,Heart Disease,General Medicine,Emergency,2025-09-29,2025-10-06,7,34111,1,Recovered
+PAT00914,28,Female,Kidney Disease,Oncology,Emergency,2025-02-06,2025-02-16,10,44861,0,Stable
+PAT00915,40,Female,Diabetes,General Medicine,Elective,2025-07-30,2025-08-20,21,73642,0,Critical
+PAT00916,18,Male,Cancer,Oncology,Elective,2025-06-14,2025-06-17,3,27664,0,Recovered
+PAT00917,63,Male,Kidney Disease,Oncology,Emergency,2025-05-05,2025-05-17,12,49280,0,Recovered
+PAT00918,38,Male,Pneumonia,Pulmonology,Elective,2025-12-03,2025-12-06,3,41471,0,Stable
+PAT00919,53,Female,Heart Disease,Cardiology,Elective,2025-07-11,2025-07-22,11,49565,0,Stable
+PAT00920,71,Male,Heart Disease,Nephrology,Elective,2025-08-06,2025-08-18,12,46414,0,Recovered
+PAT00921,74,Female,Hypertension,Pulmonology,Emergency,2025-08-02,2025-08-06,4,38309,1,Stable
+PAT00922,18,Other,Diabetes,Pulmonology,Elective,2025-03-03,2025-03-19,16,74064,0,Stable
+PAT00923,80,Female,Pneumonia,Oncology,Emergency,2025-11-24,2025-12-14,20,75713,0,Recovered
+PAT00924,71,Female,Cancer,Oncology,Urgent,2025-06-10,2025-06-28,18,61591,1,Recovered
+PAT00925,72,Male,Heart Disease,Nephrology,Emergency,2025-03-07,2025-03-11,4,36397,0,Recovered
+PAT00926,57,Female,Heart Disease,General Medicine,Elective,2025-10-13,2025-10-19,6,46643,0,Stable
+PAT00927,32,Female,Pneumonia,General Medicine,Emergency,2025-08-27,2025-09-17,21,83964,1,Stable
+PAT00928,38,Male,Kidney Disease,Pulmonology,Elective,2025-01-20,2025-02-04,15,48242,0,Recovered
+PAT00929,64,Male,Kidney Disease,Neurology,Elective,2025-07-07,2025-07-08,1,33319,0,Recovered
+PAT00930,70,Female,Diabetes,Neurology,Emergency,2025-03-23,2025-03-26,3,50574,1,Recovered
+PAT00931,26,Female,Arthritis,General Medicine,Elective,2025-12-29,2026-01-03,5,26431,0,Stable
+PAT00932,69,Female,Hypertension,Neurology,Emergency,2025-07-21,2025-08-07,17,77264,1,Recovered
+PAT00933,74,Female,Heart Disease,General Medicine,Emergency,2025-05-12,2025-05-26,14,58095,0,Recovered
+PAT00934,43,Female,Arthritis,Oncology,Elective,2025-02-06,2025-02-15,9,56817,0,Recovered
+PAT00935,58,Female,Arthritis,Pulmonology,Emergency,2025-05-12,2025-05-15,3,40030,0,Recovered
+PAT00936,52,Male,Hypertension,Cardiology,Urgent,2025-03-18,2025-03-31,13,49803,1,Recovered
+PAT00937,80,Male,Arthritis,Pulmonology,Elective,2025-03-30,2025-04-02,3,26129,0,Recovered
+PAT00938,42,Male,Arthritis,General Medicine,Elective,2025-09-10,2025-09-21,11,46548,0,Recovered
+PAT00939,55,Female,Kidney Disease,General Medicine,Emergency,2025-12-10,2025-12-12,2,36095,0,Stable
+PAT00940,19,Female,Kidney Disease,Pulmonology,Elective,2025-07-13,2025-07-28,15,66154,0,Recovered
+PAT00941,24,Female,Asthma,Nephrology,Urgent,2025-06-25,2025-07-08,13,46861,1,Recovered
+PAT00942,51,Male,Cancer,General Medicine,Emergency,2025-02-02,2025-02-21,19,74448,1,Stable
+PAT00943,34,Female,Diabetes,Neurology,Urgent,2025-02-27,2025-03-15,16,68031,0,Recovered
+PAT00944,60,Female,Arthritis,Neurology,Emergency,2025-07-20,2025-08-07,18,61538,1,Stable
+PAT00945,76,Female,Asthma,General Medicine,Urgent,2025-01-28,2025-02-04,7,47275,0,Recovered
+PAT00946,68,Female,Cancer,General Medicine,Emergency,2025-02-04,2025-02-17,13,74698,0,Recovered
+PAT00947,71,Male,Asthma,Nephrology,Urgent,2025-05-05,2025-05-09,4,44446,0,Recovered
+PAT00948,41,Female,Asthma,Neurology,Elective,2025-11-17,2025-11-26,9,34923,0,Recovered
+PAT00949,42,Male,Diabetes,General Medicine,Emergency,2025-02-11,2025-02-21,10,59149,0,Stable
+PAT00950,88,Male,Diabetes,General Medicine,Emergency,2025-03-26,2025-04-04,9,49437,0,Recovered
+PAT00951,69,Male,Pneumonia,Nephrology,Elective,2025-07-07,2025-07-14,7,34491,0,Recovered
+PAT00952,87,Female,Hypertension,Nephrology,Urgent,2025-04-21,2025-05-06,15,66297,0,Recovered
+PAT00953,50,Female,Hypertension,Pulmonology,Emergency,2025-09-28,2025-10-06,8,43062,0,Recovered
+PAT00954,66,Female,Pneumonia,Nephrology,Emergency,2025-11-21,2025-12-10,19,77235,1,Recovered
+PAT00955,46,Female,Pneumonia,Cardiology,Elective,2025-04-15,2025-04-26,11,47871,0,Recovered
+PAT00956,80,Female,Kidney Disease,Neurology,Elective,2025-11-16,2025-11-21,5,46424,0,Recovered
+PAT00957,39,Female,Cancer,Pulmonology,Elective,2025-02-10,2025-02-12,2,44281,0,Stable
+PAT00958,43,Male,Asthma,Cardiology,Elective,2025-08-03,2025-08-13,10,47774,0,Recovered
+PAT00959,45,Male,Arthritis,General Medicine,Emergency,2025-03-12,2025-03-28,16,71550,0,Stable
+PAT00960,66,Male,Pneumonia,General Medicine,Urgent,2025-02-25,2025-03-10,13,63688,0,Critical
+PAT00961,88,Male,Heart Disease,Pulmonology,Elective,2025-08-24,2025-09-01,8,37219,0,Recovered
+PAT00962,66,Male,Hypertension,Nephrology,Emergency,2025-10-08,2025-10-17,9,38016,0,Stable
+PAT00963,37,Male,Pneumonia,General Medicine,Elective,2025-04-15,2025-04-26,11,51848,0,Stable
+PAT00964,80,Male,Heart Disease,Oncology,Elective,2025-06-11,2025-06-22,11,47104,0,Recovered
+PAT00965,78,Female,Heart Disease,Pulmonology,Emergency,2025-07-10,2025-07-26,16,68284,0,Deceased
+PAT00966,66,Male,Heart Disease,Cardiology,Elective,2025-01-09,2025-01-19,10,64597,0,Recovered
+PAT00967,88,Male,Kidney Disease,Pulmonology,Emergency,2025-03-01,2025-03-13,12,66903,0,Recovered
+PAT00968,18,Male,Kidney Disease,Neurology,Elective,2025-11-01,2025-11-07,6,46723,1,Stable
+PAT00969,30,Female,Arthritis,Nephrology,Urgent,2025-08-13,2025-08-25,12,57661,1,Recovered
+PAT00970,68,Male,Arthritis,Nephrology,Emergency,2025-11-03,2025-11-13,10,50124,0,Recovered
+PAT00971,73,Male,Heart Disease,Pulmonology,Elective,2025-07-07,2025-07-25,18,67685,0,Recovered
+PAT00972,79,Female,Cancer,General Medicine,Urgent,2025-03-11,2025-03-29,18,85733,0,Stable
+PAT00973,49,Male,Kidney Disease,General Medicine,Urgent,2025-10-20,2025-10-24,4,25640,0,Stable
+PAT00974,47,Male,Asthma,Oncology,Elective,2025-10-14,2025-10-23,9,63177,0,Stable
+PAT00975,46,Male,Heart Disease,Oncology,Elective,2025-06-18,2025-06-25,7,27400,1,Critical
+PAT00976,66,Male,Asthma,Nephrology,Elective,2025-03-03,2025-03-21,18,77988,0,Recovered
+PAT00977,62,Male,Asthma,Oncology,Urgent,2025-12-15,2025-12-23,8,44760,1,Recovered
+PAT00978,47,Male,Heart Disease,Cardiology,Urgent,2025-01-14,2025-01-25,11,67246,0,Stable
+PAT00979,33,Female,Hypertension,Oncology,Emergency,2025-06-13,2025-06-20,7,29397,0,Stable
+PAT00980,57,Female,Cancer,Cardiology,Elective,2025-09-02,2025-09-11,9,44425,0,Recovered
+PAT00981,36,Female,Heart Disease,Oncology,Elective,2025-12-01,2025-12-09,8,37748,1,Recovered
+PAT00982,35,Male,Arthritis,Nephrology,Urgent,2025-01-08,2025-01-11,3,31533,0,Stable
+PAT00983,18,Female,Heart Disease,Nephrology,Elective,2025-06-03,2025-06-20,17,67327,0,Deceased
+PAT00984,64,Male,Kidney Disease,Cardiology,Elective,2025-02-05,2025-02-07,2,27032,1,Stable
+PAT00985,83,Male,Heart Disease,Pulmonology,Urgent,2025-02-17,2025-03-04,15,70405,0,Recovered
+PAT00986,55,Female,Hypertension,Nephrology,Emergency,2025-03-26,2025-04-09,14,64329,0,Deceased
+PAT00987,68,Male,Kidney Disease,Pulmonology,Emergency,2025-01-28,2025-02-15,18,65525,0,Critical
+PAT00988,80,Male,Arthritis,General Medicine,Elective,2025-07-15,2025-07-31,16,53759,0,Recovered
+PAT00989,21,Female,Diabetes,Cardiology,Emergency,2025-07-27,2025-08-16,20,64890,0,Stable
+PAT00990,18,Female,Diabetes,Nephrology,Emergency,2025-07-23,2025-07-27,4,36737,0,Stable
+PAT00991,25,Female,Asthma,Neurology,Emergency,2025-11-03,2025-11-23,20,73626,0,Critical
+PAT00992,46,Female,Cancer,General Medicine,Elective,2025-04-14,2025-04-20,6,35656,0,Stable
+PAT00993,72,Other,Asthma,Pulmonology,Urgent,2025-08-18,2025-08-24,6,51037,0,Stable
+PAT00994,20,Male,Hypertension,Nephrology,Elective,2025-04-11,2025-04-22,11,52197,0,Stable
+PAT00995,49,Male,Pneumonia,Cardiology,Elective,2025-01-29,2025-02-15,17,74456,1,Recovered
+PAT00996,27,Male,Arthritis,Oncology,Emergency,2025-05-07,2025-05-10,3,18357,1,Stable
+PAT00997,51,Male,Cancer,Neurology,Urgent,2025-12-04,2025-12-17,13,52965,0,Stable
+PAT00998,72,Male,Arthritis,Pulmonology,Urgent,2025-01-10,2025-01-13,3,20467,0,Critical
+PAT00999,49,Female,Diabetes,General Medicine,Elective,2025-04-16,2025-05-02,16,63647,0,Recovered
+PAT01000,67,Female,Asthma,Cardiology,Emergency,2025-06-16,2025-07-01,15,46183,0,Stable
+PAT01001,24,Female,Arthritis,Neurology,Emergency,2025-09-14,2025-09-25,11,50051,0,Recovered
+PAT01002,25,Male,Diabetes,Cardiology,Emergency,2025-10-22,2025-11-09,18,71368,0,Stable
+PAT01003,82,Female,Hypertension,Nephrology,Elective,2025-10-04,2025-10-19,15,71016,0,Stable
+PAT01004,74,Female,Hypertension,Oncology,Urgent,2025-03-06,2025-03-11,5,32109,0,Recovered
+PAT01005,84,Female,Pneumonia,General Medicine,Urgent,2025-09-28,2025-10-14,16,67208,0,Recovered
+PAT01006,76,Male,Arthritis,Cardiology,Elective,2025-07-07,2025-07-23,16,53618,0,Recovered
+PAT01007,89,Female,Pneumonia,Pulmonology,Urgent,2025-11-13,2025-11-30,17,80667,0,Recovered
+PAT01008,71,Male,Kidney Disease,Nephrology,Urgent,2025-05-18,2025-05-27,9,62888,0,Stable
+PAT01009,84,Male,Cancer,Nephrology,Emergency,2025-12-09,2025-12-12,3,50040,0,Recovered
+PAT01010,68,Male,Arthritis,General Medicine,Elective,2025-04-15,2025-05-05,20,63733,1,Recovered
+PAT01011,25,Female,Hypertension,Nephrology,Urgent,2025-02-03,2025-02-16,13,63189,0,Recovered
+PAT01012,51,Female,Asthma,Pulmonology,Emergency,2025-04-20,2025-04-23,3,28484,0,Recovered
+PAT01013,52,Male,Diabetes,Cardiology,Urgent,2025-02-02,2025-02-09,7,41987,0,Stable
+PAT01014,49,Male,Heart Disease,General Medicine,Urgent,2025-12-20,2025-12-26,6,37085,0,Recovered
+PAT01015,63,Male,Pneumonia,Nephrology,Elective,2025-08-19,2025-08-28,9,52000,0,Critical
+PAT01016,33,Male,Heart Disease,Nephrology,Urgent,2025-11-13,2025-11-25,12,70642,0,Recovered
+PAT01017,85,Male,Arthritis,Pulmonology,Elective,2025-09-23,2025-10-08,15,61697,0,Recovered
+PAT01018,54,Male,Asthma,Oncology,Elective,2025-07-01,2025-07-22,21,80966,0,Recovered
+PAT01019,71,Female,Pneumonia,Oncology,Emergency,2025-12-06,2025-12-26,20,80854,0,Stable
+PAT01020,31,Male,Heart Disease,Nephrology,Emergency,2025-03-06,2025-03-09,3,37697,0,Stable
+PAT01021,72,Male,Cancer,Cardiology,Emergency,2025-11-29,2025-12-09,10,54570,0,Critical
+PAT01022,65,Male,Asthma,General Medicine,Elective,2025-01-01,2025-01-02,1,25566,1,Stable
+PAT01023,24,Female,Diabetes,Nephrology,Emergency,2025-05-13,2025-06-01,19,78880,0,Recovered
+PAT01024,24,Female,Cancer,Neurology,Emergency,2025-03-21,2025-04-09,19,74154,0,Stable
+PAT01025,50,Female,Asthma,General Medicine,Emergency,2025-09-28,2025-10-11,13,48005,0,Critical
+PAT01026,40,Male,Kidney Disease,Oncology,Elective,2025-08-29,2025-09-10,12,67112,0,Recovered
+PAT01027,36,Female,Pneumonia,Nephrology,Urgent,2025-01-28,2025-01-29,1,25440,0,Recovered
+PAT01028,36,Male,Hypertension,Pulmonology,Urgent,2025-08-11,2025-08-30,19,58307,0,Stable
+PAT01029,53,Female,Diabetes,Neurology,Elective,2025-01-23,2025-02-08,16,72652,0,Recovered
+PAT01030,46,Female,Arthritis,Nephrology,Urgent,2025-04-19,2025-05-04,15,72542,0,Deceased
+PAT01031,77,Female,Cancer,Cardiology,Elective,2025-04-17,2025-05-03,16,52837,1,Recovered
+PAT01032,19,Female,Cancer,Neurology,Elective,2025-05-25,2025-06-05,11,66554,0,Recovered
+PAT01033,18,Female,Heart Disease,Nephrology,Elective,2025-12-20,2025-12-26,6,45993,0,Deceased
+PAT01034,64,Male,Pneumonia,Cardiology,Emergency,2025-05-19,2025-05-30,11,54319,0,Stable
+PAT01035,86,Female,Arthritis,Neurology,Urgent,2025-10-11,2025-10-14,3,22703,0,Recovered
+PAT01036,37,Male,Hypertension,Cardiology,Elective,2025-10-25,2025-11-09,15,50985,0,Critical
+PAT01037,28,Female,Asthma,Cardiology,Elective,2025-04-09,2025-04-10,1,33574,1,Recovered
+PAT01038,19,Male,Hypertension,Neurology,Elective,2025-11-13,2025-11-20,7,46714,0,Recovered
+PAT01039,84,Male,Pneumonia,Neurology,Emergency,2025-05-03,2025-05-04,1,37839,0,Critical
+PAT01040,29,Male,Pneumonia,Cardiology,Emergency,2025-11-16,2025-12-03,17,72177,1,Recovered
+PAT01041,37,Male,Kidney Disease,Oncology,Elective,2025-10-14,2025-10-23,9,49811,0,Recovered
+PAT01042,22,Male,Kidney Disease,Neurology,Emergency,2025-03-22,2025-04-04,13,48037,1,Recovered
+PAT01043,54,Female,Hypertension,Nephrology,Elective,2025-01-10,2025-01-21,11,55637,0,Stable
+PAT01044,55,Male,Asthma,General Medicine,Elective,2025-01-08,2025-01-28,20,73957,0,Recovered
+PAT01045,26,Male,Hypertension,Pulmonology,Elective,2025-07-24,2025-07-30,6,50542,0,Stable
+PAT01046,70,Female,Pneumonia,Cardiology,Elective,2025-11-11,2025-11-12,1,20031,0,Stable
+PAT01047,61,Male,Pneumonia,Cardiology,Elective,2025-07-16,2025-07-23,7,40050,0,Recovered
+PAT01048,41,Female,Heart Disease,Pulmonology,Elective,2025-07-17,2025-07-29,12,46285,0,Stable
+PAT01049,47,Female,Kidney Disease,Oncology,Elective,2025-01-30,2025-02-19,20,87070,1,Critical
+PAT01050,76,Female,Arthritis,Pulmonology,Urgent,2025-01-20,2025-02-08,19,64161,0,Recovered
+PAT01051,31,Female,Arthritis,Neurology,Elective,2025-02-17,2025-03-06,17,80303,0,Recovered
+PAT01052,26,Male,Arthritis,Pulmonology,Urgent,2025-05-10,2025-05-14,4,23595,0,Recovered
+PAT01053,57,Female,Heart Disease,Cardiology,Emergency,2025-10-20,2025-10-23,3,27388,0,Stable
+PAT01054,83,Male,Diabetes,Pulmonology,Elective,2025-05-12,2025-05-13,1,26366,0,Critical
+PAT01055,42,Male,Arthritis,General Medicine,Urgent,2025-12-22,2026-01-09,18,70745,0,Recovered
+PAT01056,39,Female,Pneumonia,Nephrology,Elective,2025-02-23,2025-03-16,21,80595,1,Recovered
+PAT01057,21,Male,Heart Disease,Neurology,Emergency,2025-10-08,2025-10-23,15,56637,0,Recovered
+PAT01058,43,Female,Hypertension,Pulmonology,Elective,2025-09-22,2025-09-30,8,51855,0,Stable
+PAT01059,75,Female,Kidney Disease,Cardiology,Emergency,2025-08-03,2025-08-04,1,26296,1,Recovered
+PAT01060,46,Female,Kidney Disease,Nephrology,Emergency,2025-10-17,2025-11-06,20,87207,0,Stable
+PAT01061,54,Female,Asthma,Neurology,Urgent,2025-02-12,2025-02-26,14,55037,0,Recovered
+PAT01062,87,Male,Hypertension,Cardiology,Elective,2025-03-15,2025-03-19,4,39998,0,Stable
+PAT01063,35,Male,Asthma,Oncology,Emergency,2025-12-16,2025-12-21,5,38415,0,Recovered
+PAT01064,59,Female,Heart Disease,General Medicine,Urgent,2025-10-05,2025-10-18,13,75560,0,Stable
+PAT01065,58,Male,Cancer,Oncology,Urgent,2025-11-22,2025-12-07,15,52402,0,Recovered
+PAT01066,55,Female,Arthritis,General Medicine,Elective,2025-08-30,2025-09-05,6,43780,0,Stable
+PAT01067,51,Female,Diabetes,Pulmonology,Emergency,2025-05-10,2025-05-11,1,38013,0,Recovered
+PAT01068,34,Female,Hypertension,Neurology,Urgent,2025-12-16,2026-01-04,19,69402,0,Recovered
+PAT01069,54,Male,Hypertension,Pulmonology,Elective,2025-07-13,2025-07-26,13,56918,0,Recovered
+PAT01070,42,Male,Hypertension,General Medicine,Elective,2025-02-01,2025-02-07,6,50186,0,Stable
+PAT01071,44,Male,Asthma,General Medicine,Urgent,2025-04-16,2025-05-01,15,69825,0,Recovered
+PAT01072,74,Male,Heart Disease,General Medicine,Elective,2025-07-23,2025-08-08,16,54525,1,Recovered
+PAT01073,48,Female,Hypertension,Nephrology,Emergency,2025-01-01,2025-01-17,16,69763,0,Stable
+PAT01074,23,Male,Cancer,Cardiology,Elective,2025-09-02,2025-09-12,10,61282,0,Stable
+PAT01075,57,Male,Hypertension,Neurology,Emergency,2025-03-13,2025-03-22,9,37110,0,Recovered
+PAT01076,29,Male,Kidney Disease,Pulmonology,Urgent,2025-11-02,2025-11-11,9,36274,1,Stable
+PAT01077,70,Female,Arthritis,Pulmonology,Elective,2025-01-15,2025-02-01,17,83018,0,Recovered
+PAT01078,88,Female,Diabetes,Oncology,Emergency,2025-02-22,2025-03-11,17,68097,0,Stable
+PAT01079,27,Male,Arthritis,General Medicine,Elective,2025-01-08,2025-01-25,17,71450,1,Critical
+PAT01080,62,Male,Kidney Disease,General Medicine,Emergency,2025-11-26,2025-12-08,12,45032,1,Recovered
+PAT01081,34,Male,Kidney Disease,General Medicine,Emergency,2025-02-15,2025-02-28,13,73746,0,Stable
+PAT01082,43,Male,Diabetes,Pulmonology,Elective,2025-11-21,2025-12-03,12,59278,0,Recovered
+PAT01083,79,Female,Cancer,Oncology,Emergency,2025-04-24,2025-05-08,14,72094,0,Stable
+PAT01084,63,Female,Heart Disease,Cardiology,Urgent,2025-05-27,2025-06-06,10,59026,1,Stable
+PAT01085,81,Male,Kidney Disease,Nephrology,Emergency,2025-06-15,2025-07-04,19,72305,0,Critical
+PAT01086,19,Male,Heart Disease,Neurology,Elective,2025-05-19,2025-05-21,2,21928,1,Recovered
+PAT01087,71,Other,Kidney Disease,Cardiology,Urgent,2025-04-27,2025-05-01,4,42417,0,Recovered
+PAT01088,82,Male,Pneumonia,Pulmonology,Elective,2025-10-26,2025-11-14,19,58164,0,Recovered
+PAT01089,68,Female,Diabetes,Nephrology,Elective,2025-10-03,2025-10-10,7,28152,0,Deceased
+PAT01090,70,Male,Kidney Disease,Nephrology,Urgent,2025-10-04,2025-10-19,15,65429,0,Stable
+PAT01091,53,Male,Pneumonia,Nephrology,Emergency,2025-12-04,2025-12-19,15,62257,0,Stable
+PAT01092,43,Male,Arthritis,General Medicine,Emergency,2025-11-09,2025-11-15,6,56100,0,Recovered
+PAT01093,46,Female,Asthma,Neurology,Elective,2025-06-27,2025-06-30,3,20209,0,Critical
+PAT01094,38,Female,Pneumonia,Pulmonology,Emergency,2025-11-26,2025-12-02,6,55773,0,Stable
+PAT01095,28,Male,Hypertension,Pulmonology,Urgent,2025-12-20,2026-01-05,16,74964,0,Stable
+PAT01096,57,Male,Kidney Disease,Nephrology,Emergency,2025-06-03,2025-06-05,2,31707,0,Recovered
+PAT01097,28,Male,Pneumonia,Pulmonology,Urgent,2025-07-20,2025-07-27,7,50617,0,Recovered
+PAT01098,53,Male,Heart Disease,Neurology,Urgent,2025-04-25,2025-05-06,11,44042,0,Stable
+PAT01099,76,Male,Asthma,Neurology,Emergency,2025-06-08,2025-06-15,7,35059,0,Stable
+PAT01100,56,Male,Cancer,Oncology,Elective,2025-02-11,2025-02-15,4,36485,1,Recovered
+PAT01101,71,Female,Kidney Disease,Oncology,Emergency,2025-09-04,2025-09-24,20,73051,0,Stable
+PAT01102,72,Male,Hypertension,Cardiology,Elective,2025-03-09,2025-03-16,7,31700,0,Recovered
+PAT01103,41,Male,Cancer,Neurology,Emergency,2025-11-22,2025-11-26,4,39159,0,Stable
+PAT01104,39,Female,Pneumonia,Neurology,Urgent,2025-11-30,2025-12-12,12,63351,0,Recovered
+PAT01105,86,Male,Cancer,Neurology,Urgent,2025-07-15,2025-07-20,5,39019,0,Recovered
+PAT01106,73,Female,Cancer,Oncology,Emergency,2025-03-31,2025-04-19,19,90640,1,Recovered
+PAT01107,50,Male,Asthma,Nephrology,Emergency,2025-04-21,2025-04-26,5,34864,1,Recovered
+PAT01108,53,Female,Arthritis,Nephrology,Urgent,2025-12-25,2026-01-13,19,69479,0,Recovered
+PAT01109,37,Female,Cancer,Pulmonology,Emergency,2025-05-25,2025-06-15,21,79423,0,Stable
+PAT01110,79,Female,Cancer,Nephrology,Urgent,2025-10-02,2025-10-05,3,36955,1,Recovered
+PAT01111,43,Other,Kidney Disease,General Medicine,Elective,2025-06-28,2025-07-09,11,59499,0,Recovered
+PAT01112,83,Male,Arthritis,Oncology,Elective,2025-08-29,2025-09-05,7,40163,0,Recovered
+PAT01113,57,Female,Asthma,Neurology,Urgent,2025-11-22,2025-12-09,17,80991,0,Recovered
+PAT01114,34,Male,Hypertension,Nephrology,Elective,2025-11-15,2025-11-24,9,44483,0,Recovered
+PAT01115,18,Male,Pneumonia,Oncology,Urgent,2025-11-27,2025-12-18,21,84963,1,Recovered
+PAT01116,78,Male,Asthma,Nephrology,Urgent,2025-06-02,2025-06-11,9,34580,0,Stable
+PAT01117,60,Female,Asthma,Cardiology,Emergency,2025-04-14,2025-04-24,10,58352,0,Recovered
+PAT01118,59,Male,Diabetes,Neurology,Emergency,2025-03-16,2025-03-29,13,71708,0,Stable
+PAT01119,42,Female,Asthma,Cardiology,Urgent,2025-05-08,2025-05-23,15,64728,1,Recovered
+PAT01120,56,Female,Arthritis,Neurology,Urgent,2025-07-18,2025-07-23,5,37288,0,Recovered
+PAT01121,52,Female,Diabetes,Oncology,Emergency,2025-06-03,2025-06-06,3,43377,0,Recovered
+PAT01122,20,Female,Pneumonia,Pulmonology,Urgent,2025-02-25,2025-03-05,8,32181,0,Critical
+PAT01123,61,Male,Cancer,Nephrology,Elective,2025-10-05,2025-10-25,20,68366,0,Stable
+PAT01124,68,Male,Kidney Disease,Nephrology,Emergency,2025-12-11,2025-12-21,10,47322,0,Stable
+PAT01125,29,Male,Kidney Disease,General Medicine,Urgent,2025-01-19,2025-02-01,13,46602,0,Recovered
+PAT01126,36,Male,Pneumonia,Cardiology,Emergency,2025-06-08,2025-06-11,3,43686,0,Stable
+PAT01127,61,Male,Pneumonia,Nephrology,Urgent,2025-01-26,2025-02-03,8,39734,0,Recovered
+PAT01128,76,Male,Arthritis,Oncology,Emergency,2025-06-18,2025-06-27,9,30362,1,Recovered
+PAT01129,66,Male,Heart Disease,Pulmonology,Elective,2025-01-23,2025-02-13,21,82878,0,Stable
+PAT01130,78,Female,Cancer,Oncology,Emergency,2025-02-16,2025-02-28,12,62013,0,Recovered
+PAT01131,34,Female,Pneumonia,Cardiology,Elective,2025-01-13,2025-01-24,11,41851,0,Deceased
+PAT01132,74,Male,Asthma,General Medicine,Elective,2025-08-05,2025-08-07,2,26414,0,Recovered
+PAT01133,72,Female,Arthritis,Nephrology,Emergency,2025-11-18,2025-12-06,18,64573,0,Deceased
+PAT01134,64,Male,Kidney Disease,Oncology,Elective,2025-07-13,2025-07-22,9,43644,1,Stable
+PAT01135,29,Male,Hypertension,Neurology,Elective,2025-05-24,2025-05-26,2,32186,1,Stable
+PAT01136,79,Female,Arthritis,Pulmonology,Emergency,2025-03-14,2025-03-16,2,18912,0,Recovered
+PAT01137,25,Male,Kidney Disease,Oncology,Urgent,2025-06-05,2025-06-08,3,26777,0,Recovered
+PAT01138,38,Male,Diabetes,Pulmonology,Emergency,2025-03-18,2025-04-03,16,60146,0,Critical
+PAT01139,87,Other,Arthritis,Nephrology,Elective,2025-06-18,2025-07-07,19,80705,0,Recovered
+PAT01140,89,Female,Kidney Disease,Neurology,Elective,2025-10-14,2025-10-18,4,32149,0,Stable
+PAT01141,42,Female,Heart Disease,General Medicine,Elective,2025-03-26,2025-04-13,18,71529,0,Deceased
+PAT01142,29,Female,Arthritis,General Medicine,Emergency,2025-07-01,2025-07-21,20,74742,1,Recovered
+PAT01143,32,Female,Arthritis,Neurology,Elective,2025-11-11,2025-11-29,18,60446,0,Stable
+PAT01144,76,Male,Cancer,Pulmonology,Elective,2025-10-24,2025-11-03,10,51174,0,Stable
+PAT01145,43,Male,Pneumonia,Nephrology,Elective,2025-04-22,2025-05-03,11,66348,1,Recovered
+PAT01146,43,Male,Cancer,Oncology,Urgent,2025-08-18,2025-09-04,17,71626,0,Recovered
+PAT01147,64,Male,Arthritis,Neurology,Elective,2025-04-06,2025-04-26,20,60744,0,Recovered
+PAT01148,49,Female,Pneumonia,Cardiology,Emergency,2025-06-17,2025-07-03,16,57329,0,Recovered
+PAT01149,27,Male,Kidney Disease,Pulmonology,Emergency,2025-06-05,2025-06-25,20,63601,0,Stable
+PAT01150,33,Female,Hypertension,General Medicine,Emergency,2025-04-15,2025-04-28,13,73188,1,Recovered
+PAT01151,88,Female,Hypertension,Neurology,Emergency,2025-07-12,2025-07-14,2,28831,1,Deceased
+PAT01152,34,Female,Arthritis,General Medicine,Elective,2025-11-26,2025-11-28,2,30064,1,Recovered
+PAT01153,40,Female,Heart Disease,Pulmonology,Emergency,2025-05-12,2025-05-26,14,72170,1,Stable
+PAT01154,43,Female,Diabetes,General Medicine,Emergency,2025-12-21,2025-12-25,4,24545,0,Stable
+PAT01155,24,Male,Kidney Disease,Neurology,Emergency,2025-05-18,2025-06-04,17,63729,1,Recovered
+PAT01156,31,Female,Pneumonia,Pulmonology,Emergency,2025-11-27,2025-12-10,13,51068,1,Recovered
+PAT01157,24,Male,Arthritis,Cardiology,Emergency,2025-09-27,2025-10-01,4,31570,0,Stable
+PAT01158,26,Female,Kidney Disease,Neurology,Emergency,2025-02-07,2025-02-10,3,38731,0,Critical
+PAT01159,65,Male,Arthritis,Oncology,Elective,2025-02-14,2025-02-26,12,68587,0,Recovered
+PAT01160,89,Female,Heart Disease,Nephrology,Elective,2025-06-12,2025-06-20,8,41295,0,Recovered
+PAT01161,76,Female,Asthma,Neurology,Emergency,2025-11-27,2025-11-29,2,38646,0,Recovered
+PAT01162,56,Male,Asthma,Pulmonology,Elective,2025-09-10,2025-09-16,6,43881,1,Recovered
+PAT01163,35,Male,Heart Disease,Nephrology,Emergency,2025-06-18,2025-06-28,10,53044,1,Stable
+PAT01164,76,Other,Pneumonia,Neurology,Emergency,2025-10-12,2025-10-24,12,53884,0,Stable
+PAT01165,34,Male,Cancer,Cardiology,Emergency,2025-10-01,2025-10-22,21,88357,0,Recovered
+PAT01166,31,Female,Heart Disease,Cardiology,Elective,2025-01-20,2025-01-30,10,44119,1,Deceased
+PAT01167,48,Female,Arthritis,Oncology,Elective,2025-08-27,2025-09-06,10,45020,0,Recovered
+PAT01168,41,Male,Pneumonia,General Medicine,Emergency,2025-09-27,2025-09-30,3,31296,0,Stable
+PAT01169,77,Male,Hypertension,Nephrology,Emergency,2025-11-06,2025-11-26,20,79503,0,Recovered
+PAT01170,62,Male,Heart Disease,Pulmonology,Urgent,2025-01-31,2025-02-10,10,61532,1,Recovered
+PAT01171,20,Female,Pneumonia,Pulmonology,Emergency,2025-11-10,2025-11-19,9,54887,1,Recovered
+PAT01172,54,Male,Heart Disease,General Medicine,Emergency,2025-04-14,2025-05-04,20,76274,0,Recovered
+PAT01173,60,Female,Heart Disease,Cardiology,Urgent,2025-06-19,2025-07-08,19,70287,0,Stable
+PAT01174,57,Female,Cancer,Cardiology,Urgent,2025-07-05,2025-07-19,14,49811,1,Stable
+PAT01175,72,Female,Cancer,Neurology,Elective,2025-05-08,2025-05-10,2,39256,0,Recovered
+PAT01176,56,Female,Arthritis,Oncology,Elective,2025-07-29,2025-08-03,5,26511,0,Stable
+PAT01177,32,Other,Pneumonia,Nephrology,Emergency,2025-10-08,2025-10-28,20,72686,0,Recovered
+PAT01178,21,Male,Pneumonia,Oncology,Emergency,2025-09-10,2025-09-18,8,49602,0,Stable
+PAT01179,42,Female,Diabetes,Oncology,Elective,2025-01-19,2025-01-26,7,51408,0,Recovered
+PAT01180,30,Female,Heart Disease,Neurology,Emergency,2025-07-19,2025-07-25,6,26876,0,Recovered
+PAT01181,50,Female,Asthma,Oncology,Elective,2025-08-08,2025-08-19,11,60037,1,Recovered
+PAT01182,33,Female,Heart Disease,General Medicine,Urgent,2025-05-16,2025-05-28,12,57104,0,Stable
+PAT01183,59,Male,Heart Disease,Neurology,Urgent,2025-08-11,2025-08-29,18,68568,1,Stable
+PAT01184,83,Male,Pneumonia,General Medicine,Emergency,2025-01-03,2025-01-22,19,66761,1,Recovered
+PAT01185,72,Female,Heart Disease,Neurology,Elective,2025-08-24,2025-09-03,10,65407,0,Recovered
+PAT01186,59,Male,Kidney Disease,Oncology,Elective,2025-12-08,2025-12-29,21,90870,0,Recovered
+PAT01187,51,Female,Heart Disease,General Medicine,Urgent,2025-08-16,2025-08-30,14,65680,0,Stable
+PAT01188,47,Female,Kidney Disease,General Medicine,Emergency,2025-05-22,2025-05-25,3,41296,0,Stable
+PAT01189,30,Male,Cancer,General Medicine,Emergency,2025-01-09,2025-01-27,18,69317,0,Recovered
+PAT01190,30,Female,Asthma,Neurology,Emergency,2025-07-09,2025-07-24,15,44506,0,Recovered
+PAT01191,35,Male,Arthritis,Pulmonology,Emergency,2025-12-16,2025-12-22,6,28829,0,Stable
+PAT01192,49,Female,Pneumonia,Oncology,Emergency,2025-06-14,2025-06-24,10,39070,0,Recovered
+PAT01193,56,Female,Heart Disease,General Medicine,Urgent,2025-05-19,2025-05-31,12,50936,1,Recovered
+PAT01194,63,Female,Kidney Disease,Nephrology,Elective,2025-10-03,2025-10-10,7,42852,0,Recovered
+PAT01195,46,Male,Kidney Disease,Pulmonology,Emergency,2025-10-18,2025-11-04,17,72091,0,Recovered
+PAT01196,79,Male,Cancer,Nephrology,Elective,2025-02-22,2025-02-23,1,42389,0,Recovered
+PAT01197,79,Female,Kidney Disease,Oncology,Emergency,2025-06-24,2025-07-12,18,64432,1,Stable
+PAT01198,74,Female,Arthritis,Oncology,Urgent,2025-04-20,2025-05-05,15,66344,0,Recovered
+PAT01199,33,Female,Hypertension,General Medicine,Urgent,2025-07-22,2025-08-10,19,69867,0,Stable
+PAT01200,73,Male,Diabetes,General Medicine,Urgent,2025-05-16,2025-05-17,1,22898,0,Recovered
+PAT01201,27,Male,Arthritis,Neurology,Urgent,2025-01-04,2025-01-09,5,31492,0,Stable
+PAT01202,47,Male,Asthma,Pulmonology,Emergency,2025-06-04,2025-06-19,15,68761,1,Stable
+PAT01203,42,Female,Arthritis,Pulmonology,Emergency,2025-06-21,2025-06-24,3,22324,0,Stable
+PAT01204,22,Male,Cancer,General Medicine,Elective,2025-12-24,2025-12-25,1,21117,0,Recovered
+PAT01205,82,Male,Cancer,Oncology,Urgent,2025-02-16,2025-02-24,8,39772,0,Recovered
+PAT01206,66,Female,Arthritis,General Medicine,Emergency,2025-04-04,2025-04-16,12,47819,1,Recovered
+PAT01207,20,Male,Heart Disease,Oncology,Emergency,2025-02-17,2025-03-08,19,75915,0,Stable
+PAT01208,62,Other,Hypertension,Oncology,Urgent,2025-08-28,2025-09-09,12,42027,1,Recovered
+PAT01209,31,Female,Heart Disease,General Medicine,Emergency,2025-12-13,2025-12-26,13,62784,0,Critical
+PAT01210,47,Female,Heart Disease,Cardiology,Elective,2025-08-01,2025-08-02,1,35102,0,Deceased
+PAT01211,85,Male,Arthritis,Pulmonology,Elective,2025-12-06,2025-12-25,19,61201,0,Recovered
+PAT01212,35,Male,Pneumonia,Nephrology,Emergency,2025-11-20,2025-11-26,6,45770,0,Critical
+PAT01213,79,Female,Pneumonia,Oncology,Emergency,2025-05-19,2025-05-27,8,50899,0,Recovered
+PAT01214,54,Female,Pneumonia,Oncology,Urgent,2025-07-24,2025-07-28,4,33861,1,Recovered
+PAT01215,42,Female,Hypertension,Cardiology,Elective,2025-03-14,2025-03-19,5,29639,0,Recovered
+PAT01216,65,Male,Heart Disease,Nephrology,Urgent,2025-01-04,2025-01-11,7,44265,1,Stable
+PAT01217,82,Female,Diabetes,Neurology,Emergency,2025-03-17,2025-03-21,4,27480,0,Recovered
+PAT01218,70,Female,Asthma,Cardiology,Emergency,2025-11-25,2025-12-15,20,75409,0,Critical
+PAT01219,32,Female,Pneumonia,Nephrology,Elective,2025-03-18,2025-03-22,4,48436,1,Recovered
+PAT01220,66,Female,Pneumonia,Cardiology,Elective,2025-10-31,2025-11-15,15,70888,0,Recovered
+PAT01221,85,Female,Cancer,Oncology,Emergency,2025-09-13,2025-10-04,21,93303,0,Stable
+PAT01222,29,Female,Heart Disease,Pulmonology,Urgent,2025-04-12,2025-04-17,5,29942,1,Recovered
+PAT01223,76,Male,Heart Disease,Cardiology,Emergency,2025-04-16,2025-04-25,9,36817,0,Recovered
+PAT01224,54,Male,Hypertension,Neurology,Emergency,2025-11-29,2025-12-01,2,14447,0,Stable
+PAT01225,78,Male,Hypertension,General Medicine,Emergency,2025-02-08,2025-02-15,7,53217,1,Recovered
+PAT01226,60,Male,Pneumonia,Nephrology,Elective,2025-11-10,2025-11-27,17,69594,0,Recovered
+PAT01227,87,Male,Heart Disease,Cardiology,Elective,2025-10-02,2025-10-18,16,63575,1,Recovered
+PAT01228,56,Male,Diabetes,Cardiology,Elective,2025-03-29,2025-04-15,17,69089,0,Recovered
+PAT01229,73,Male,Asthma,Neurology,Elective,2025-07-30,2025-08-19,20,67371,0,Critical
+PAT01230,80,Male,Arthritis,Pulmonology,Urgent,2025-03-18,2025-03-20,2,45305,0,Stable
+PAT01231,63,Female,Heart Disease,Cardiology,Emergency,2025-03-18,2025-03-29,11,69057,0,Recovered
+PAT01232,28,Female,Cancer,Cardiology,Emergency,2025-01-28,2025-01-30,2,35363,0,Recovered
+PAT01233,79,Male,Arthritis,Pulmonology,Emergency,2025-09-02,2025-09-03,1,25373,1,Recovered
+PAT01234,42,Female,Heart Disease,Neurology,Emergency,2025-03-07,2025-03-09,2,33453,0,Deceased
+PAT01235,88,Female,Kidney Disease,Nephrology,Elective,2025-09-23,2025-10-02,9,43886,0,Recovered
+PAT01236,69,Male,Hypertension,Nephrology,Elective,2025-07-24,2025-07-26,2,28673,0,Recovered
+PAT01237,21,Male,Cancer,Cardiology,Urgent,2025-02-27,2025-03-14,15,51965,0,Stable
+PAT01238,76,Female,Asthma,Pulmonology,Emergency,2025-07-20,2025-07-30,10,55194,0,Critical
+PAT01239,89,Female,Pneumonia,Cardiology,Emergency,2025-08-13,2025-08-28,15,66065,0,Recovered
+PAT01240,37,Female,Cancer,General Medicine,Elective,2025-05-22,2025-06-01,10,50602,0,Recovered
+PAT01241,80,Male,Heart Disease,Nephrology,Emergency,2025-03-25,2025-04-11,17,62223,0,Recovered
+PAT01242,71,Male,Pneumonia,Oncology,Elective,2025-05-23,2025-06-01,9,56842,0,Recovered
+PAT01243,74,Male,Heart Disease,General Medicine,Urgent,2025-12-18,2026-01-05,18,62848,0,Stable
+PAT01244,58,Male,Pneumonia,Cardiology,Elective,2025-02-02,2025-02-06,4,38979,0,Stable
+PAT01245,20,Male,Asthma,Neurology,Urgent,2025-06-01,2025-06-10,9,49900,0,Stable
+PAT01246,23,Male,Hypertension,Nephrology,Elective,2025-06-07,2025-06-23,16,68659,0,Recovered
+PAT01247,22,Female,Asthma,Oncology,Emergency,2025-05-21,2025-05-25,4,44191,1,Recovered
+PAT01248,22,Female,Kidney Disease,General Medicine,Elective,2025-09-08,2025-09-24,16,69839,1,Recovered
+PAT01249,71,Male,Diabetes,Nephrology,Emergency,2025-10-30,2025-11-18,19,64573,0,Recovered
+PAT01250,64,Female,Hypertension,Pulmonology,Emergency,2025-04-22,2025-04-23,1,27447,0,Stable
+PAT01251,66,Male,Asthma,Neurology,Elective,2025-05-24,2025-05-30,6,55155,1,Recovered
+PAT01252,26,Male,Kidney Disease,General Medicine,Urgent,2025-07-28,2025-08-07,10,35807,0,Recovered
+PAT01253,37,Male,Diabetes,Pulmonology,Emergency,2025-08-12,2025-08-28,16,73150,0,Recovered
+PAT01254,78,Female,Kidney Disease,Cardiology,Elective,2025-02-12,2025-02-16,4,47845,0,Recovered
+PAT01255,52,Female,Heart Disease,Pulmonology,Urgent,2025-09-21,2025-10-04,13,54478,0,Recovered
+PAT01256,67,Female,Arthritis,General Medicine,Urgent,2025-09-01,2025-09-17,16,56561,0,Stable
+PAT01257,79,Male,Heart Disease,General Medicine,Elective,2025-01-03,2025-01-23,20,79611,0,Recovered
+PAT01258,34,Female,Pneumonia,Cardiology,Emergency,2025-05-05,2025-05-11,6,35310,0,Stable
+PAT01259,20,Male,Hypertension,Pulmonology,Urgent,2025-09-25,2025-10-06,11,44816,0,Recovered
+PAT01260,49,Female,Heart Disease,Pulmonology,Emergency,2025-03-25,2025-03-28,3,24925,1,Recovered
+PAT01261,30,Female,Cancer,Cardiology,Elective,2025-01-16,2025-02-05,20,78969,0,Critical
+PAT01262,85,Male,Kidney Disease,Pulmonology,Emergency,2025-11-30,2025-12-10,10,57716,0,Recovered
+PAT01263,31,Female,Hypertension,Nephrology,Elective,2025-02-28,2025-03-01,1,34000,0,Stable
+PAT01264,28,Female,Arthritis,Cardiology,Emergency,2025-06-26,2025-07-16,20,68974,0,Recovered
+PAT01265,73,Male,Cancer,Neurology,Elective,2025-03-04,2025-03-15,11,57894,0,Recovered
+PAT01266,84,Female,Heart Disease,General Medicine,Emergency,2025-02-18,2025-03-02,12,69216,0,Stable
+PAT01267,46,Male,Pneumonia,Neurology,Emergency,2025-11-03,2025-11-17,14,46336,0,Critical
+PAT01268,26,Female,Asthma,Nephrology,Elective,2025-09-03,2025-09-11,8,31622,0,Stable
+PAT01269,84,Female,Pneumonia,Nephrology,Urgent,2025-10-16,2025-10-27,11,45948,0,Stable
+PAT01270,42,Female,Cancer,Oncology,Urgent,2025-10-13,2025-10-17,4,34871,0,Recovered
+PAT01271,59,Female,Diabetes,Oncology,Emergency,2025-11-28,2025-12-05,7,40603,0,Stable
+PAT01272,26,Female,Heart Disease,Oncology,Elective,2025-01-15,2025-01-25,10,58503,0,Stable
+PAT01273,57,Male,Cancer,Cardiology,Elective,2025-12-04,2025-12-23,19,67479,0,Recovered
+PAT01274,42,Female,Diabetes,Pulmonology,Emergency,2025-09-12,2025-09-16,4,38875,0,Recovered
+PAT01275,22,Male,Diabetes,Nephrology,Emergency,2025-04-02,2025-04-04,2,30284,0,Stable
+PAT01276,28,Female,Kidney Disease,Neurology,Elective,2025-10-06,2025-10-27,21,94090,0,Recovered
+PAT01277,76,Male,Hypertension,Neurology,Urgent,2025-07-25,2025-08-12,18,85900,0,Recovered
+PAT01278,55,Male,Kidney Disease,Neurology,Elective,2025-04-04,2025-04-18,14,52282,0,Critical
+PAT01279,89,Female,Heart Disease,Neurology,Elective,2025-08-13,2025-08-29,16,67590,1,Recovered
+PAT01280,22,Male,Diabetes,Oncology,Elective,2025-10-28,2025-11-08,11,63570,1,Recovered
+PAT01281,65,Female,Arthritis,Neurology,Emergency,2025-11-14,2025-11-24,10,45664,0,Stable
+PAT01282,35,Male,Cancer,Pulmonology,Urgent,2025-07-18,2025-08-04,17,66391,1,Recovered
+PAT01283,87,Male,Asthma,Oncology,Elective,2025-09-28,2025-10-12,14,59373,0,Stable
+PAT01284,54,Female,Diabetes,Neurology,Emergency,2025-08-22,2025-08-26,4,47256,0,Recovered
+PAT01285,77,Male,Cancer,Cardiology,Urgent,2025-02-15,2025-03-06,19,67363,0,Recovered
+PAT01286,65,Male,Arthritis,General Medicine,Emergency,2025-03-05,2025-03-07,2,25745,0,Recovered
+PAT01287,45,Female,Asthma,General Medicine,Urgent,2025-08-18,2025-08-25,7,35064,0,Critical
+PAT01288,86,Male,Kidney Disease,General Medicine,Elective,2025-09-06,2025-09-15,9,42201,0,Recovered
+PAT01289,57,Female,Kidney Disease,Oncology,Emergency,2025-09-03,2025-09-22,19,72306,0,Recovered
+PAT01290,62,Male,Hypertension,Neurology,Elective,2025-03-16,2025-04-01,16,64761,0,Recovered
+PAT01291,79,Male,Cancer,Nephrology,Elective,2025-06-06,2025-06-22,16,73144,0,Recovered
+PAT01292,75,Female,Diabetes,Nephrology,Emergency,2025-08-11,2025-08-29,18,71736,0,Recovered
+PAT01293,84,Male,Pneumonia,Nephrology,Elective,2025-07-09,2025-07-30,21,76204,0,Recovered
+PAT01294,73,Male,Kidney Disease,Oncology,Elective,2025-02-21,2025-03-14,21,61636,0,Recovered
+PAT01295,57,Male,Kidney Disease,Pulmonology,Elective,2025-03-29,2025-04-09,11,48800,0,Recovered
+PAT01296,57,Male,Hypertension,Cardiology,Emergency,2025-11-09,2025-11-16,7,56491,0,Stable
+PAT01297,50,Female,Asthma,Cardiology,Elective,2025-12-05,2025-12-14,9,52382,0,Stable
+PAT01298,23,Male,Hypertension,General Medicine,Emergency,2025-03-07,2025-03-11,4,34883,0,Recovered
+PAT01299,36,Female,Arthritis,General Medicine,Elective,2025-05-30,2025-06-12,13,49130,0,Recovered
+PAT01300,57,Female,Diabetes,Nephrology,Emergency,2025-01-20,2025-01-24,4,33168,0,Stable
+PAT01301,76,Male,Cancer,Nephrology,Urgent,2025-02-02,2025-02-21,19,71790,0,Stable
+PAT01302,76,Female,Heart Disease,General Medicine,Elective,2025-11-24,2025-11-26,2,38093,0,Recovered
+PAT01303,65,Male,Heart Disease,Neurology,Elective,2025-10-08,2025-10-17,9,58419,1,Critical
+PAT01304,58,Female,Cancer,Pulmonology,Elective,2025-02-15,2025-02-27,12,52210,0,Recovered
+PAT01305,30,Male,Asthma,Pulmonology,Emergency,2025-03-14,2025-03-16,2,36152,0,Recovered
+PAT01306,62,Female,Arthritis,Pulmonology,Emergency,2025-12-20,2025-12-26,6,27544,0,Recovered
+PAT01307,70,Female,Kidney Disease,Pulmonology,Urgent,2025-11-09,2025-11-14,5,34669,1,Critical
+PAT01308,59,Male,Asthma,General Medicine,Urgent,2025-12-09,2025-12-14,5,47078,0,Recovered
+PAT01309,80,Female,Kidney Disease,Cardiology,Emergency,2025-05-13,2025-06-02,20,66686,0,Stable
+PAT01310,44,Female,Kidney Disease,General Medicine,Elective,2025-02-24,2025-03-01,5,32161,0,Recovered
+PAT01311,55,Male,Heart Disease,Pulmonology,Elective,2025-03-02,2025-03-06,4,25668,1,Recovered
+PAT01312,77,Male,Asthma,General Medicine,Elective,2025-12-11,2025-12-20,9,64181,0,Recovered
+PAT01313,24,Female,Arthritis,Pulmonology,Emergency,2025-01-08,2025-01-18,10,42995,0,Stable
+PAT01314,22,Female,Hypertension,Oncology,Emergency,2025-09-29,2025-10-15,16,70805,0,Recovered
+PAT01315,62,Female,Kidney Disease,Nephrology,Emergency,2025-09-03,2025-09-13,10,55173,0,Recovered
+PAT01316,75,Female,Pneumonia,Cardiology,Urgent,2025-06-25,2025-07-05,10,52120,1,Recovered
+PAT01317,48,Female,Pneumonia,Oncology,Elective,2025-04-26,2025-05-15,19,68524,0,Critical
+PAT01318,40,Female,Hypertension,Neurology,Elective,2025-11-13,2025-11-23,10,32231,0,Recovered
+PAT01319,59,Male,Pneumonia,General Medicine,Urgent,2025-09-28,2025-10-04,6,47723,1,Recovered
+PAT01320,27,Male,Diabetes,Neurology,Elective,2025-07-12,2025-07-29,17,80462,1,Recovered
+PAT01321,49,Female,Kidney Disease,General Medicine,Urgent,2025-05-30,2025-06-04,5,47196,0,Deceased
+PAT01322,70,Female,Hypertension,Nephrology,Elective,2025-05-11,2025-05-17,6,30241,0,Critical
+PAT01323,47,Male,Asthma,Oncology,Emergency,2025-04-12,2025-04-27,15,63272,1,Stable
+PAT01324,56,Male,Kidney Disease,Nephrology,Urgent,2025-11-06,2025-11-25,19,77759,0,Recovered
+PAT01325,48,Female,Hypertension,Pulmonology,Elective,2025-09-27,2025-10-15,18,84068,1,Recovered
+PAT01326,19,Female,Heart Disease,Nephrology,Emergency,2025-10-19,2025-10-23,4,45211,1,Critical
+PAT01327,29,Male,Arthritis,Nephrology,Emergency,2025-07-29,2025-08-06,8,49531,0,Recovered
+PAT01328,56,Male,Asthma,Pulmonology,Emergency,2025-12-27,2026-01-12,16,63475,1,Recovered
+PAT01329,83,Male,Arthritis,General Medicine,Elective,2025-12-04,2025-12-23,19,76946,0,Recovered
+PAT01330,30,Male,Heart Disease,Pulmonology,Urgent,2025-03-08,2025-03-28,20,65346,0,Critical
+PAT01331,63,Male,Kidney Disease,Oncology,Urgent,2025-01-10,2025-01-13,3,42902,0,Recovered
+PAT01332,44,Male,Asthma,Nephrology,Urgent,2025-02-18,2025-02-28,10,39774,1,Stable
+PAT01333,34,Female,Arthritis,Pulmonology,Emergency,2025-04-21,2025-04-23,2,35826,0,Stable
+PAT01334,77,Male,Pneumonia,Nephrology,Elective,2025-11-17,2025-11-21,4,35055,0,Recovered
+PAT01335,81,Female,Arthritis,Oncology,Emergency,2025-08-07,2025-08-13,6,38711,1,Recovered
+PAT01336,52,Female,Hypertension,Neurology,Urgent,2025-02-26,2025-03-09,11,52074,0,Deceased
+PAT01337,87,Male,Kidney Disease,Oncology,Elective,2025-10-10,2025-10-24,14,57349,0,Critical
+PAT01338,47,Female,Diabetes,Cardiology,Elective,2025-04-23,2025-05-09,16,54797,1,Stable
+PAT01339,88,Male,Arthritis,Cardiology,Elective,2025-05-13,2025-06-03,21,83723,0,Stable
+PAT01340,80,Female,Asthma,Cardiology,Elective,2025-03-12,2025-03-31,19,64357,1,Recovered
+PAT01341,45,Male,Asthma,Nephrology,Emergency,2025-03-24,2025-03-26,2,23339,1,Critical
+PAT01342,77,Female,Cancer,General Medicine,Urgent,2025-02-26,2025-03-15,17,73182,0,Recovered
+PAT01343,54,Female,Arthritis,General Medicine,Urgent,2025-12-15,2025-12-24,9,40995,0,Stable
+PAT01344,39,Male,Kidney Disease,General Medicine,Emergency,2025-09-28,2025-10-15,17,68216,0,Critical
+PAT01345,85,Male,Kidney Disease,Nephrology,Elective,2025-04-21,2025-05-06,15,48965,0,Stable
+PAT01346,37,Female,Heart Disease,Oncology,Urgent,2025-12-23,2025-12-30,7,51792,0,Stable
+PAT01347,85,Female,Cancer,General Medicine,Emergency,2025-03-17,2025-04-05,19,80399,1,Stable
+PAT01348,81,Male,Arthritis,Neurology,Elective,2025-06-07,2025-06-10,3,30904,0,Recovered
+PAT01349,34,Female,Pneumonia,Cardiology,Emergency,2025-01-20,2025-01-21,1,11997,0,Stable
+PAT01350,29,Male,Heart Disease,Oncology,Elective,2025-05-11,2025-05-15,4,29233,0,Recovered
+PAT01351,39,Female,Cancer,Cardiology,Emergency,2025-11-25,2025-12-13,18,67452,0,Recovered
+PAT01352,34,Male,Arthritis,General Medicine,Elective,2025-05-02,2025-05-10,8,42098,0,Recovered
+PAT01353,27,Female,Arthritis,Oncology,Emergency,2025-02-10,2025-03-01,19,78124,0,Recovered
+PAT01354,82,Male,Heart Disease,Pulmonology,Elective,2025-06-16,2025-06-22,6,52215,0,Stable
+PAT01355,39,Male,Pneumonia,Neurology,Urgent,2025-05-10,2025-05-11,1,22383,0,Deceased
+PAT01356,67,Male,Cancer,General Medicine,Urgent,2025-01-23,2025-01-31,8,53960,1,Recovered
+PAT01357,31,Male,Arthritis,General Medicine,Urgent,2025-10-06,2025-10-07,1,22421,1,Recovered
+PAT01358,81,Female,Arthritis,Neurology,Elective,2025-09-08,2025-09-27,19,90956,0,Recovered
+PAT01359,64,Male,Cancer,Neurology,Emergency,2025-01-09,2025-01-20,11,47095,0,Critical
+PAT01360,46,Female,Diabetes,Pulmonology,Emergency,2025-01-13,2025-02-03,21,80007,0,Recovered
+PAT01361,53,Male,Heart Disease,General Medicine,Urgent,2025-11-03,2025-11-18,15,52351,0,Stable
+PAT01362,69,Male,Heart Disease,Nephrology,Elective,2025-11-16,2025-11-27,11,58513,0,Critical
+PAT01363,24,Male,Asthma,General Medicine,Emergency,2025-02-21,2025-03-12,19,64926,0,Recovered
+PAT01364,46,Male,Pneumonia,Cardiology,Elective,2025-07-28,2025-08-18,21,82538,0,Critical
+PAT01365,28,Male,Hypertension,Oncology,Emergency,2025-02-07,2025-02-17,10,51109,0,Critical
+PAT01366,50,Male,Diabetes,Oncology,Emergency,2025-04-10,2025-04-22,12,52985,1,Critical
+PAT01367,23,Female,Cancer,Cardiology,Urgent,2025-07-12,2025-07-13,1,24195,0,Recovered
+PAT01368,49,Male,Cancer,Oncology,Urgent,2025-07-10,2025-07-17,7,44744,0,Recovered
+PAT01369,68,Female,Cancer,Neurology,Elective,2025-02-20,2025-03-09,17,66290,1,Critical
+PAT01370,75,Female,Diabetes,Oncology,Urgent,2025-05-21,2025-05-31,10,63929,0,Recovered
+PAT01371,43,Male,Arthritis,Oncology,Elective,2025-06-17,2025-06-23,6,38880,0,Stable
+PAT01372,63,Male,Cancer,Cardiology,Elective,2025-11-07,2025-11-24,17,72904,0,Recovered
+PAT01373,46,Female,Cancer,Pulmonology,Emergency,2025-04-19,2025-05-07,18,73402,0,Recovered
+PAT01374,21,Female,Pneumonia,Oncology,Emergency,2025-07-26,2025-07-31,5,42114,0,Recovered
+PAT01375,30,Female,Kidney Disease,Nephrology,Elective,2025-10-27,2025-11-14,18,67226,0,Stable
+PAT01376,56,Male,Kidney Disease,Oncology,Urgent,2025-04-20,2025-05-07,17,77587,0,Recovered
+PAT01377,32,Female,Asthma,Pulmonology,Elective,2025-07-15,2025-07-31,16,68343,0,Stable
+PAT01378,46,Female,Asthma,Cardiology,Emergency,2025-06-01,2025-06-09,8,43143,0,Recovered
+PAT01379,46,Female,Cancer,Pulmonology,Emergency,2025-08-31,2025-09-13,13,68261,0,Stable
+PAT01380,49,Female,Pneumonia,Cardiology,Urgent,2025-05-08,2025-05-24,16,62085,0,Stable
+PAT01381,19,Male,Cancer,Neurology,Emergency,2025-04-15,2025-04-26,11,55510,0,Recovered
+PAT01382,64,Male,Asthma,Cardiology,Elective,2025-01-10,2025-01-16,6,24871,0,Recovered
+PAT01383,39,Female,Diabetes,Neurology,Emergency,2025-12-22,2025-12-25,3,40560,0,Recovered
+PAT01384,44,Female,Diabetes,Neurology,Emergency,2025-05-28,2025-05-29,1,30437,0,Recovered
+PAT01385,84,Male,Arthritis,Cardiology,Elective,2025-12-31,2026-01-18,18,67521,0,Stable
+PAT01386,73,Male,Hypertension,Nephrology,Elective,2025-12-30,2026-01-04,5,54468,0,Recovered
+PAT01387,38,Male,Kidney Disease,General Medicine,Emergency,2025-05-20,2025-06-02,13,64486,0,Recovered
+PAT01388,64,Male,Pneumonia,Cardiology,Emergency,2025-07-09,2025-07-19,10,53073,0,Stable
+PAT01389,76,Female,Heart Disease,Oncology,Urgent,2025-04-04,2025-04-09,5,52357,0,Recovered
+PAT01390,23,Female,Kidney Disease,Nephrology,Emergency,2025-08-17,2025-08-31,14,55435,0,Critical
+PAT01391,36,Male,Heart Disease,Nephrology,Elective,2025-03-04,2025-03-21,17,72502,0,Recovered
+PAT01392,74,Male,Hypertension,Oncology,Urgent,2025-12-06,2025-12-07,1,29206,0,Critical
+PAT01393,86,Male,Hypertension,General Medicine,Emergency,2025-01-25,2025-01-27,2,27700,0,Recovered
+PAT01394,20,Male,Cancer,Nephrology,Urgent,2025-09-25,2025-10-02,7,39788,0,Recovered
+PAT01395,18,Female,Asthma,Neurology,Emergency,2025-10-08,2025-10-18,10,53667,1,Recovered
+PAT01396,75,Female,Hypertension,General Medicine,Elective,2025-01-11,2025-01-31,20,78319,0,Recovered
+PAT01397,55,Female,Hypertension,Oncology,Elective,2025-11-16,2025-11-23,7,39283,0,Recovered
+PAT01398,32,Male,Heart Disease,General Medicine,Urgent,2025-07-20,2025-08-05,16,74191,1,Recovered
+PAT01399,51,Female,Asthma,Cardiology,Emergency,2025-05-06,2025-05-11,5,47026,0,Stable
+PAT01400,78,Female,Hypertension,General Medicine,Elective,2025-11-02,2025-11-14,12,52229,0,Recovered
+PAT01401,52,Female,Kidney Disease,Neurology,Urgent,2025-07-09,2025-07-26,17,83997,0,Stable
+PAT01402,81,Male,Arthritis,Cardiology,Elective,2025-03-30,2025-04-15,16,74833,0,Recovered
+PAT01403,42,Male,Hypertension,Pulmonology,Elective,2025-12-21,2026-01-10,20,59337,0,Critical
+PAT01404,41,Male,Arthritis,Oncology,Emergency,2025-04-26,2025-05-12,16,73129,0,Recovered
+PAT01405,29,Male,Asthma,Oncology,Elective,2025-12-18,2026-01-06,19,88904,1,Recovered
+PAT01406,35,Male,Cancer,General Medicine,Emergency,2025-06-26,2025-07-11,15,67402,0,Recovered
+PAT01407,32,Male,Pneumonia,Nephrology,Emergency,2025-01-14,2025-01-26,12,72666,0,Recovered
+PAT01408,44,Male,Asthma,Cardiology,Elective,2025-09-14,2025-10-05,21,78512,0,Recovered
+PAT01409,89,Female,Heart Disease,Pulmonology,Emergency,2025-07-28,2025-08-07,10,50893,1,Recovered
+PAT01410,77,Male,Pneumonia,Cardiology,Urgent,2025-10-08,2025-10-10,2,42121,0,Stable
+PAT01411,63,Male,Kidney Disease,Oncology,Urgent,2025-11-24,2025-12-01,7,38743,1,Critical
+PAT01412,34,Female,Diabetes,Cardiology,Elective,2025-11-21,2025-12-04,13,56017,0,Recovered
+PAT01413,70,Female,Arthritis,Pulmonology,Urgent,2025-04-15,2025-04-18,3,35152,0,Critical
+PAT01414,25,Female,Arthritis,Nephrology,Elective,2025-05-27,2025-06-11,15,65626,0,Critical
+PAT01415,44,Other,Arthritis,General Medicine,Emergency,2025-10-06,2025-10-07,1,14085,0,Critical
+PAT01416,63,Female,Asthma,Neurology,Urgent,2025-01-09,2025-01-12,3,51770,1,Recovered
+PAT01417,67,Female,Arthritis,Cardiology,Emergency,2025-04-28,2025-05-08,10,45047,1,Recovered
+PAT01418,88,Male,Cancer,Neurology,Emergency,2025-04-04,2025-04-19,15,59861,0,Recovered
+PAT01419,20,Male,Arthritis,Oncology,Urgent,2025-05-24,2025-05-30,6,25310,0,Stable
+PAT01420,81,Male,Heart Disease,General Medicine,Elective,2025-10-16,2025-11-05,20,76635,0,Recovered
+PAT01421,61,Male,Kidney Disease,General Medicine,Urgent,2025-01-14,2025-01-29,15,71103,1,Recovered
+PAT01422,70,Male,Arthritis,Cardiology,Emergency,2025-09-14,2025-10-05,21,72676,0,Recovered
+PAT01423,41,Female,Arthritis,Nephrology,Elective,2025-12-12,2025-12-19,7,38451,0,Recovered
+PAT01424,77,Female,Pneumonia,General Medicine,Emergency,2025-07-05,2025-07-26,21,82273,0,Stable
+PAT01425,20,Female,Kidney Disease,Cardiology,Elective,2025-12-11,2025-12-16,5,42333,0,Recovered
+PAT01426,37,Male,Arthritis,Cardiology,Urgent,2025-07-26,2025-07-30,4,41988,1,Stable
+PAT01427,63,Female,Asthma,Neurology,Elective,2025-12-12,2025-12-30,18,79254,0,Stable
+PAT01428,32,Female,Hypertension,General Medicine,Emergency,2025-06-21,2025-06-24,3,42523,0,Recovered
+PAT01429,42,Male,Cancer,Cardiology,Emergency,2025-09-27,2025-10-14,17,60142,0,Recovered
+PAT01430,88,Female,Asthma,Neurology,Emergency,2025-08-09,2025-08-27,18,79661,0,Stable
+PAT01431,34,Male,Diabetes,Pulmonology,Elective,2025-06-01,2025-06-19,18,62015,0,Recovered
+PAT01432,26,Male,Asthma,Neurology,Urgent,2025-04-21,2025-04-23,2,27869,0,Recovered
+PAT01433,55,Female,Pneumonia,Neurology,Emergency,2025-07-02,2025-07-15,13,54266,0,Recovered
+PAT01434,65,Male,Pneumonia,Cardiology,Elective,2025-12-05,2025-12-20,15,52234,1,Stable
+PAT01435,77,Male,Arthritis,Oncology,Urgent,2025-03-13,2025-03-18,5,36431,0,Stable
+PAT01436,80,Female,Asthma,Oncology,Elective,2025-10-10,2025-10-13,3,42134,0,Recovered
+PAT01437,19,Female,Pneumonia,Nephrology,Elective,2025-03-15,2025-03-20,5,55282,0,Recovered
+PAT01438,89,Male,Hypertension,Oncology,Urgent,2025-12-21,2025-12-26,5,32662,0,Recovered
+PAT01439,28,Male,Kidney Disease,Neurology,Emergency,2025-08-03,2025-08-08,5,44214,0,Stable
+PAT01440,81,Male,Asthma,Nephrology,Emergency,2025-11-24,2025-11-27,3,23347,1,Recovered
+PAT01441,89,Female,Cancer,Cardiology,Emergency,2025-01-23,2025-01-26,3,30657,0,Stable
+PAT01442,38,Male,Hypertension,General Medicine,Urgent,2025-03-09,2025-03-29,20,76684,0,Recovered
+PAT01443,35,Male,Arthritis,Neurology,Urgent,2025-12-28,2026-01-15,18,80099,0,Stable
+PAT01444,81,Female,Kidney Disease,Neurology,Urgent,2025-04-03,2025-04-23,20,75492,0,Recovered
+PAT01445,55,Female,Cancer,Nephrology,Emergency,2025-11-17,2025-11-21,4,31197,0,Stable
+PAT01446,49,Male,Arthritis,Cardiology,Elective,2025-11-20,2025-11-21,1,33929,0,Recovered
+PAT01447,28,Female,Cancer,Pulmonology,Emergency,2025-03-04,2025-03-20,16,64301,0,Stable
+PAT01448,62,Female,Arthritis,Neurology,Emergency,2025-08-12,2025-08-20,8,44024,0,Recovered
+PAT01449,50,Male,Cancer,Pulmonology,Elective,2025-08-13,2025-08-30,17,76889,0,Recovered
+PAT01450,58,Male,Kidney Disease,Pulmonology,Urgent,2025-12-12,2025-12-20,8,33913,0,Recovered
+PAT01451,25,Female,Hypertension,Oncology,Urgent,2025-12-03,2025-12-10,7,30427,0,Stable
+PAT01452,28,Male,Cancer,Cardiology,Elective,2025-04-13,2025-04-21,8,46424,0,Stable
+PAT01453,68,Female,Cancer,Pulmonology,Emergency,2025-08-03,2025-08-24,21,70432,0,Recovered
+PAT01454,58,Male,Heart Disease,Cardiology,Emergency,2025-07-11,2025-07-23,12,58422,1,Stable
+PAT01455,34,Male,Asthma,Oncology,Emergency,2025-06-09,2025-06-25,16,52793,0,Stable
+PAT01456,63,Male,Kidney Disease,Cardiology,Urgent,2025-07-26,2025-08-07,12,53468,0,Critical
+PAT01457,49,Male,Arthritis,Neurology,Urgent,2025-09-26,2025-10-15,19,68240,0,Stable
+PAT01458,71,Male,Kidney Disease,Pulmonology,Elective,2025-07-13,2025-07-23,10,36231,1,Stable
+PAT01459,37,Male,Pneumonia,Cardiology,Elective,2025-06-01,2025-06-08,7,40295,1,Recovered
+PAT01460,50,Female,Arthritis,General Medicine,Emergency,2025-08-25,2025-09-06,12,55591,0,Stable
+PAT01461,57,Other,Kidney Disease,Cardiology,Emergency,2025-03-29,2025-04-18,20,63965,0,Stable
+PAT01462,49,Female,Hypertension,Pulmonology,Elective,2025-01-11,2025-01-16,5,31563,1,Deceased
+PAT01463,19,Female,Arthritis,Oncology,Emergency,2025-07-06,2025-07-22,16,69957,0,Recovered
+PAT01464,50,Male,Arthritis,Oncology,Elective,2025-08-02,2025-08-11,9,44766,0,Recovered
+PAT01465,47,Female,Kidney Disease,Pulmonology,Urgent,2025-01-15,2025-01-22,7,43849,1,Recovered
+PAT01466,50,Male,Arthritis,Neurology,Elective,2025-09-23,2025-10-13,20,73364,0,Stable
+PAT01467,43,Female,Heart Disease,Neurology,Emergency,2025-10-24,2025-11-07,14,62859,0,Critical
+PAT01468,39,Other,Asthma,Oncology,Emergency,2025-03-14,2025-03-25,11,57424,1,Recovered
+PAT01469,83,Female,Arthritis,Oncology,Elective,2025-02-21,2025-02-28,7,59575,0,Stable
+PAT01470,55,Other,Asthma,Pulmonology,Elective,2025-05-08,2025-05-18,10,44257,0,Stable
+PAT01471,63,Female,Kidney Disease,Neurology,Elective,2025-01-28,2025-02-06,9,50587,0,Stable
+PAT01472,32,Male,Cancer,Oncology,Elective,2025-03-06,2025-03-10,4,30210,0,Recovered
+PAT01473,61,Male,Diabetes,Neurology,Elective,2025-01-17,2025-02-02,16,47344,0,Stable
+PAT01474,66,Female,Diabetes,Oncology,Urgent,2025-12-17,2025-12-27,10,56634,0,Recovered
+PAT01475,78,Male,Cancer,Cardiology,Emergency,2025-05-18,2025-06-06,19,79342,0,Stable
+PAT01476,84,Female,Cancer,General Medicine,Urgent,2025-11-15,2025-12-02,17,70834,1,Recovered
+PAT01477,23,Other,Cancer,Nephrology,Emergency,2025-08-17,2025-08-26,9,35284,0,Recovered
+PAT01478,26,Male,Hypertension,Cardiology,Emergency,2025-09-11,2025-09-24,13,41143,0,Stable
+PAT01479,23,Female,Diabetes,Nephrology,Elective,2025-07-29,2025-07-30,1,15427,0,Recovered
+PAT01480,49,Female,Cancer,Oncology,Elective,2025-10-21,2025-10-23,2,29143,0,Recovered
+PAT01481,58,Female,Hypertension,General Medicine,Urgent,2025-08-19,2025-09-01,13,51828,0,Stable
+PAT01482,25,Female,Pneumonia,General Medicine,Elective,2025-08-29,2025-09-07,9,60821,1,Recovered
+PAT01483,89,Female,Arthritis,Oncology,Urgent,2025-03-11,2025-03-18,7,59301,0,Recovered
+PAT01484,67,Female,Hypertension,Oncology,Urgent,2025-04-14,2025-04-30,16,65372,0,Recovered
+PAT01485,79,Female,Diabetes,Neurology,Elective,2025-07-23,2025-08-11,19,67899,0,Recovered
+PAT01486,79,Male,Kidney Disease,Oncology,Elective,2025-02-22,2025-03-01,7,39118,0,Recovered
+PAT01487,24,Male,Pneumonia,Pulmonology,Elective,2025-11-26,2025-12-02,6,35089,0,Recovered
+PAT01488,21,Female,Diabetes,Oncology,Urgent,2025-02-23,2025-03-13,18,65656,0,Critical
+PAT01489,23,Male,Arthritis,Pulmonology,Urgent,2025-10-03,2025-10-22,19,84610,0,Recovered
+PAT01490,75,Female,Hypertension,Oncology,Emergency,2025-12-01,2025-12-12,11,53202,1,Recovered
+PAT01491,39,Female,Heart Disease,Neurology,Urgent,2025-01-31,2025-02-12,12,54437,0,Recovered
+PAT01492,43,Male,Asthma,Pulmonology,Emergency,2025-05-15,2025-05-25,10,41412,0,Recovered
+PAT01493,20,Female,Arthritis,Cardiology,Elective,2025-02-27,2025-03-12,13,59467,0,Stable
+PAT01494,58,Female,Diabetes,Pulmonology,Emergency,2025-04-15,2025-04-27,12,60763,0,Stable
+PAT01495,77,Female,Cancer,Neurology,Elective,2025-09-23,2025-10-14,21,87375,0,Recovered
+PAT01496,31,Male,Hypertension,Nephrology,Urgent,2025-01-10,2025-01-20,10,41505,0,Recovered
+PAT01497,29,Male,Cancer,Pulmonology,Emergency,2025-09-10,2025-09-30,20,63118,0,Recovered
+PAT01498,29,Male,Cancer,Oncology,Emergency,2025-10-22,2025-11-09,18,62080,1,Stable
+PAT01499,30,Female,Cancer,Oncology,Emergency,2025-06-05,2025-06-09,4,35484,0,Stable
+PAT01500,42,Male,Cancer,Nephrology,Elective,2025-06-07,2025-06-12,5,45018,0,Recovered
