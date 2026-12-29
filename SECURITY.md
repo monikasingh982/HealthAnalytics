@@ -4,7 +4,8 @@ This release is for a small, invitation-only pilot with synthetic or approved de
 
 ## Boundaries
 
-- GitHub Pages serves a synthetic demonstration. The hosted Python service uses separate accounts, a separate hostname and a private database. Registration requires a 24-hour, email-bound, single-use operator code. Project invitations grant membership separately.
+- GitHub Pages serves synthetic samples and a browser-only file reader. Files selected there are processed in a tab-local worker. The browser still requests application code and scientific packages from the site. Clear the file or reload the tab when finished. Manage downloaded reports separately.
+- The hosted Python service uses separate accounts, a separate hostname and a private database. Registration requires a 24-hour, email-bound, single-use operator code. Project invitations grant membership separately. Choosing **Upload to project** stores the original file before column mapping. Remove sensitive content before upload.
 - Hosted requests use a secure, HTTP-only host cookie. State changes require the dashboard request header and check browser origin information. APIs do not enable cross-origin access. Signing out revokes the account’s existing sessions.
 - Passwords are hashed with scrypt. Account recovery uses a separate single-use operator code with a 15-minute lifetime. Verify identities before issuing codes. Deliver codes over a trusted channel.
 - The server checks project permissions for files and versions. Project members can download the originals. Only share a project with people authorized to see its contents. Use the least privileged role.

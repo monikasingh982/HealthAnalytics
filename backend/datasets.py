@@ -155,49 +155,59 @@ def inspect_again(rid):
         return answer(dict(id=rid, name=item.name, records=len(df), fields=profile(df)))
 
 
+def prepare_version(name, raw, body):
+    """Apply the same field roles and normalization to stored and browser-only studies."""
+    df, edits = role_map(read_table(name, raw), body.get("mapping", {}))
+    full = set(REQUIRED_COLUMNS) <= set(df)
+    original_report = None
+    require(isinstance(body.get("hospital", False), bool), "Review normalization settings.")
+    if full and body.get("hospital"):
+        from analytics.preprocessing import preprocess_data
+
+        cleaned, issues, report = preprocess_data(df, name)
+        original_report = api()["safe"](report)
+        for column in df.columns:
+            before, after = df[column], cleaned[column]
+            changed = (
+                before.astype("string").fillna("").ne(after.astype("string").fillna(""))
+            ).sum()
+            if str(before.dtype) != str(after.dtype) or changed:
+                edits.append(
+                    dict(
+                        column=column,
+                        method="healthcare schema normalization",
+                        before=str(before.dtype),
+                        after=str(after.dtype),
+                        changed=int(changed),
+                    )
+                )
+        df = cleaned
+    hospital = full and bool(body.get("hospital"))
+    return df, edits, hospital, original_report
+
+
+def version_preview(df, edits, hospital, original_report):
+    return answer(
+        dict(
+            preview=True,
+            changes=edits,
+            records=len(df),
+            hospital=hospital,
+            fields=profile(df),
+            quality=original_report,
+        )
+    )
+
+
 @bp.post("/datasets/version")
 def create_version():
     body = payload()
     with connection() as db:
         membership(db, write=True)
         item = get_item(db, body.get("id"), "raw")
-        df, edits = role_map(read_table(item.name, file_bytes(item)), body.get("mapping", {}))
-        full = set(REQUIRED_COLUMNS) <= set(df)
-        original_report = None
-        require(isinstance(body.get("hospital", False), bool), "Review normalization settings.")
-        if full and body.get("hospital"):
-            from analytics.preprocessing import preprocess_data
-
-            cleaned, issues, report = preprocess_data(df, item.name)
-            original_report = api()["safe"](report)
-            for name in df.columns:
-                before, after = df[name], cleaned[name]
-                changed = (
-                    before.astype("string").fillna("").ne(after.astype("string").fillna(""))
-                ).sum()
-                if str(before.dtype) != str(after.dtype) or changed:
-                    edits.append(
-                        dict(
-                            column=name,
-                            method="healthcare schema normalization",
-                            before=str(before.dtype),
-                            after=str(after.dtype),
-                            changed=int(changed),
-                        )
-                    )
-            df = cleaned
-        hospital = full and bool(body.get("hospital"))
+        df, edits, hospital, original_report = prepare_version(item.name, file_bytes(item), body)
         if body.get("approve") is not True:
-            return answer(
-                dict(
-                    preview=True,
-                    changes=edits,
-                    records=len(df),
-                    hospital=hospital,
-                    fields=profile(df),
-                    quality=original_report,
-                )
-            )
+            return version_preview(df, edits, hospital, original_report)
         v = add_version(
             db,
             item.name,

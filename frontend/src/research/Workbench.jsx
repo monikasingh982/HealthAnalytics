@@ -138,7 +138,7 @@ export default function Workbench({ page }) {
       });
     return () => ctrl.abort();
   }, [source]);
-  const ctx = { schema, workspace, source, run, refresh };
+  const ctx = { schema, workspace, source, run, refresh, busy };
   const lab = ["models", "studio", "assistant", "workflows", "population"].includes(page);
   return (
     <div className="ra" aria-busy={busy}>

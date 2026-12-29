@@ -12,7 +12,17 @@ This release candidate combines the public demonstration, private research proje
 
 Open **Custom Analysis**, choose **Select all** and run the analysis at 95% confidence. Compare the groups and download a PDF, CSV bundle or JSON. For a survival analysis, open **Advanced Modelling** and choose **Try follow-up study**.
 
-The hosted demo needs no installation or sign-in. Common views use precomputed results from the same Python code. Other analyses load a WebAssembly runtime and scientific libraries on demand, which can take a little longer on first use. The demo uses only synthetic studies. Private projects, uploads and persistent storage require a separate server.
+The hosted demo needs no installation or sign-in. Common sample views use precomputed results. File imports and other analyses load a WebAssembly runtime and scientific libraries on demand, which can take a little longer on first use.
+
+### Analyse a file in this tab
+
+1. Open [Data Workspace](https://monikasingh982.github.io/HealthAnalytics/#/data). Use synthetic or approved de-identified data. Choose UTF-8 CSV or TSV, an Excel workbook (.xlsx, first sheet) or a JSON array of records. Files can contain up to 5 MiB, 20,000 rows, 60 columns and 600,000 cells. Large expanded files can also reach memory limits.
+2. Choose **Inspect in browser**, review the field roles, then select **Preview changes** and **Use file in this tab**. Explore rows, compare groups, run a model or export a chart. Hospital-specific views require all 12 hospital fields and normalization.
+3. Download results before you leave. **Clear file & restore demo**, reloading or closing the tab ends the session. The site processes the file in browser memory. It does not send the file to GitHub Pages or the research service. Downloads remain on your device.
+
+### Save a private project
+
+Open **Private workspace** to sign in on the separate research site. Registration requires a one-time code. Create a project, choose a file and select **Upload to project** to store the original for project members. Each private import is independent of the file you opened in the public site.
 
 ## Choose a workflow
 

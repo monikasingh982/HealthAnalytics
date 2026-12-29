@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isPages, researchUrl } from "../http";
+import { ArrowUpRight, Laptop, LockKeyhole } from "lucide-react";
 import { request, reload, format, goto, download } from "./api";
 import { Input, Select, Panel, Result, Table, Cohort, Changes, Multi, Check, Export } from "./Controls";
 
@@ -139,6 +141,21 @@ function RegistrationCodes({ run }) {
   );
 }
 
+function ResearchAccess() {
+  if (!researchUrl) return null;
+  return (
+    <aside className="ra-private-link">
+      <LockKeyhole size={20} aria-hidden="true" />
+      <div>
+        <strong>Need to save projects?</strong>
+        <p>Sign in on the separate research site. New accounts need a one-time registration code.
+          Your local file stays here.</p>
+      </div>
+      <a href={researchUrl} target="_blank" rel="noopener noreferrer">Private workspace <ArrowUpRight size={15}/></a>
+    </aside>
+  );
+}
+
 export function Projects({ ctx }) {
   const { workspace: w, run } = ctx;
   const p = w.current,
@@ -161,10 +178,11 @@ export function Projects({ ctx }) {
   if (!w.enabled)
     return (
       <Panel tag="Showcase" title="Explore without an account">
-        <p>
-          This demonstration uses synthetic data. For private projects, run the local workspace or connect to
-          your institution’s research server.
-        </p>
+        {isPages ? <>
+          <p>Explore simulated admissions or analyse a file in this tab. Download results before refreshing.</p>
+          <a href="#/data">Open Data Workspace ↗</a>
+          <ResearchAccess />
+        </> : <p>This demonstration uses synthetic data. For private projects, open your research server.</p>}
         <a href="#/guide">Explore the tutorials ↗</a>
       </Panel>
     );
@@ -379,13 +397,23 @@ export function Projects({ ctx }) {
 }
 
 export function Importer({ ctx }) {
-  const { workspace: w, schema, run } = ctx;
+  const { workspace: w, schema, run, busy } = ctx;
+  const [file, setFile] = useState(null);
+  const picker = useRef(null);
+  const limited = isPages || w.small_pilot;
+  const formats = isPages ? ".csv,.tsv,.xlsx,.json" : ".csv,.tsv,.xlsx,.json,.parquet";
+  const maxMiB = limited ? 5 : 50;
+  const problem = !file ? "" :
+    !formats.split(",").some(ext => file.name.toLowerCase().endsWith(ext)) ? "Unsupported format. Choose one of the listed file types." :
+    file.size === 0 ? "The file is empty. Choose a dataset with column names and data rows." :
+    file.size > maxMiB * 1024 * 1024 ? `Choose a file up to ${maxMiB} MiB.` : "";
   const [raw, setRaw] = useState(null);
   const [mapping, setMapping] = useState({});
   const [hospital, setHospital] = useState(true);
   const [preview, setPreview] = useState();
   const [table, setTable] = useState(w.sources[0]);
   useEffect(() => {
+    if (isPages) return;
     const id = sessionStorage.getItem("inspect-id");
     if (!id) return;
     const timer = setTimeout(() => {
@@ -398,21 +426,46 @@ export function Importer({ ctx }) {
     if (!val) return;
     const body = new FormData();
     body.append(key, val);
+    setRaw(null);
+    setPreview(null);
     run(async () => {
-      const data = await request("datasets/inspect", body);
+      const data = await request(isPages ? "browser/inspect" : "datasets/inspect", body);
       setMapping({});
-      setPreview(null);
+      if (!isPages) {
+        setFile(null);
+        if (picker.current) picker.current.value = "";
+      }
       setRaw(data);
     });
   }
   function submit(approve) {
     run(async () => {
-      const result = await request("datasets/version", { id: raw.id, mapping, hospital, approve });
-      if (approve) reload();
-      else setPreview(result);
+      const settings = { id: raw.id, mapping, hospital, approve };
+      const body = new FormData();
+      if (isPages) {
+        body.append("file", file);
+        body.append("settings", JSON.stringify(settings));
+      }
+      const result = await request(isPages ? "browser/version" : "datasets/version", isPages ? body : settings);
+      if (!approve) setPreview(result);
+      else if (!isPages) reload();
     });
   }
-  if (!w.current)
+  if (isPages && schema.version.startsWith("local-"))
+    return (
+      <Panel tag="This tab only" title="Explore your dataset">
+        <p>Download your results before refreshing or closing this tab. Clearing the file restores the sample data.</p>
+        <div className="ra-row">
+          <a href="#/explorer">Explore rows ↗</a>
+          <a href="#/quality">Review quality ↗</a>
+          <a href="#/custom-analysis">Custom Analysis ↗</a>
+          <a href="#/models">Advanced Modelling ↗</a>
+          <a href="#/studio">Create a figure ↗</a>
+        </div>
+        <ResearchAccess />
+      </Panel>
+    );
+  if (!isPages && !w.current)
     return (
       <Panel tag="Project imports" title="Work with your own schema">
         <p>Open a project for versioned imports, column mapping and reversible cleaning.</p>
@@ -420,31 +473,48 @@ export function Importer({ ctx }) {
       </Panel>
     );
   return (
-    <Panel tag={w.current.name} title="Import and map a dataset">
-      <p>
-        Use synthetic or approved de-identified data only. Selecting a file saves the original to project
-        history. {w.small_pilot ? "Pilot limits are 5 MB, 20,000 rows and 60 fields per file." : "Files up to 50 MB, 200,000 rows and 160 fields."}
-      </p>
-      {w.current.role === "analyst" ? (
+    <Panel tag={isPages ? "Browser only" : w.current.name}
+      title={isPages ? "Analyse your own file" : "Import and map a dataset"}>
+      {isPages ? <p><Laptop size={16} aria-hidden="true" /> Your file is processed in this tab. It is never uploaded.
+        Refreshing or closing this tab clears the session. The first analysis downloads the scientific libraries.</p> :
+        <p>Uploading saves the original file in this project. Project members can download it, including fields you later exclude.</p>}
+      <p>Use synthetic or approved de-identified data only. Keep identifiable patient information out of this workspace.</p>
+      {w.current?.role === "analyst" ? (
         <p>Researchers and administrators can add versions. Choose a saved dataset in Projects.</p>
       ) : (
         <>
-          <div className="ra-row">
+          <div className="ra-file-box">
             <label>
-              CSV, TSV, XLSX, JSON, FHIR Bundle or Parquet
+              {isPages ? "CSV, TSV, Excel (.xlsx) or JSON" : "CSV, TSV, XLSX, JSON, FHIR Bundle or Parquet"}
               <input
+                ref={picker}
                 type="file"
-                accept=".csv,.tsv,.xlsx,.json,.parquet"
+                disabled={busy}
+                accept={formats}
                 onChange={(e) => {
-                  inspect("file", e.target.files[0]);
-                  e.target.value = "";
+                  const choice = e.target.files[0];
+                  setFile(choice || null);
+                  setRaw(null);
+                  setPreview(null);
                 }}
               />
             </label>
+            <p>{limited ? "Up to 5 MiB, 20,000 rows, 60 columns and 600,000 cells." : "Up to 50 MiB, 200,000 rows and 160 columns."} Use UTF-8 for text files and column headers in the first row. Excel imports use the first sheet.</p>
+            {file && <div className="ra-row">
+              <strong>{file.name} · {Math.ceil(file.size / 1024)} KiB</strong>
+              {!problem && !raw && <button className="ra-primary" disabled={busy} onClick={() => inspect("file", file)}>
+                {isPages ? "Inspect in browser" : "Upload to project"}
+              </button>}
+              <button disabled={busy} onClick={() => { picker.current.value = ""; setFile(null); setRaw(null); setPreview(null); }}>Remove selection</button>
+            </div>}
+            {problem && <p role="alert">{problem}</p>}
+          </div>
+          {!isPages && !file && <div className="ra-row">
             <button onClick={() => inspect("sample", "hospital")}>Use hospital sample</button>
             <button onClick={() => inspect("sample", "study")}>Use follow-up sample</button>
-          </div>
-          {w.sources.length > 0 && (
+          </div>}
+          {isPages && !raw && <ResearchAccess />}
+          {!file && w.sources.length > 0 && (
             <div className="ra-row">
               <Select title="Approved SQL source" items={w.sources} value={table} set={setTable} />
               <button onClick={() => inspect("table", table)}>Read table</button>
@@ -456,8 +526,8 @@ export function Importer({ ctx }) {
                 {raw.name} · {format(raw.records)} rows
               </h3>
               <p>
-                Keep fields as detected or assign roles. Review possible identifiers before analysis. Excluding
-                a field leaves the original file unchanged.
+                Review possible identifiers before analysis. Keep the detected roles or change them below.
+                Excluding a field leaves the original file unchanged.
               </p>
               <div className="ra-grid">
                 {raw.fields.map((f) => (
@@ -465,11 +535,14 @@ export function Importer({ ctx }) {
                     key={f.name}
                     title={f.name + " · " + f.kind + (f.sensitive ? " · Check privacy" : "")}
                     items={schema.roles}
-                    value={mapping[f.name]}
+                    value={Object.hasOwn(mapping, f.name) ? mapping[f.name] : ""}
+                    disabled={busy}
                     optional
                     empty="Keep as detected"
                     set={(role) => {
-                      setMapping({ ...mapping, [f.name]: role });
+                      const next = { ...mapping, [f.name]: role };
+                      if (!role) delete next[f.name];
+                      setMapping(next);
                       setPreview(null);
                     }}
                   />
@@ -483,7 +556,7 @@ export function Importer({ ctx }) {
                   setPreview(null);
                 }}
               />
-              <button onClick={() => submit(false)}>Preview changes</button>
+              <button disabled={busy} onClick={() => submit(false)}>Preview changes</button>
               {preview && (
                 <>
                   <h3>
@@ -497,8 +570,9 @@ export function Importer({ ctx }) {
                     </details>
                   )}
                   {preview.changes.length ? <Table rows={preview.changes} /> : <p>No conversions requested.</p>}
-                  <button className="ra-primary" onClick={() => submit(true)}>
-                    Approve and activate version
+                  <Table rows={preview.fields} columns={["name","kind","missing","distinct","sensitive"]}/>
+                  <button disabled={busy} className="ra-primary" onClick={() => submit(true)}>
+                    {isPages ? "Use file in this tab" : "Approve and activate version"}
                   </button>
                 </>
               )}
@@ -622,7 +696,7 @@ export function Explorer({ ctx }) {
   return (
     <Panel
       tag="Dataset explorer"
-      title={data ? format(data.total_records) + " matching records" : "Searching…"}
+      title={data ? format(data.total_records) + (data.total_records === 1 ? " matching record" : " matching records") : "Searching…"}
     >
       <div className="ra-row">
         <Input

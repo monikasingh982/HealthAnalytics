@@ -31,6 +31,7 @@ jobs:
       - name: Build the public client
         env:
           VITE_PAGES: 'true'
+          VITE_RESEARCH_URL: https://research-production-748d8a80.up.railway.app/
           VITE_REPOSITORY_URL: https://github.com/${{ github.repository }}
         run: npm --prefix frontend run build -- --base /HealthAnalytics/ --outDir ../tmp/pages/HealthAnalytics
       - name: Package the synthetic studies and browser runtime

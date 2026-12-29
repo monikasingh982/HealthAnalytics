@@ -4,7 +4,7 @@
 
 | Entry point | Data and identity | Intended use |
 | --- | --- | --- |
-| [GitHub Pages](https://monikasingh982.github.io/HealthAnalytics/) | Browser-only synthetic studies. No accounts or uploads. | Public interactive demo |
+| [GitHub Pages](https://monikasingh982.github.io/HealthAnalytics/) | Synthetic studies and tab-local files. No accounts or server uploads. | Interactive demo and temporary analysis |
 | python serve.py | Synthetic hospital and follow-up studies only. No accounts or uploads. | Public portfolio demonstration behind HTTPS |
 | python app.py | Loopback, private projects in local SQLite and encrypted project files. Guest hospital CSV copies are plaintext. | One trusted workstation |
 | python private.py | PostgreSQL, encrypted project files, authenticated project access and secure cookies | Restricted institutional evaluation behind a TLS proxy |
@@ -12,6 +12,8 @@
 Use synthetic or institutionally approved de-identified test data. This release has no clinical validation, regulatory certification, external security assessment or guarantee of anonymization. The default operator is responsible for source authorization, access review, deletion, backup retention and storage security. Keep identifiable health data out of every edition.
 
 ## GitHub Pages
+
+The **Analyse your own file** flow passes a file directly to a dedicated worker in the current tab. The worker uses the same table validation and mapping rules as the pilot. No external server receives an analysis request. Reloading resets the worker. A separate sign-in link opens the private service without sending the file. To show that link in your own build, set **VITE_RESEARCH_URL** to your approved HTTPS workspace homepage. Omit it to hide the link. Only use a public URL without credentials or codes.
 
 [Launch the public demo](https://monikasingh982.github.io/HealthAnalytics/). Visitors can open this link even when the original development computer is off. To update the site, push reviewed changes to main in [the repository](https://github.com/monikasingh982/HealthAnalytics) and check **Actions → Publish public demo**. GitHub Pages must use **GitHub Actions** as its publishing source. To roll back, revert the relevant source change and let the workflow publish again.
 

@@ -1,4 +1,4 @@
-/** Smoke-test only the local synthetic dashboard with an isolated headless browser context. */
+/** Smoke-test the local dashboard with synthetic fixtures in an isolated headless browser context. */
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { mkdir } from "node:fs/promises";
@@ -28,7 +28,87 @@ const snap = async (name) => {
     await page.screenshot({ path: "../tmp/screens/" + name + ".png" });
   }
 };
+async function localFileChecks() {
+  const requests=[];
+  const audit=req=>requests.push([req.method(), req.url()]);
+  context.on("request",audit);
+  await page.goto(root.split("#")[0]);
+  const localLink=page.getByRole("link",{name:"Analyse your own file"});
+  await localLink.waitFor();
+  await snap("file-landing");
+  await page.setViewportSize({width:390,height:844});
+  await snap("file-landing-mobile");
+  await localLink.click();
+  await see("Analyse your own file");
+  await page.setViewportSize({width:1420,height:960});
+  const picker=page.locator('input[type="file"]');
+  const pick=async (name,text)=>picker.setInputFiles({name,mimeType:"text/plain",buffer:Buffer.from(text)});
+  await snap("file-choices");
+  await pick("empty.tsv","");
+  await page.getByText(/The file is empty/).waitFor();
+  await pick("bad.csv","a,b\n8,3,2\n");
+  await btn("Inspect in browser").click();
+  await page.getByRole("alert").filter({hasText:"different number of fields"}).waitFor();
+  await pick("small.json",JSON.stringify([{score:10,group:"alpha"},{score:20,group:"beta"}]));
+  await btn("Inspect in browser").click();
+  await see("small.json · 2 rows");
+  await btn("Remove selection").click();
+  await pick("sample.tsv","score\tgroup\n10\talpha\n20\tbeta\n");
+  await btn("Inspect in browser").click();
+  await see("sample.tsv · 2 rows");
+  await picker.setInputFiles({name:"sample.xlsx",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer:Buffer.from(process.env.HA_XLSX_FIXTURE,"base64")});
+  await btn("Inspect in browser").click();
+  await see("sample.xlsx · 2 rows");
+  await pick("tabonly751.csv","amount,site\n12,tabonly751\n16,east\n21,east\n23,west\n31,west\n39,west\n");
+  await btn("Inspect in browser").click();
+  await see("tabonly751.csv · 6 rows");
+  const role=page.getByLabel(/amount · numeric/);
+  await role.selectOption("category");
+  await role.selectOption("");
+  await btn("Preview changes").click();
+  await btn("Use file in this tab").click();
+  await see("Local dataset active");
+  await snap("file-active");
+  await visit("explorer","6 matching records");
+  await page.getByPlaceholder("Find records").fill("tabonly751");
+  await see("1 matching record");
+  const download=async(name)=>{
+    const pending=page.waitForEvent("download");
+    await btn(name).click();
+    const file=await pending;
+    assert.equal(await file.failure(),null);
+    return file;
+  };
+  await download("Export filtered CSV");
+  await visit("custom-analysis","Select all");
+  await btn("Select all").click();
+  await btn("Run Analysis").click();
+  await page.getByText(/6 records analysed/).waitFor();
+  await download("PDF Report");
+  await visit("models","Configure analysis");
+  await btn("Run analysis").click();
+  await see("Analysis results");
+  await download("Download report");
+  await page.setViewportSize({width:390,height:844});
+  await visit("data","Local dataset active");
+  await snap("file-mobile");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.ok(requests.every(([verb,url])=>verb==="GET" && !url.includes("tabonly751") &&
+    !url.includes("/api/") && url.startsWith(root.split("#")[0])), JSON.stringify(requests.slice(-5)));
+  assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes("tabonly751")),false);
+  context.off("request",audit);
+  await btn("Clear file & restore demo").click();
+  await see("Demonstration dataset active");
+  await visit("explorer","1,500 matching records");
+  await page.setViewportSize({width:1420,height:960});
+  console.log("Browser-only dataset selection, preview, explorer, analysis, reports, privacy and reset passed.");
+}
 try {
+  if(pages && process.env.HA_FILES_ONLY) {
+    await localFileChecks();
+    assert.deepEqual(errors, []);
+  } else {
   await visit("overview", "1,500");
   await see("10.91 days");
   await see("21.27%");
@@ -82,6 +162,7 @@ try {
   await visit("settings", "Light workspace");
   await btn("Toggle light workspace").click();
   await visit("projects", process.env.HA_PUBLIC ? "Explore without an account" : "A project for each study");
+  if(pages)await localFileChecks();
   if (process.env.HA_TEST_WORKSPACE === "1") {
     // Only for scripts/verify_runtime.py with disposable local data.
     await btn("Register").click();
@@ -128,6 +209,7 @@ try {
   await see("Figure settings");
   assert.deepEqual(errors, []);
   console.log("Browser checks passed.");
+  }
 } catch (e) {
   console.log(errors);
   console.log((await page.locator("body").innerText()).slice(-1600));

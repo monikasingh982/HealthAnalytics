@@ -271,7 +271,7 @@ def export(fmt):
     name = "Synthetic follow-up study" if body.get("source") == "study" else datasets.api()["name"]()
     settings = dict(filters=body.get("filters", []))
     provenance = []
-    if identity != "followup-42-v1" and store.version():
+    if identity != "followup-42-v1" and store.version() and not current_app.config.get("BROWSER_WORKSPACE"):
         with store.connection() as db:
             version = store.version()
             while version:

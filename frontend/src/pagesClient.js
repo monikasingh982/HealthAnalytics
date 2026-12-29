@@ -2,6 +2,7 @@ const cache = new Map();
 const pending = new Map();
 const runs = new Map();
 let engine, seq=0, indicator;
+let localActive=false;
 const json=(value,code=200)=>Response.json(value,{status:code});
 const artifact=(name)=>fetch(new URL("demo/"+name,document.baseURI));
 function load(name) {
@@ -32,6 +33,8 @@ function reset(message){
 }
 
 function query(path,method,body,progress){
+  if(!engine && localActive)
+    return Promise.resolve(json({message:"The local session ended. Clear the file and reopen it."},410));
   if(!engine){
     engine=new Worker(new URL("worker.mjs", document.baseURI),{type:"module"});
     engine.onerror=()=>reset("Python could not start. Check your connection and reload.");
@@ -127,24 +130,46 @@ export async function dispatch(path,{method="GET",body,signal}={}){
   const {pathname,searchParams}=new URL(path,location.origin);
   const route=pathname.replace(/^\/api\//,"");
   const last=route.split("/").at(-1);
+  if(route==="browser/inspect" || route==="browser/version"){
+    const file=body.get("file");
+    if(localActive || !(file instanceof File) || !file.size || file.size>5*1024*1024)
+      return json({message:"Choose one nonempty file up to 5 MiB."},400);
+    const settings=body.get("settings") || "{}";
+    const result=await query(route,method,{file,settings});
+    if(result.ok && route==="browser/version" && JSON.parse(settings).approve===true){
+      localActive=true;
+      runs.clear();
+      window.dispatchEvent(new Event("ha-local-dataset"));
+    }
+    return result;
+  }
   if(route==="runs")return launch(body);
   if(route.startsWith("runs/")){
     const run=runs.get(last);
     if(!run)return json({message:"Run expired. Repeat the workflow."},404);
     if(method==="DELETE"&&["running","queued"].includes(run.status)){
       run.status="cancelled";
-      reset("Workflow cancelled.");
+      // A local worker also owns the only copy of the active data. Ignore the
+      // cancelled result, but keep the worker for the next calculation.
+      if(!localActive)reset("Workflow cancelled.");
     }
     return json({status:"success",run});
   }
+  // Once a file is active, never answer with a synthetic snapshot or submit a
+  // search string, filter, filename or field name to the static host.
   if(method==="GET"){
+    if(localActive && route!=="workspace"){
+      const result=await query(path,method);
+      signal?.throwIfAborted();
+      return result;
+    }
     if(route==="records"||route==="explorer")return browse(searchParams,route==="explorer");
     if(route==="schema"&&searchParams.get("source")==="study")return json(await load("study"));
     if(route.startsWith("reports/statistics/"))return artifact("statistics."+(last==="csv"?"zip":"pdf"));
     return json(await load(last));
   }
   const config=body?JSON.parse(body):{};
-  if(route.includes("custom-statistics")){
+  if(!localActive && route.includes("custom-statistics")){
     const v=await load("variables");
     const level=Math.round(config.confidence*100);
     if([90,95,99].includes(level) && JSON.stringify(config.numeric_variables)===JSON.stringify(v.numeric_variables)
@@ -153,7 +178,7 @@ export async function dispatch(path,{method="GET",body,signal}={}){
         :artifact("custom-"+level+"-export."+(last==="csv"?"zip":last));
     }
   }
-  if(route.startsWith("figures/")){
+  if(!localActive && route.startsWith("figures/")){
     const f=config.figure;
     if(config.source!=="study"&&!config.filters?.length&&f?.kind==="Horizontal bar"&&f.x==="department"&&!f.y&&!f.group&&
         f.dark&&f.palette==="Marigold"&&f.labels&&!f.title&&!f.xlabel&&!f.ylabel&&Number(f.width)===10&&Number(f.height)===6){
@@ -166,7 +191,7 @@ export async function dispatch(path,{method="GET",body,signal}={}){
     body=JSON.stringify({...config,run:key});
   }
   if(!/^(compute|exports\/|figures\/|analytics\/custom-statistics|reports\/custom-statistics\/)/.test(route))
-    return json({message:"The public demo only supports synthetic data."},403);
+    return json({message:"This operation requires a private project."},403);
   const result=await query(path,method,body);
   signal?.throwIfAborted();
   return result;

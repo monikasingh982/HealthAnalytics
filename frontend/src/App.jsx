@@ -1,4 +1,4 @@
-import { apiFetch } from "./http";
+import { apiFetch, isPages, researchUrl } from "./http";
 
 import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -243,6 +243,15 @@ function LandingPage({ onOpenDashboard }) {
           Explore hospital admissions, patient outcomes and treatment costs.
         </p>
 
+        {isPages && progress < 0.17 && (
+          <div className="hero-data-links">
+            <a href="#/data">Analyse your own file <ArrowUpRight size={15} /></a>
+            {researchUrl && <a href={researchUrl} target="_blank" rel="noopener noreferrer">
+              Private workspace <ArrowUpRight size={15} />
+            </a>}
+          </div>
+        )}
+
         <div className="hero-bottom-tag">
           <Dna size={16} />
           <span>1,500 SYNTHETIC HOSPITAL RECORDS</span>
@@ -409,13 +418,23 @@ function dashboardRoute() {
 
 export default function App() {
   const [route, setRoute] = useState(dashboardRoute);
+  const [localFile, setLocalFile] = useState(false);
   useEffect(() => {
+    const activate = () => {
+      setLocalFile(true);
+      location.hash = "/data";
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("ha-local-dataset", activate);
     const changePage = () => {
       setRoute(dashboardRoute());
       window.scrollTo({ top: 0, behavior: "instant" });
     };
     window.addEventListener("hashchange", changePage);
-    return () => window.removeEventListener("hashchange", changePage);
+    return () => {
+      window.removeEventListener("hashchange", changePage);
+      window.removeEventListener("ha-local-dataset", activate);
+    };
   }, []);
 
   if (hosted) return (
@@ -427,6 +446,7 @@ export default function App() {
   );
   if (!route) return <LandingPage onOpenDashboard={id => { location.hash = "/" + id; }} />;
   return <Suspense fallback={<p role="status" className="launch-loader">Loading dashboard…</p>}>
-    <Dashboard initialModule={route} onReturnHome={() => { location.hash = ""; }} />
+    <Dashboard key={String(localFile)} localFile={localFile} initialModule={route}
+      onReturnHome={() => { location.hash = ""; }} />
   </Suspense>;
 }

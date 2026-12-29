@@ -2108,3 +2108,31 @@
  border-radius:10px;border:1px solid #825c8b;box-shadow:0 8px 34px #0007;
  pointer-events:none;text-align:center;font:500 14px/1.4 "Space Grotesk",sans-serif;
 }
+.ha-local-status, .ha-local-status span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.ha-local-status {
+  justify-content: space-between;
+  background: #251c2c;
+  color: #f6e6cb;
+  border: 1px solid #795c45;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.ha-local-status button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: #ffce70;
+  background: transparent;
+  border: 0;
+  padding: 7px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

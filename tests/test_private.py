@@ -43,6 +43,18 @@ def issue(email):
         return accounts.issue_registration(email)
 
 
+def test_file_compatibility_and_invalid_input(pilot):
+    with app.app_context():
+        frame = read_table("observations.CSV", b'\xef\xbb\xbfscore,site\n1,"North, West"\n2,East\n')
+        assert frame.shape == (2, 2) and frame.site[0] == "North, West"
+        for name, raw in [
+            ("shifted.csv", b"a,b\n1,2,3\n"), ("broken.tsv", b'a\tb\n"1\t2\n'),
+            ("utf16.csv", b"a\x00,b\n1,2\n"), ("wrong.xlsx", b"not a spreadsheet"),
+        ]:
+            with pytest.raises(Invalid):
+                read_table(name, raw)
+
+
 def register(client, email):
     creds = dict(email=email, password=uuid4().hex)
     call(client, "account/register", dict(creds, registration_code=issue(email)), 201)

@@ -802,3 +802,32 @@ button {
 .final-footnote :is(button,a),.landing-account{color:#eee;background:none;font:12px "DM Mono",monospace;cursor:pointer;padding:5px;border:0}
 .final-footnote :is(button,a):hover,.landing-account:hover{color:#ff7248}
 @media(max-width:1020px){.landing-account{display:none}}
+.hero-data-links {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  pointer-events: auto;
+  flex-wrap: wrap;
+}
+.hero-data-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff4ed;
+  padding: 11px 16px;
+  border: 1px solid #ffffff47;
+  border-radius: 24px;
+  background: #120d0bd9;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hero-data-links a:first-child { border-color: #ff704d; color: #ffad92; }
+.hero-data-links a:hover, .hero-data-links a:focus-visible { color: white; background: #6b291c; }
+@media(max-width:520px) {
+  .hero-data-links { margin-top: 16px; gap: 6px; }
+  .hero-data-links a { padding: 10px; font-size: 11px; }
+  .hero-data-links + .hero-bottom-tag { margin-top: 18px; }
+}

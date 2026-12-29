@@ -95,7 +95,7 @@ def active_upload():
 
 def get_dataset_source():
     if store.version():
-        return "project dataset"
+        return "browser dataset" if app.config.get("BROWSER_WORKSPACE") else "project dataset"
     if active_upload():
         return "uploaded dataset"
 

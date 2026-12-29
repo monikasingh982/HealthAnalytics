@@ -24,7 +24,8 @@ async function processRequest({id,path,method,body}) {
   current=id;
   try {
     python ||= await initialize();
-    const config=body ? JSON.parse(body) : {};
+    const fileRequest=path.startsWith("browser/");
+    const config=!fileRequest && body ? JSON.parse(body) : {};
     const extra=[];
     if(path.startsWith("/api/figures/")||config.stages?.includes("Figure"))extra.push("matplotlib");
     if(path.endsWith("/docx"))extra.push("lxml");
@@ -36,19 +37,23 @@ async function processRequest({id,path,method,body}) {
       status("Preparing analysis tools…");
       await python.loadPackage(extra);
     }
-    status("Computing in your browser…");
-    const dispatch=python.globals.get("dispatch");
+    status(fileRequest ? "Checking the file in this tab…" : "Computing in your browser…");
+    const dispatch=python.globals.get(fileRequest ? "local_file" : "dispatch");
     let reply;
     try{
-      reply=dispatch(method,path,body||"");
+      if(fileRequest){
+        const bytes = new Uint8Array(await body.file.arrayBuffer());
+        reply=dispatch(path.slice("browser/".length),body.file.name,bytes,body.settings);
+      }else{
+        reply=dispatch(method,path,body||"");
+      }
       const [code,mime,data]=reply.toJs();
       self.postMessage({id,code,mime,data},[data.buffer]);
     }finally{
       reply?.destroy();
       dispatch.destroy();
     }
-  }catch(e){
-    console.error("Research worker", e);
+  }catch{
     self.postMessage({id,error:"The browser calculation could not finish. Reload in a current desktop browser and try again."});
   }
 }

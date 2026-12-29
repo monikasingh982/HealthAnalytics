@@ -31,11 +31,19 @@ try {
   await page.getByPlaceholder("Study name").fill("Pilot");
   await button("Create project").click();
   await button("Add your first dataset").click();
+  let transfers = 0;
+  page.on("request", req => {
+    if(req.method()==="POST" && req.url().endsWith("/api/datasets/inspect"))transfers++;
+  });
   await page.locator('input[type="file"]').setInputFiles({
     name:"observations.csv", mimeType:"text/csv",
     buffer:Buffer.from("measure,site\n11,East\n24,West\n42,West\n")
   });
+  await button("Upload to project").waitFor();
+  assert.equal(transfers,0);
+  await button("Upload to project").click();
   await button("Preview changes").click();
+  assert.equal(transfers,1);
   await button("Approve and activate version").click();
   await see("Uploaded dataset active");
   await page.goto(base+"#/models");

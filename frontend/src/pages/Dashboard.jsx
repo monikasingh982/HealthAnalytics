@@ -220,7 +220,7 @@ function SourceBadge({ isUploaded = false }) {
   return (
     <span className="preview-badge">
       {isUploaded
-        ? "UPLOADED DATA · LIVE API"
+          ? (isPages ? "LOCAL FILE · THIS TAB" : "UPLOADED DATA · LIVE API")
         : (isPages ? "SYNTHETIC DEMO" : "SYNTHETIC DATA · LIVE API")}
     </span>
   );
@@ -310,7 +310,7 @@ function DataNotice({
       <div>
         <strong>
           {isUploaded
-            ? "Uploaded dataset analysis"
+            ? (isPages ? "Local file analysis" : "Uploaded dataset analysis")
             : "Demonstration dataset"}
         </strong>
 
@@ -696,7 +696,7 @@ function OverviewContent({
           icon={Database}
           label="Dataset records"
           value={formatNumber(overview.total_records)}
-          detail={isPages ? "SYNTHETIC" : "LIVE API"}
+            detail={isPages ? (isUploaded ? "LOCAL FILE" : "SYNTHETIC") : "LIVE API"}
         />
 
         <MetricCard icon={HeartPulse} label="Average hospital stay"
@@ -1901,7 +1901,7 @@ function DataWorkspace({
         <div>
           <strong>
             {isUploaded
-              ? "Uploaded dataset active"
+              ? (isPages ? "Local dataset active" : "Uploaded dataset active")
               : "Demonstration dataset active"}
           </strong>
 
@@ -1910,7 +1910,8 @@ function DataWorkspace({
               ? "Analytics are calculated from the active dataset."
               : dataset.signed_in ? "Choose a project version above or in Projects. The hospital demo is currently active." : dataset.uploads_enabled
                 ? "Use a synthetic CSV to try the analysis tools. Files stay in the local uploads folder. Do not use identifiable patient data."
-                : "This public demo uses simulated records. CSV uploads are available in the local edition."}
+                : isPages ? "The simulated admissions below stay active until you approve a local file."
+                : "This demonstration uses simulated records."}
           </p>
         </div>
       </div>
@@ -2621,7 +2622,7 @@ function SettingsContent({
         <div>
           <strong>Data privacy</strong>
           <p>
-            {dataset?.accounts_enabled ? "Manage access, retention and account deletion in Projects. Use only approved de-identified or simulated data." : "The public showcase uses only synthetic data. Uploads and accounts are disabled."}
+            {dataset?.accounts_enabled ? "Manage access, retention and account deletion in Projects. Use only approved de-identified or simulated data." : isPages ? "Open a file in Data Workspace to analyse it in this tab. Reloading the page clears it. Private projects are separate." : "The public showcase uses synthetic data."}
           </p>
         </div>
 
@@ -2637,6 +2638,7 @@ function SettingsContent({
 
 export default function Dashboard({
   initialModule = "overview",
+  localFile = false,
   onReturnHome,
 }) {
   const activeModule = navigation.some(item => item.id === initialModule) ? initialModule : "overview";
@@ -3012,7 +3014,7 @@ export default function Dashboard({
      
 
 
-          {dataset?.accounts_enabled && workbench("data")}
+          {(dataset?.accounts_enabled || isPages) && workbench("data")}
           <DataWorkspace
             key={datasetVersion}
             dataset={dataset}
@@ -3154,11 +3156,11 @@ export default function Dashboard({
             />
 
             <div>
-              <strong>{dataset?.signed_in ? "SIGNED IN" : dataset?.accounts_enabled ? "RESEARCH WORKSPACE" : "SYNTHETIC DEMO"}</strong>
+              <strong>{localFile ? "LOCAL FILE" : dataset?.signed_in ? "SIGNED IN" : dataset?.accounts_enabled ? "RESEARCH WORKSPACE" : "SYNTHETIC DEMO"}</strong>
 
               <small>
                 {apiStatus === "connected"
-                  ? (isPages?"BROWSER DEMO":"API CONNECTED")
+                  ? (localFile ? "THIS TAB ONLY" : isPages?"BROWSER DEMO":"API CONNECTED")
                   : apiStatus === "connecting"
                     ? "CONNECTING..."
                     : apiStatus === "partial"
@@ -3245,6 +3247,12 @@ export default function Dashboard({
         {/* PAGE CONTENT */}
 
         <div className="ha-page-content">
+          {localFile && (
+            <div className="ha-local-status">
+              <span><Database size={16}/> Local file · {dataset?.dataset_name} · This tab only</span>
+              <button onClick={() => window.location.reload()}>Clear file &amp; restore demo</button>
+            </div>
+          )}
           {!pageHasHeader && <div className="ha-page-heading">
             <div>
               <div className="ha-eyebrow">
@@ -3261,7 +3269,7 @@ export default function Dashboard({
             <div className="ha-heading-actions">
               <span className="ha-demo-label">
                 <span />
-                {dataset?.data_type === "uploaded" ? "UPLOADED DATA" : "SYNTHETIC DATA"}
+                {localFile ? "LOCAL FILE" : dataset?.data_type === "uploaded" ? "UPLOADED DATA" : "SYNTHETIC DATA"}
               </span>
 
               <button

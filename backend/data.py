@@ -44,14 +44,17 @@ def require(test, message):
 
 def pilot():
     from flask import current_app, has_app_context
-    return has_app_context() and current_app.config.get("DATABASE_FILES", False)
+    return has_app_context() and (
+        current_app.config.get("DATABASE_FILES", False)
+        or current_app.config.get("BROWSER_WORKSPACE", False)
+    )
 
 
 def validate_frame(df):
     if pilot():
         require(len(df) <= 20000 and len(df.columns) <= 60 and df.size <= 600000,
-                "Pilot limit is 20,000 rows, 60 fields and 600,000 cells.")
-        require(df.memory_usage(deep=True).sum() <= 16000000, "Use a smaller dataset for the pilot.")
+                "Limit is 20,000 rows, 60 fields and 600,000 cells.")
+        require(df.memory_usage(deep=True).sum() <= 16000000, "Use a smaller dataset for this workspace.")
     require(
         0 < len(df) <= MAX_ROWS and 0 < len(df.columns) <= MAX_COLS,
         f"Provide 1 to {MAX_ROWS:,} rows and 1 to {MAX_COLS} columns.",
@@ -68,19 +71,30 @@ def validate_frame(df):
 
 
 def read_table(name, raw):
+    try:
+        return _read_table(name, raw)
+    except (csv.Error, UnicodeDecodeError) as exc:
+        raise Invalid("Check the column separators and quotation marks. Save text files as UTF-8.") from exc
+    except zipfile.BadZipFile as exc:
+        raise Invalid("Choose a valid Excel workbook saved in .xlsx format.") from exc
+
+
+def _read_table(name, raw):
     limited = pilot()
     maximum = 20000 if limited else MAX_ROWS
     columns = 60 if limited else MAX_COLS
     expanded = 12000000 if limited else 100000000
     if limited:
-        require(len(raw) <= 5 * 1024 * 1024, "Pilot uploads are limited to 5 MB.")
+        require(len(raw) <= 5 * 1024 * 1024, "Choose a file up to 5 MiB.")
     suffix = Path(name).suffix.lower()
     source = io.BytesIO(raw)
     if suffix in (".csv", ".tsv"):
+        require(b"\x00" not in raw, "Use a UTF-8 text file without null characters.")
+        delimiter = "\t" if suffix == ".tsv" else ","
         header = next(
             csv.reader(
                 io.StringIO(raw[:1_000_000].decode("utf-8-sig", errors="replace")),
-                delimiter="\t" if suffix == ".tsv" else ",",
+                delimiter=delimiter,
             ),
             [],
         )
@@ -90,8 +104,22 @@ def read_table(name, raw):
             "Supply unique, nonempty column headers.",
         )
         chunks, rows = [], 0
+        if limited:
+            # Reject inconsistent records before pandas can infer an index and shift values.
+            reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""),
+                                delimiter=delimiter, strict=True)
+            next(reader, None)
+            for row in reader:
+                if not row:
+                    continue
+                require(len(row) == len(names),
+                        f"Row ending at line {reader.line_num} has a different number of fields than the header.")
+                rows += 1
+                require(rows <= maximum and rows * len(names) <= 600000,
+                        "Reduce the number of rows or fields for this workspace.")
+            rows = 0
         for chunk in pd.read_csv(
-            source, sep="\t" if suffix == ".tsv" else ",", encoding="utf-8-sig", chunksize=10000
+            source, sep=delimiter, encoding="utf-8-sig", chunksize=10000
         ):
             rows += len(chunk)
             require(
@@ -142,7 +170,9 @@ def read_table(name, raw):
                     require(len(row) <= columns and len(rows) <= maximum,
                             "Reduce the number of workbook rows or columns.")
                     rows.append(row)
-                require(len(rows) > 1, "Supply a header and data rows.")
+                require(len(rows) > 1 and all(v is not None for v in rows[0]), "Supply a header and data rows.")
+                require(all(len(row) <= len(rows[0]) for row in rows[1:]), "Give every data column a header.")
+                require((len(rows)-1) * len(rows[0]) <= 600000, "Reduce the number of rows or fields.")
                 return validate_frame(pd.DataFrame(rows[1:], columns=rows[0]))
             finally:
                 workbook.close()
