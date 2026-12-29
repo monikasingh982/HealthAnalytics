@@ -165,3 +165,34 @@ def test_provider_configuration(monkeypatch):
     assert os.environ["HA_STORAGE_MODE"] == "postgres"
     assert os.environ["HA_DATABASE_URL"].startswith("postgresql+psycopg://")
     assert os.environ["HA_PUBLIC_HOST"] == "pilot.invalid"
+
+
+def test_operator_issuance_reauthentication_and_reboot(pilot, monkeypatch):
+    email = "operator@example.invalid"
+    code = uuid4().hex + uuid4().hex
+    password = uuid4().hex
+    monkeypatch.setitem(app.config, "OPERATOR_EMAIL", None)
+    with app.app_context():
+        accounts.bootstrap_operator(email, code)
+    call(pilot, "account/register", dict(email=email, password=password, registration_code=code), 201)
+    assert call(pilot, "workspace").json["operator"]
+    with app.app_context(), store.connection() as db:
+        accounts.bootstrap_operator(email, code)
+        assert db.get(store.Registration, email) is None
+    target = "new@example.invalid"
+    path = "account/registration-codes"
+    call(pilot, path, dict(email=target, password=uuid4().hex), 403)
+    form = dict(email=target, password=password)
+    prior = call(pilot, path, form, 201).json["code"]
+    call(pilot, path, dict(form, revoke=True))
+    person = app.test_client()
+    creds = dict(email=target, password=uuid4().hex)
+    call(person, "account/register", dict(creds, registration_code=prior), 403)
+    valid = call(pilot, path, form, 201).json["code"]
+    call(person, "account/register", dict(creds, registration_code=valid), 201)
+    assert not call(person, "workspace").json["operator"]
+    call(person, path, dict(email="third@example.invalid", password=creds["password"]), 403)
+    call(pilot, "account", dict(password=password), method="DELETE")
+    with app.app_context(), store.connection() as db:
+        accounts.bootstrap_operator(email, code)
+        assert db.get(store.Registration, email) is None

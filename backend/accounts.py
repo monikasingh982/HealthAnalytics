@@ -57,6 +57,27 @@ def login(user):
     session.update(user=user.id, revision=user.revision)
 
 
+def bootstrap_operator(email, code):
+    """Provision the first invitation once per secret, including across restarts."""
+    if not email:
+        return
+    email = email_address({"email": email})
+    current_app.config["OPERATOR_EMAIL"] = email
+    if not code:
+        return
+    code = code.strip()
+    if len(code) < 40 or len(set(code)) < 12:
+        raise RuntimeError("Generate a long random operator invitation.")
+    marker = secret_hash("registration:" + code)[:32]
+    with connection() as db:
+        if db.get(Audit, marker):
+            return
+        db.add(Audit(id=marker, action="Operator invitation initialized"))
+        if db.scalar(select(User.id).where(User.email == email)) is None:
+            db.execute(delete(Registration).where(Registration.email == email))
+            db.add(Registration(email=email, code_hash=secret_hash(code), expires=int(time.time()) + 86400))
+
+
 def issue_registration(address):
     email = email_address({"email": address})
     code = secrets.token_urlsafe(32)
@@ -72,6 +93,28 @@ def revoke_registration(address):
     email = email_address({"email": address})
     with connection() as db:
         return db.execute(delete(Registration).where(Registration.email == email)).rowcount
+
+
+@bp.post("/account/registration-codes")
+def registration_codes():
+    data = payload()
+    with connection() as db:
+        user = actor(db)
+        if not current_app.config.get("PRIVATE_HOST") or user.email != current_app.config.get("OPERATOR_EMAIL"):
+            abort(403, "Only the service operator can issue registration codes.")
+        password = data.get("password")
+        if not (isinstance(password, str) and 12 <= len(password) <= 256
+                and check_password_hash(user.password, password)):
+            abort(403, "Confirm your current password.")
+        email = email_address(data)
+        require(email != user.email, "Enter the new researcher's email address.")
+        if data.get("revoke") is True:
+            revoke_registration(email)
+            db.add(Audit(user=user.id, action="Registration code revoked"))
+            return {"status": "success"}
+        code = issue_registration(email)
+        db.add(Audit(user=user.id, action="Registration code issued"))
+        return {"status": "success", "code": code}, 201
 
 
 def consume_registration(db, email, token):
@@ -214,6 +257,7 @@ def workspace():
     with connection() as db:
         user = actor(db)
         result["user"] = user.email
+        result["operator"] = bool(current_app.config.get("PRIVATE_HOST") and current_app.config.get("OPERATOR_EMAIL") == user.email)
         rows = db.execute(
             select(Project, Member)
             .join(Member, Member.project == Project.id)

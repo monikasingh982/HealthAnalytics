@@ -93,6 +93,52 @@ export function Access({ ctx }) {
   );
 }
 
+function RegistrationCodes({ run }) {
+  const [address, setAddress] = useState("");
+  const [password, setPassword] = useState("");
+  const [result, setResult] = useState(null);
+
+  function submit(revoke) {
+    setResult(null);
+    run(async () => {
+      try {
+        const data = await request("account/registration-codes", { email: address, password, revoke });
+        setResult({address, code: data.code});
+      } finally {
+        setPassword("");
+      }
+    });
+  }
+
+  return (
+    <Panel tag="Service operator" title="Registration codes">
+      <p>Verify the email address first. Each code opens one new account, expires in 24 hours
+        and replaces the previous code for that address. Project access is granted separately.</p>
+      <div className="ra-row">
+        <Input type="email" title="Researcher email" value={address} autoComplete="off"
+          set={value => {setAddress(value); setResult(null);}} />
+        <Input type="password" title="Confirm operator password" autoComplete="current-password"
+          value={password} set={setPassword} />
+        <button className="ra-primary" disabled={!address || !password}
+          onClick={() => submit(false)}>Issue registration code</button>
+        <button disabled={!address || !password} onClick={() => submit(true)}>Revoke code</button>
+      </div>
+      {result && (result.code ? (
+        <div className="ra-fields" role="status">
+          <p>Send this code privately to {result.address}. No email was sent.</p>
+          <code>{result.code}</code>
+          <div className="ra-row">
+            <button onClick={() => run(() => navigator.clipboard.writeText(result.code), "Code copied.")}>
+              Copy code
+            </button>
+            <button onClick={() => setResult(null)}>Hide code</button>
+          </div>
+        </div>
+      ) : <p role="status">No outstanding code remains for {result.address}.</p>)}
+    </Panel>
+  );
+}
+
 export function Projects({ ctx }) {
   const { workspace: w, run } = ctx;
   const p = w.current,
@@ -129,6 +175,7 @@ export function Projects({ ctx }) {
         <strong>{w.user}</strong>
         <button onClick={() => action("account/logout")}>Sign out everywhere</button>
       </div>
+      {w.operator && <RegistrationCodes run={run} />}
       <Panel tag="Study library" title="My projects">
         <div className="ra-row">
           {w.projects.map((item) => (

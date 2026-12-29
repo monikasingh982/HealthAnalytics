@@ -9,7 +9,6 @@ VERSION = "4.0.0-rc.1"
 INCLUDE = [
     "backend/*.py",
     "private.py",
-    "railway.toml",
     "manage.py",
     ".env.example",
     "docker-compose.yml",

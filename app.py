@@ -1127,6 +1127,10 @@ def setup_workspace(hosted=False):
             MAX_CONTENT_LENGTH=(6 if small else 50) * 1024 * 1024,
         )
         store.configure(app, root, url, data_key)
+        from backend.accounts import bootstrap_operator
+
+        with app.app_context():
+            bootstrap_operator(os.getenv("HA_OPERATOR_EMAIL"), os.getenv("HA_OPERATOR_CODE"))
     else:
         app.config["TRUSTED_HOSTS"] = ["localhost", "127.0.0.1", "[::1]"]
         store.configure(app, root)
