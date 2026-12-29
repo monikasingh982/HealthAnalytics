@@ -1,3 +1,4 @@
+import { apiFetch } from "../http";
 import React from "react";
 import { DistributionChart, Heatmap, GroupPlot } from "./StatisticalPlots";
 import { Download, FileText } from "lucide-react";
@@ -22,7 +23,7 @@ function StatisticalExportActions() {
     try {
       setLoading(format);
 
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/reports/statistics/${format}`
       );
 
@@ -423,7 +424,7 @@ export default function StatisticalResearch() {
     setError("");
 
     try {
-      const response = await fetch(API);
+      const response = await apiFetch(API);
       const json = await response.json();
 
       if (!response.ok || json.status !== "success") {

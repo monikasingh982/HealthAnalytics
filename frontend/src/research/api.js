@@ -1,6 +1,7 @@
+import { apiFetch } from "../http";
 export async function request(path, body, method, file = false, signal) {
   const form = body instanceof FormData;
-  const res = await fetch("/api/" + path, {
+  const res = await apiFetch("/api/" + path, {
     method: method || (body === undefined ? "GET" : "POST"),
     signal,
     body: form ? body : JSON.stringify(body),

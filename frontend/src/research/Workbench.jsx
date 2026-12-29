@@ -87,7 +87,7 @@ function Guide({ ctx }) {
           establish causal effects.
         </p>
         <p>
-          The assistant matches English questions to predefined templates on this server. It can choose
+          The assistant matches English questions to predefined templates. It can choose
           unsuitable variables. Review every proposed analysis. This software is for research and demonstration
           only.
         </p>

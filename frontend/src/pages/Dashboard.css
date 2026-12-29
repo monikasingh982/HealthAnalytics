@@ -2101,3 +2101,10 @@
 .ha-light .ha-main .ra td.ra-null{background:#fceaca}
 .ha-light .ha-main .ha-avatar,.ha-light .ha-sidebar .ha-back-button{background:#f0e9f4}
 .ha-light .ha-main .ha-avatar{border-color:#dacfe2}
+
+.ha-web-compute {
+ position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100;
+ width:max-content;max-width:92vw;padding:14px 22px;background:#2c1e35;color:#ffdfa2;
+ border-radius:10px;border:1px solid #825c8b;box-shadow:0 8px 34px #0007;
+ pointer-events:none;text-align:center;font:500 14px/1.4 "Space Grotesk",sans-serif;
+}

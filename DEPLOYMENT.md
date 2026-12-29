@@ -4,13 +4,34 @@
 
 | Entry point | Data and identity | Intended use |
 | --- | --- | --- |
+| [GitHub Pages](https://monikasingh982.github.io/HealthAnalytics/) | Browser-only synthetic studies. No accounts or uploads. | Public interactive demo |
 | python serve.py | Synthetic hospital and follow-up studies only. No accounts or uploads. | Public portfolio demonstration behind HTTPS |
 | python app.py | Loopback, private projects in local SQLite and encrypted project files. Guest hospital CSV copies are plaintext. | One trusted workstation |
 | python private.py | PostgreSQL, encrypted project files, authenticated project access and secure cookies | Restricted institutional evaluation behind a TLS proxy |
 
-Use synthetic or institutionally approved de-identified test data. This release has no clinical validation, regulatory certification, external security assessment or guarantee of anonymization. The default operator is responsible for source authorization, access review, deletion, backup retention and storage security. Keep identifiable health data out of all three editions.
+Use synthetic or institutionally approved de-identified test data. This release has no clinical validation, regulatory certification, external security assessment or guarantee of anonymization. The default operator is responsible for source authorization, access review, deletion, backup retention and storage security. Keep identifiable health data out of every edition.
 
-## Public showcase
+## GitHub Pages
+
+[Launch the public demo](https://monikasingh982.github.io/HealthAnalytics/). Visitors can open this link even when the original development computer is off. To update the site, push reviewed changes to main in [the repository](https://github.com/monikasingh982/HealthAnalytics) and check **Actions → Publish public demo**. GitHub Pages must use **GitHub Actions** as its publishing source. To roll back, revert the relevant source change and let the workflow publish again.
+
+The workflow builds the frontend for the /HealthAnalytics/ path, checks the synthetic CSV digest, generates common results and downloads the pinned Pyodide runtime and wheels. A browser worker runs customized calculations in memory. A fresh Chrome session tests the generated directory without a Flask server before publication. Only tmp/pages/HealthAnalytics is deployed. The site has no remote Python API, login, upload endpoint or shared project storage. Budget up to about 62 MB of scientific runtime files on first use of advanced features, in addition to the application and sample assets.
+
+To reproduce this build, install the Python and frontend dependencies described in the README and run the following commands in PowerShell from the repository root with the virtual environment active. Chrome is required for the browser checks.
+
+~~~powershell
+$env:VITE_PAGES = "true"
+$env:VITE_REPOSITORY_URL = "https://github.com/monikasingh982/HealthAnalytics"
+npm --prefix frontend run build -- --base /HealthAnalytics/ --outDir ../tmp/pages/HealthAnalytics
+python scripts/build_pages.py
+python scripts/verify_pages.py
+Remove-Item Env:VITE_PAGES
+Remove-Item Env:VITE_REPOSITORY_URL
+~~~
+
+Keep the release pipeline separate from uploads, private databases, user files and operator secrets. Never put credentials in VITE_ variables or files copied to the public directory.
+
+## Public showcase with a Python server
 
 Use the public entry point on a Python-capable service. For a source build, follow the root README. The supplied Dockerfile compiles the UI separately, runs the API as a non-root account and starts the showcase. Use the root of the packaged project as build context.
 
@@ -67,7 +88,7 @@ For PostgreSQL, pause writes and workers, take a coordinated database backup wit
 
 ## Publication checklist
 
-- Review release contents, data permissions, dependency notices, branding and your intended license. No open-source grant or external repository was assumed. Set VITE_REPOSITORY_URL to a real GitHub HTTPS repository URL at build time to display its link.
-- Build and test from the archive in a clean environment. Keep the SHA-256 manifest with the archive. For GitHub, initialize version control from the extracted source in a new directory and review tracked files before the first push. Exclude .env, keys, generated reports, uploads, databases, caches and backups.
-- The supplied GitHub Actions workflow builds and tests the software, exercises the public container and starts a disposable private stack. It does not publish a site. The hosted smoke test is gated to the CI hostname ci.invalid. Confirm this workflow succeeds on the intended Linux runner.
+- Review release contents, data permissions, dependency notices, branding and your intended license. No open-source license has been selected. Set VITE_REPOSITORY_URL at build time to display a GitHub repository link.
+- Build and test from the archive in a clean environment. Keep the SHA-256 manifest with the archive. Review tracked files before each push. Exclude .env, keys, generated reports, uploads, databases, caches and backups.
+- The Release checks workflow builds and tests the software, exercises the public container and starts a disposable private stack. The separate Publish public demo workflow deploys only the browser edition. The hosted smoke test is gated to the CI hostname ci.invalid. Confirm this workflow succeeds on the intended Linux runner.
 - Set a monitoring and rollback plan, request limits and resource budgets. Run organization-specific validation and security review. No live site or external account is created by packaging.

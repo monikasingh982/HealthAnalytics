@@ -1,3 +1,4 @@
+import { apiFetch, isPages } from "../http";
 
 
 import CustomAnalysis from "./CustomAnalysis";
@@ -139,7 +140,7 @@ const API = {
 };
 
 async function fetchJSON(url) {
-  const response = await fetch(url);
+  const response = await apiFetch(url);
 
   if (!response.ok) {
     throw new Error(`Request failed (${response.status}): ${url}`);
@@ -220,7 +221,7 @@ function SourceBadge({ isUploaded = false }) {
     <span className="preview-badge">
       {isUploaded
         ? "UPLOADED DATA · LIVE API"
-        : "SYNTHETIC DATA · LIVE API"}
+        : (isPages ? "SYNTHETIC DEMO" : "SYNTHETIC DATA · LIVE API")}
     </span>
   );
 }
@@ -259,7 +260,7 @@ function LoadingState({
       <div>
         <strong>{message}</strong>
         <p>
-          Please wait while HealthAnalytics retrieves the backend results.
+          Preparing your dashboard.
         </p>
       </div>
     </div>
@@ -695,7 +696,7 @@ function OverviewContent({
           icon={Database}
           label="Dataset records"
           value={formatNumber(overview.total_records)}
-          detail="LIVE API"
+          detail={isPages ? "SYNTHETIC" : "LIVE API"}
         />
 
         <MetricCard icon={HeartPulse} label="Average hospital stay"
@@ -2587,7 +2588,7 @@ function SettingsContent({
 
       <div className="ha-setting-row">
         <div>
-          <strong>Backend connection</strong>
+          <strong>Data connection</strong>
           <p>
             Connection status for the analytics API.
           </p>
@@ -2766,7 +2767,7 @@ export default function Dashboard({
       const formData = new FormData();
       formData.append("file", file);
 
-      const response = await fetch(
+      const response = await apiFetch(
         "/api/datasets/upload",
         {
           method: "POST",
@@ -2813,7 +2814,7 @@ export default function Dashboard({
     setUploadError("");
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         "/api/datasets/reset",
         { method: "POST" }
       );
@@ -2919,7 +2920,7 @@ export default function Dashboard({
   const renderContent = () => {
     if (apiStatus === "connecting" && !overview) {
       return (
-        <LoadingState message="Connecting to HealthAnalytics backend..." />
+        <LoadingState message="Loading HealthAnalytics…" />
       );
     }
     
@@ -3157,7 +3158,7 @@ export default function Dashboard({
 
               <small>
                 {apiStatus === "connected"
-                  ? "API CONNECTED"
+                  ? (isPages?"BROWSER DEMO":"API CONNECTED")
                   : apiStatus === "connecting"
                     ? "CONNECTING..."
                     : apiStatus === "partial"

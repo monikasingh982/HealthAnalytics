@@ -1,3 +1,4 @@
+import { apiFetch } from "../http";
 
 
 import { useCallback, useEffect, useState } from "react";
@@ -89,7 +90,7 @@ export default function DatasetExplorer() {
 
       if (search) params.set("search", search);
 
-      const response = await fetch(`/api/records?${params.toString()}`);
+      const response = await apiFetch(`/api/records?${params.toString()}`);
 
       if (!response.ok) {
         throw new Error(`Request failed (${response.status})`);

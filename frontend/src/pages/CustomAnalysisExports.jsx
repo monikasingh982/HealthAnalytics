@@ -1,3 +1,4 @@
+import { apiFetch } from "../http";
 
 import { useState } from "react";
 import {
@@ -39,7 +40,7 @@ export default function CustomAnalysisExports({
     setError("");
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/reports/custom-statistics/${format.id}`,
         {
           method: "POST",

@@ -1,8 +1,18 @@
 # HealthAnalytics 4.0.0-rc.1
 
+[Open the public demo](https://monikasingh982.github.io/HealthAnalytics/) · [Dashboard](https://monikasingh982.github.io/HealthAnalytics/#/overview) · [Custom Analysis](https://monikasingh982.github.io/HealthAnalytics/#/custom-analysis) · [Advanced Modelling](https://monikasingh982.github.io/HealthAnalytics/#/models)
+
 Explore 1,500 simulated hospital admissions in a dark, interactive dashboard. The sample covers patient demographics, hospital utilization, diagnoses, outcomes and readmissions. All records are synthetic. Do not enter identifiable health information or use the results for clinical decisions.
 
 This release candidate combines the public demonstration, private research projects, scientific workflows and exploratory modelling. See the [operator guide](DEPLOYMENT.md) for deployment boundaries, roles, keys and recovery. No real hospital data ships with the software.
+
+![Dashboard with 1,500 synthetic admissions, hospital stays, readmissions and monthly trends](docs/overview.png)
+
+## Try it in a browser
+
+Open **Custom Analysis**, choose **Select all** and run the analysis at 95% confidence. Compare the groups and download a PDF, CSV bundle or JSON. For a survival analysis, open **Advanced Modelling** and choose **Try follow-up study**.
+
+The hosted demo needs no installation or sign-in. Common views use precomputed results from the same Python code. Other analyses load a WebAssembly runtime and scientific libraries on demand, which can take a little longer on first use. The demo uses only synthetic studies. Private projects, uploads and persistent storage require a separate server.
 
 ## Choose a workflow
 
@@ -67,7 +77,11 @@ The local launcher binds to loopback only. For a guest session, Data Workspace a
 
 For frontend development, start the Python server and run **npm --prefix frontend run dev**. Vite proxies API requests to port 5000.
 
-## Publish the read-only showcase
+## Hosting the showcase
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds and tests the browser version on each push to main. See [deployment instructions](DEPLOYMENT.md#github-pages) for details.
+
+### Optional Python server
 
 Use the repository root as the build context. The public entry point is **serve.py**. It serves the built client and API together with Waitress, disables CSV upload and reset, and uses the synthetic sample. The default host is loopback. The container sets HOST to 0.0.0.0 and defaults PORT to 5000. The host can supply PORT at runtime.
 
@@ -76,9 +90,9 @@ docker build -t healthanalytics:4.0.0-rc.1 .
 docker run --rm -p 127.0.0.1:5000:5000 healthanalytics:4.0.0-rc.1
 ~~~
 
-For a host without Docker, run the frontend build above and install Python dependencies with **python -m pip install -r requirements.txt**. Start **python serve.py**. Set HOST and PORT for the chosen host. Use a Python-capable host with HTTPS and request limits. Static-only hosting cannot run the analytics API.
+For a host without Docker, run the frontend build above and install Python dependencies with **python -m pip install -r requirements.txt**. Start **python serve.py**. Set HOST and PORT for the chosen host. Use a Python-capable host with HTTPS and request limits. A static host can serve the browser edition. The HTTP API requires a Python server.
 
-Before sharing a URL, check the homepage, **/api/health**, **/api/dataset** and **/#/custom-analysis**. The public dataset response should show **uploads_enabled** as false. Only the generated sample belongs in a public release. The GitHub workflow builds and tests the application, including a container smoke test. It does not deploy automatically.
+Before sharing a URL, check the homepage, **/api/health**, **/api/dataset** and **/#/custom-analysis**. The public dataset response should show **uploads_enabled** as false. Only the generated sample belongs in a public release. The Release checks workflow tests the container separately from the Pages deployment.
 
 ## Verify and package
 

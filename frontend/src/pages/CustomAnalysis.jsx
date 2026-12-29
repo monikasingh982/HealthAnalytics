@@ -1,3 +1,4 @@
+import { apiFetch } from "../http";
 import CustomAnalysisExports from "./CustomAnalysisExports";
 import { CorrelationSection, GroupComparisonSection } from "./StatisticalResearch";
 import { DistributionChart } from "./StatisticalPlots";
@@ -34,7 +35,7 @@ export default function CustomAnalysis() {
     setError("");
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         "/api/analytics/custom-statistics/variables"
       );
       const payload = await response.json();
@@ -99,7 +100,7 @@ export default function CustomAnalysis() {
     setResults(null);
 
     try {
-      const response = await fetch("/api/analytics/custom-statistics", {
+      const response = await apiFetch("/api/analytics/custom-statistics", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

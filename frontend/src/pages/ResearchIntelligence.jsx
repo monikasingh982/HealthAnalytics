@@ -1,3 +1,4 @@
+import { apiFetch } from "../http";
 
 import { useEffect, useState } from "react";
 import {
@@ -109,7 +110,7 @@ export default function ResearchIntelligence() {
     setError("");
 
     try {
-      const response = await fetch(API);
+      const response = await apiFetch(API);
       const result = await response.json();
 
       if (!response.ok || result.status !== "success") {

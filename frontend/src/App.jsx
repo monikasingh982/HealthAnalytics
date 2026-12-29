@@ -1,3 +1,4 @@
+import { apiFetch } from "./http";
 
 import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -51,7 +52,7 @@ function panelOpacity(progress, start, end) {
 
 function LandingPage({ onOpenDashboard }) {
   const [accounts,setAccounts]=useState(false);
-  useEffect(()=>{fetch('/api/workspace').then(res=>res.json()).then(w=>setAccounts(w.enabled)).catch(()=>{});},[]);
+  useEffect(()=>{apiFetch('/api/workspace').then(res=>res.json()).then(w=>setAccounts(w.enabled)).catch(()=>{});},[]);
   const trackRef = useRef(null);
   const progressRef = useRef({ value: 0 });
   const [progress, setProgress] = useState(0);

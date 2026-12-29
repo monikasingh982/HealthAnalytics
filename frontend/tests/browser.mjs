@@ -3,17 +3,20 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { mkdir } from "node:fs/promises";
 
-const root = "http://127.0.0.1:" + (Number(process.env.PORT) || 5000) + "/#/";
+const pages=process.env.HA_PAGES==="1";
+const root = "http://127.0.0.1:" + (Number(process.env.PORT) || 5000) + (pages?"/HealthAnalytics/#/":"/#/");
 const browser = await chromium.launch({ channel: process.env.HA_BROWSER || "chrome", headless: true });
 const context = await browser.newContext({ viewport: { width: 1420, height: 960 }, acceptDownloads: true });
 const page = await context.newPage();
 const errors = [];
+page.on("console", msg=>{if(msg.type()==="error")console.log("browser",msg.text().slice(0,1400))})
+if(pages)page.setDefaultTimeout(120000);
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (r) => {
   if (r.status() >= 400) errors.push([r.status(), r.url()]);
 });
 const btn = (name) => page.getByRole("button", { name, exact: true });
-const see = async (text) => page.getByText(text, { exact: true }).first().waitFor({ timeout: 15000 });
+const see = async (text) => page.getByText(text, { exact: true }).first().waitFor({ timeout: pages?120000:15000 });
 const visit = async (route, text) => {
   await page.goto(root + route);
   await see(text);
@@ -35,7 +38,7 @@ try {
   await btn("Select all").click();
   await btn("Run Analysis").click();
   for (const name of ["PDF Report", "CSV Results", "Save JSON"]) {
-    const pending = page.waitForEvent("download", { timeout: 25000 });
+    const pending = page.waitForEvent("download", { timeout: pages?90000:25000 });
     await btn(name).click();
     const download = await pending;
     assert.equal(await download.failure(), null);
